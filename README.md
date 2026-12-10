@@ -4,6 +4,7 @@ Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych (Zarządzan
 
 - `plan-nauki-zi.md`: specyfikacja danych (tematy, priorytety, zależności).
 - `chinski-techniczny-wycenowy.md`: słówka, zwroty i zadania do chińskiego wycenowego (z poprawkami po weryfikacji na końcu).
+- `zrodla-chinski-wycenowy.md`: około 30 źródeł do chińskiego wycenowego.
 - `web/index.html`: aplikacja jako jedna strona, działa w każdej przeglądarce.
 - `app/`: aplikacja na Androida (WebView z tą samą stroną). Statusy zapisują się w pamięci telefonu.
 
