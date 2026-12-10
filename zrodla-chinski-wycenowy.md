@@ -53,3 +53,16 @@ Zebrane w grudniu 2026 do weryfikacji słownictwa z `chinski-techniczny-wycenowy
 32. CC-CEDICT (MDBG) – https://www.mdbg.net/chinese/dictionary – czytania (pinyin) wszystkich słów; tu wyszły błędy 提单 tídān i 冲床 chòngchuáng.
 
 Uwaga: część plików to kopie lub fragmenty (np. podręczniki Tsinghua UP to próbki rozdziałów). Do cytowania w pracy bierz tekst z oficjalnej strony wydawcy normy lub przepisu.
+
+## Artykuły recenzowane (Crossref, grudzień 2026)
+
+33. On the cost approach to the machinery and equipment valuation, Herald of CEMI (2018) – https://doi.org/10.33276/s0000090-2-1 – podejście kosztowe w wycenie maszyn.
+34. Depreciation and valuation accuracy, Journal of Valuation (1987) – https://doi.org/10.1108/eb008007 – zużycie a dokładność wyceny.
+35. 中国企业价值评估理论研究评价——兼论构建企业价值评估理论框架, Chinese Business Review (2006) – https://doi.org/10.17265/1537-1506/2006.10.006 – metody wyceny przedsiębiorstw w Chinach.
+36. Research on the Development of Machine Tool Industry in China, Chinese Journal of Engineering Science (中国工程科学, 2020) – https://doi.org/10.15302/j-sscae-2020.02.005 – chiński przemysł obrabiarkowy (M4).
+37. The Conformity of Cybersecure Hardware for Machinery Products, Europarättslig tidskrift (2023) – https://doi.org/10.53292/c3e75aab.f231956b – zgodność maszyn w nowym rozporządzeniu UE (M6).
+38. Understanding FOB and CIF Contracts: And When Property and Risk Pass in These Transactions, SSRN (2018) – https://doi.org/10.2139/ssrn.3278642 – przejście ryzyka przy FOB i CIF (M5).
+39. The Use of CIF Incoterms in Indonesia's Import Declarations, World Customs Journal (2015) – https://doi.org/10.55596/001c.93987 – CIF jako podstawa wartości celnej (M5).
+40. An introduction to uncertainty in measurement using the GUM, Chemometrics and Intelligent Laboratory Systems (2007) – https://doi.org/10.1016/j.chemolab.2006.12.003 – niepewność złożona wg GUM (zadania FIZ-07).
+
+Uwaga: chińskie czasopisma z bazy CNKI (np. o 成新率) zwykle nie mają DOI, więc Crossref ich nie znajduje.
