@@ -4,7 +4,7 @@
 <meta charset="utf-8" data-o>
 <meta name="viewport" content="width=device-width, initial-scale=1" data-o>
 <title data-o>Plan nauki ZI</title>
-<meta name="claude:search" content="Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych na studiach inżynierskich: matematyka, fizyka, grafika inżynierska, inżynieria jakości, symulacje i inżynieria produkcji. Każdy temat ma status, priorytet i zależności, a mapa semestrów pokazuje postęp jako kratki w stylu zeszytu inżynierskiego. Lista tematów z filtrami i podpowiedzią, co robić dalej, oraz zakładka z losowanymi zadaniami testowymi ABCDE z matematyki i fizyki, z podpowiedziami krok po kroku i rozwiązaniem." data-o>
+<meta name="claude:search" content="Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych na studiach inżynierskich: matematyka, fizyka, grafika inżynierska, inżynieria jakości, symulacje i inżynieria produkcji. Każdy temat ma status, priorytet i zależności, a mapa semestrów pokazuje postęp jako kratki w stylu zeszytu inżynierskiego. Lista tematów z filtrami i podpowiedzią, co robić dalej, oraz zakładka z losowanymi zadaniami testowymi ABCDE z matematyki i fizyki, z podpowiedziami krok po kroku, rozwiązaniem i listą przyjętych założeń." data-o>
 <link rel="preconnect" href="https://fonts.googleapis.com" data-o>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" data-o>
 <style data-o>
@@ -108,6 +108,9 @@ label.ck input{width:20px;height:20px}
 .qcard{background:var(--card);border:2px solid var(--ink);padding:clamp(16px,3vw,28px)}
 .qmeta{color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .qq{font-size:clamp(19px,2.2vw,23px);line-height:1.6;margin:12px 0 6px}
+.qza{font-size:14px;color:var(--mut);margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line)}
+.zal{margin:0 0 16px;padding-left:18px;font-size:14px}
+.zal li{margin:4px 0}
 .qtip{color:var(--mut);font-size:14px;margin:0 0 14px}
 .qopts{display:grid;gap:8px}
 .qopts button{font:inherit;font-size:17px;text-align:left;display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:4px}
@@ -200,7 +203,16 @@ label.ck input{width:20px;height:20px}
       <div class="qbar"><select id="qt" aria-label="Temat zadań"></select><button class="btn" id="qnew">Losuj inne zadanie</button></div>
       <div class="qgrid">
         <div class="qcard" id="qcard" aria-live="polite"></div>
-        <aside class="qside"><h3>Wyniki w tematach</h3><div id="qstats"></div><div class="bottom"><button class="btn" id="qreset">Wyzeruj wyniki</button></div></aside>
+        <aside class="qside"><h3>Przyjęte założenia</h3><ul class="zal">
+<li>Fizyka: g = 10 m/s², ale w zadaniach z wahadłem i sprężyną g = 9,81 m/s². Wartość jest też w treści zadania.</li>
+<li>Temperatura w kelwinach: T = t + 273 (nie 273,15).</li>
+<li>R = 8,31 J/(mol·K), woda ρ = 1000 kg/m³, powietrze n = 1.</li>
+<li>Pomijamy opór powietrza, tarcie w osiach i lepkość, chyba że treść mówi inaczej.</li>
+<li>Ciśnienie hydrostatyczne bez ciśnienia atmosferycznego.</li>
+<li>Niepewności: typ A z dzielnikiem n − 1, wielkość złożona metodą różniczki zupełnej. Prowadzący może wymagać niepewności złożonej (√ sumy kwadratów).</li>
+<li>Matematyka: kąty w radianach, C to stała całkowania.</li>
+<li>Wyniki są zaokrąglone. Jeśli Twój wynik różni się na ostatniej cyfrze, wybierz najbliższą odpowiedź.</li>
+</ul><h3>Wyniki w tematach</h3><div id="qstats"></div><div class="bottom"><button class="btn" id="qreset">Wyzeruj wyniki</button></div></aside>
       </div>
     </section>
   </div>
@@ -385,7 +397,15 @@ const SH={'MAT1-01':'Funkcje elementarne','MAT1-02':'Granice','MAT1-03':'Pochodn
 const tweak=a=>{const m=a.match(/−?\d+(?:,\d+)?/);if(!m)return[];const s=m[0],dp=(s.split(',')[1]||'').length,v=parseFloat(s.replace('−','-').replace(',','.'));const st=dp?10**-dp:1;const c=[v+st,v-st,v*2,-v,v/2,v+2*st,v*10,v/10];return c.map(x=>{const t=num(x,Math.max(dp,0));return a.slice(0,m.index)+t+a.slice(m.index+s.length)})};
 const bad=s=>s==null||/NaN|undefined|Infinity|null/.test(s);
 function make(id){for(let i=0;i<40;i++){const g=pick(G[id])();if(bad(g.q)||bad(g.a))continue;let w=[...new Set(g.w.filter(x=>!bad(x)&&x!==g.a))];if(w.length<2)continue;if(!g.fixed){w=shuf(w).slice(0,4);if(w.length<4)for(const t of shuf(tweak(g.a)))if(w.length<4&&t!==g.a&&!w.includes(t)&&!bad(t))w.push(t)}const opts=shuf([g.a,...w]);return{id,q:g.q,h:g.h,a:g.a,opts,ok:opts.indexOf(g.a)}}return null}
-return{G,make,SH};
+const ZA={'MAT1-04':['kąty w radianach'],'MAT2-01':['C oznacza dowolną stałą całkowania'],'MAT2-03':['zwykły iloczyn skalarny w R³'],'MAT2-05':['sumowanie od podanego n do ∞'],
+'FIZ-01':['g = 10 m/s²','pomijamy opór powietrza','1 km/h = 1/3,6 m/s'],
+'FIZ-02':['bryły jednorodne','toczenie bez poślizgu','pomijamy tarcie w osi obrotu'],
+'FIZ-03':['g = 10 m/s²','woda: ρ = 1000 kg/m³','ciecz nieściśliwa i bez lepkości','ciśnienie hydrostatyczne liczone bez ciśnienia atmosferycznego'],
+'FIZ-04':['gaz doskonały','T [K] = t [°C] + 273','R = 8,31 J/(mol·K)','I zasada: Q = ΔU + W, gdzie W to praca wykonana przez gaz'],
+'FIZ-05':['g = 9,81 m/s²','wahadło: małe wychylenia','sprężyna nieważka, bez tłumienia'],
+'FIZ-06':['powietrze: n = 1','soczewka cienka','kąty mierzone od normalnej'],
+'FIZ-07':['niepewność typu A: odchylenie s z dzielnikiem n − 1','niepewność względna wielkości złożonej: metoda różniczki zupełnej (suma niepewności względnych)','π ≈ 3,1416']};
+return{G,make,SH,ZA};
 })();
 </script>
 <script type="application/json" id="st" data-o>{"status":{},"stamp":0}</script>
@@ -560,7 +580,7 @@ function renderQ(){
   const done=picked>=0,t=byId[cur.id];
   const hs=done?cur.h:cur.h.slice(0,shown);
   $('qcard').innerHTML=`<div class="qmeta"><span>${cur.id} · ${esc(QZ.SH[cur.id])} · ${esc(t.p.n)}</span><span>zadanie ${ses.n+(done?0:1)} w tej sesji</span></div>
-<div class="qq">${cur.q}</div><p class="qtip">${done?'Rozwiązanie krok po kroku jest poniżej.':'Policz na kartce i wybierz odpowiedź.'}</p>
+<div class="qq">${cur.q}</div>${QZ.ZA[cur.id]?`<p class="qza"><b>Założenia:</b> ${QZ.ZA[cur.id].join("; ")}.</p>`:""}<p class="qtip">${done?'Rozwiązanie krok po kroku jest poniżej.':'Policz na kartce i wybierz odpowiedź.'}</p>
 <div class="qopts">${cur.opts.map((o,i)=>`<button data-opt="${i}" ${done?'disabled':''} class="${done&&i===cur.ok?'good':done&&i===picked?'wrong':''}"><b>${LET[i]}</b><span>${o}</span></button>`).join('')}</div>
 ${done?`<div class="qres ${picked===cur.ok?'ok':'no'}">${picked===cur.ok?'Dobrze!':'Niestety. Poprawna odpowiedź to '+LET[cur.ok]+'.'}</div>`:''}
 ${hs.length?`<ol class="qhints">${hs.map(x=>`<li>${x}</li>`).join('')}${done?`<li>Wynik: <b>${cur.a}</b></li>`:''}</ol>`:''}
