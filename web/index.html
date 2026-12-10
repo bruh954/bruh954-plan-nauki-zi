@@ -4,7 +4,7 @@
 <meta charset="utf-8" data-o>
 <meta name="viewport" content="width=device-width, initial-scale=1" data-o>
 <title data-o>Plan nauki ZI</title>
-<meta name="claude:search" content="Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych na studiach inżynierskich: matematyka, fizyka, grafika inżynierska, inżynieria jakości, symulacje i inżynieria produkcji. Każdy temat ma status, priorytet i zależności, a mapa semestrów pokazuje postęp jako kratki w stylu zeszytu inżynierskiego. Lista tematów z filtrami i podpowiedzią, co robić dalej, oraz zakładka z losowanymi zadaniami testowymi ABCDE z matematyki i fizyki, z podpowiedziami krok po kroku, rozwiązaniem i listą przyjętych założeń." data-o>
+<meta name="claude:search" content="Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych na studiach inżynierskich: matematyka, fizyka, grafika inżynierska, inżynieria jakości, symulacje i inżynieria produkcji. Każdy temat ma status, priorytet i zależności, a mapa semestrów pokazuje postęp jako kratki w stylu zeszytu inżynierskiego. Lista tematów z filtrami i podpowiedzią, co robić dalej, oraz zakładka z losowanymi zadaniami testowymi ABCDE z matematyki, fizyki i technicznego słownictwa chińskiego (znaki, pinyin, znaczenie), z podpowiedziami krok po kroku, rozwiązaniem i listą przyjętych założeń." data-o>
 <link rel="preconnect" href="https://fonts.googleapis.com" data-o>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" data-o>
 <style data-o>
@@ -111,6 +111,8 @@ label.ck input{width:20px;height:20px}
 .qza{font-size:14px;color:var(--mut);margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line)}
 .zal{margin:0 0 16px;padding-left:18px;font-size:14px}
 .zal li{margin:4px 0}
+.zh{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:1.35em;line-height:1.2}
+.qq .zh{font-size:1.9em;vertical-align:-.1em}
 .qtip{color:var(--mut);font-size:14px;margin:0 0 14px}
 .qopts{display:grid;gap:8px}
 .qopts button{font:inherit;font-size:17px;text-align:left;display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:4px}
@@ -194,7 +196,7 @@ label.ck input{width:20px;height:20px}
   <div id="quizv" hidden>
     <header class="head">
       <div>
-        <h1>Zadania z matematyki i fizyki</h1>
+        <h1>Zadania: matematyka, fizyka, chiński techniczny</h1>
         <p class="sub">Policz na kartce, potem wybierz odpowiedź. Podpowiedzi odsłaniają kolejne kroki. Liczby są losowane, więc zadań nie zabraknie. Klawisze: A–E odpowiedź, H podpowiedź, N następne.</p>
       </div>
       <div class="figs" id="qfigs" style="grid-template-columns:repeat(2,auto)"></div>
@@ -211,6 +213,7 @@ label.ck input{width:20px;height:20px}
 <li>Ciśnienie hydrostatyczne bez ciśnienia atmosferycznego.</li>
 <li>Niepewności: typ A z dzielnikiem n − 1, wielkość złożona metodą różniczki zupełnej. Prowadzący może wymagać niepewności złożonej (√ sumy kwadratów).</li>
 <li>Matematyka: kąty w radianach, C to stała całkowania.</li>
+<li>Chiński: znaki uproszczone, pinyin z tonami, znaczenia w kontekście technicznym.</li>
 <li>Wyniki są zaokrąglone. Jeśli Twój wynik różni się na ostatniej cyfrze, wybierz najbliższą odpowiedź.</li>
 </ul><h3>Wyniki w tematach</h3><div id="qstats"></div><div class="bottom"><button class="btn" id="qreset">Wyzeruj wyniki</button></div></aside>
       </div>
@@ -405,6 +408,34 @@ const ZA={'MAT1-04':['kąty w radianach'],'MAT2-01':['C oznacza dowolną stałą
 'FIZ-05':['g = 9,81 m/s²','wahadło: małe wychylenia','sprężyna nieważka, bez tłumienia'],
 'FIZ-06':['powietrze: n = 1','soczewka cienka','kąty mierzone od normalnej'],
 'FIZ-07':['niepewność typu A: odchylenie s z dzielnikiem n − 1','niepewność względna wielkości złożonej: metoda różniczki zupełnej (suma niepewności względnych)','π ≈ 3,1416']};
+
+// --- Chiński techniczny: [znaki, pinyin, znaczenie] ---
+const ZH={
+'CHN-01':['Matematyka',[['函数','hánshù','funkcja'],['极限','jíxiàn','granica'],['导数','dǎoshù','pochodna'],['积分','jīfēn','całka'],['微分','wēifēn','różniczka'],['矩阵','jǔzhèn','macierz'],['行列式','hánglièshì','wyznacznik'],['向量','xiàngliàng','wektor'],['方程','fāngchéng','równanie'],['不等式','bùděngshì','nierówność'],['级数','jíshù','szereg'],['特征值','tèzhēngzhí','wartość własna'],['坐标','zuòbiāo','współrzędna'],['概率','gàilǜ','prawdopodobieństwo'],['平均值','píngjūnzhí','średnia'],['标准差','biāozhǔnchā','odchylenie standardowe'],['对数','duìshù','logarytm'],['公式','gōngshì','wzór'],['百分比','bǎifēnbǐ','procent'],['曲线','qūxiàn','krzywa'],['斜率','xiélǜ','nachylenie (współczynnik kierunkowy)'],['角度','jiǎodù','kąt']]],
+'CHN-02':['Fizyka',[['速度','sùdù','prędkość'],['加速度','jiāsùdù','przyspieszenie'],['力','lì','siła'],['质量','zhìliàng','masa (w fizyce); także: jakość'],['能量','néngliàng','energia'],['功','gōng','praca (mechaniczna)'],['功率','gōnglǜ','moc'],['压强','yāqiáng','ciśnienie'],['温度','wēndù','temperatura'],['热量','rèliàng','ciepło'],['摩擦力','mócālì','siła tarcia'],['重力','zhònglì','siła ciężkości'],['动量','dòngliàng','pęd'],['频率','pínlǜ','częstotliwość'],['波长','bōcháng','długość fali'],['透镜','tòujìng','soczewka'],['电压','diànyā','napięcie'],['电流','diànliú','prąd elektryczny'],['电阻','diànzǔ','opór elektryczny'],['密度','mìdù','gęstość'],['测量','cèliáng','pomiar'],['误差','wùchā','błąd pomiaru'],['不确定度','bùquèdìngdù','niepewność pomiaru'],['振动','zhèndòng','drgania'],['熵','shāng','entropia']]],
+'CHN-03':['Rysunek techniczny i CAD',[['图纸','túzhǐ','rysunek techniczny (arkusz)'],['尺寸','chǐcùn','wymiar'],['公差','gōngchā','tolerancja'],['比例','bǐlì','skala'],['视图','shìtú','widok (rzut)'],['剖视图','pōushìtú','przekrój'],['主视图','zhǔshìtú','widok z przodu (główny)'],['俯视图','fǔshìtú','widok z góry'],['零件','língjiàn','część (element)'],['装配图','zhuāngpèitú','rysunek złożeniowy'],['三维模型','sānwéi móxíng','model 3D'],['草图','cǎotú','szkic'],['直径','zhíjìng','średnica'],['半径','bànjìng','promień'],['螺纹','luówén','gwint'],['表面粗糙度','biǎomiàn cūcāodù','chropowatość powierzchni'],['材料','cáiliào','materiał'],['标注','biāozhù','opis wymiarowy (wymiarowanie)'],['线宽','xiànkuān','grubość linii']]],
+'CHN-04':['Jakość',[['质量管理','zhìliàng guǎnlǐ','zarządzanie jakością'],['质量控制','zhìliàng kòngzhì','kontrola jakości'],['检验','jiǎnyàn','inspekcja (badanie wyrobu)'],['缺陷','quēxiàn','wada'],['不合格品','bùhégépǐn','wyrób niezgodny'],['合格','hégé','zgodny z wymaganiami'],['标准','biāozhǔn','norma'],['审核','shěnhé','audyt'],['持续改进','chíxù gǎijìn','ciągłe doskonalenie'],['六西格玛','liù xīgémǎ','Six Sigma'],['控制图','kòngzhìtú','karta kontrolna'],['过程能力','guòchéng nénglì','zdolność procesu'],['根本原因','gēnběn yuányīn','przyczyna źródłowa'],['客户满意度','kèhù mǎnyìdù','zadowolenie klienta'],['抽样','chōuyàng','pobieranie próbek'],['校准','jiàozhǔn','kalibracja'],['纠正措施','jiūzhèng cuòshī','działanie korygujące']]],
+'CHN-05':['Produkcja',[['生产','shēngchǎn','produkcja'],['工厂','gōngchǎng','fabryka'],['车间','chējiān','hala produkcyjna (wydział)'],['生产线','shēngchǎnxiàn','linia produkcyjna'],['设备','shèbèi','urządzenia (wyposażenie)'],['机床','jīchuáng','obrabiarka'],['库存','kùcún','zapasy'],['供应链','gōngyìngliàn','łańcuch dostaw'],['产能','chǎnnéng','zdolność produkcyjna'],['交货期','jiāohuòqī','termin dostawy'],['精益生产','jīngyì shēngchǎn','lean manufacturing'],['看板','kànbǎn','kanban'],['准时化生产','zhǔnshíhuà shēngchǎn','just in time (JIT)'],['瓶颈','píngjǐng','wąskie gardło'],['需求预测','xūqiú yùcè','prognozowanie popytu'],['物料需求计划','wùliào xūqiú jìhuà','MRP (planowanie potrzeb materiałowych)'],['维护','wéihù','utrzymanie ruchu (konserwacja)'],['安全','ānquán','bezpieczeństwo'],['效率','xiàolǜ','wydajność'],['成本','chéngběn','koszt'],['自动化','zìdònghuà','automatyzacja'],['机器人','jīqìrén','robot'],['约束理论','yuēshù lǐlùn','teoria ograniczeń']]],
+'CHN-06':['Jednostki i liczby',[['米','mǐ','metr'],['毫米','háomǐ','milimetr'],['厘米','límǐ','centymetr'],['公里','gōnglǐ','kilometr'],['千克','qiānkè','kilogram'],['秒','miǎo','sekunda'],['小时','xiǎoshí','godzina'],['牛顿','niúdùn','niuton'],['焦耳','jiāo\'ěr','dżul'],['瓦特','wǎtè','wat'],['帕斯卡','pàsīkǎ','paskal'],['摄氏度','shèshìdù','stopień Celsjusza'],['伏特','fútè','wolt'],['安培','ānpéi','amper'],['赫兹','hèzī','herc'],['百','bǎi','sto'],['千','qiān','tysiąc'],['万','wàn','dziesięć tysięcy'],['零','líng','zero'],['点','diǎn','przecinek dziesiętny (punkt)']]]
+};
+const CG={'数':'liczba','导':'prowadzić','积':'gromadzić','分':'dzielić, część','微':'mały','极':'skrajny','限':'granica','矩':'prostokąt','阵':'szyk','向':'kierunek','方':'kwadrat, strona','程':'przebieg','不':'nie','等':'równy','式':'wzór, forma','级':'stopień','特':'szczególny','征':'cecha','值':'wartość','坐':'siedzieć','标':'znak, oznaczać','概':'ogólny','率':'współczynnik','平':'płaski, równy','均':'równo rozłożony','准':'dokładny, norma','差':'różnica','对':'para, względem','百':'sto','比':'porównywać, stosunek','公':'ogólny, wspólny','曲':'zakrzywiony','线':'linia','斜':'ukośny','角':'kąt, róg','速':'szybki','度':'stopień, miara','力':'siła','质':'materia, jakość','能':'móc, energia','功':'praca, zasługa','压':'naciskać','强':'silny','温':'ciepły','热':'gorący','摩':'trzeć','擦':'trzeć','重':'ciężki','动':'ruch','频':'częsty','波':'fala','长':'długi','透':'przenikać','镜':'lustro, szkło','电':'elektryczność','流':'płynąć','阻':'opór, blokować','密':'gęsty','测':'mierzyć','误':'błąd','确':'pewny','定':'ustalony','振':'drgać','图':'rysunek','纸':'papier','尺':'miara, linijka','视':'patrzeć','剖':'rozcinać','主':'główny','俯':'patrzeć w dół','零':'zero, drobny','件':'element, sztuka','装':'montować','配':'dopasować','三':'trzy','维':'wymiar; utrzymywać','模':'wzorzec','型':'typ, forma','草':'trawa; szkic','直':'prosty','径':'średnica','半':'pół','螺':'ślimak, spirala','纹':'wzór z linii','表':'powierzchnia, zewnętrzna strona','面':'powierzchnia','粗':'gruby, szorstki','糙':'szorstki','材':'materiał','料':'surowiec','注':'adnotacja','宽':'szeroki','管':'zarządzać','理':'porządkować; teoria','控':'kontrolować','制':'system, kontrolować','检':'sprawdzać','验':'badać','缺':'brakować','陷':'wada, zapadać się','合':'zgodny','格':'norma, kratka','品':'produkt','审':'badać','核':'weryfikować','持':'trzymać','续':'ciągnąć dalej','改':'zmieniać','进':'iść naprzód','过':'przechodzić','根':'korzeń','本':'źródło; kapitał','原':'pierwotny','因':'przyczyna','客':'gość','户':'gospodarstwo, konto','满':'pełny','意':'myśl, zamiar','抽':'wyciągać','样':'próbka, wzór','校':'korygować','纠':'prostować','正':'prawidłowy','措':'układać','施':'stosować','生':'rodzić, wytwarzać','产':'wytwarzać, produkt','工':'praca','厂':'fabryka','车':'pojazd, maszyna','间':'pomieszczenie','设':'urządzać','备':'przygotować','机':'maszyna','床':'łóżko (tu: łoże)','库':'magazyn','存':'przechowywać','供':'dostarczać','应':'odpowiadać','链':'łańcuch','交':'przekazywać','货':'towar','期':'okres, termin','精':'precyzyjny','益':'korzyść','看':'patrzeć','板':'tablica','时':'czas','化':'-izacja (przemiana)','瓶':'butelka','颈':'szyja','需':'potrzebować','求':'żądać','预':'z góry','测':'mierzyć','物':'rzecz','计':'liczyć','划':'planować','护':'chronić','安':'spokojny, bezpieczny','全':'cały','效':'efekt','成':'stawać się','自':'sam','器':'urządzenie','人':'człowiek','约':'ograniczać','束':'wiązać','论':'teoria','米':'ryż; metr','毫':'mili-','厘':'centy-','里':'li (miara)','千':'tysiąc','克':'gram','秒':'sekunda','小':'mały','摄':'przyjmować','氏':'ród','万':'dziesięć tysięcy','点':'punkt, kropka'};
+const TONES={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',ü:'ǖǘǚǜ'};
+const TB={};for(const [b,t] of Object.entries(TONES))[...t].forEach((c,i)=>TB[c]=[b,i]);
+const toneVar=p=>{const idx=[...p].map((c,i)=>TB[c]?i:-1).filter(i=>i>=0);if(!idx.length)return null;const ch=[...p],i=pick(idx),[b,t]=TB[ch[i]];const o=[0,1,2,3].filter(x=>x!==t);ch[i]=TONES[b][pick(o)];return ch.join('')};
+const zh=s=>`<span class="zh">${s}</span>`;
+const gl=w=>{const g=[...w].filter((c,i,a)=>a.indexOf(c)===i&&CG[c]).map(c=>`${zh(c)} = ${CG[c]}`);return g.length?'Znaki: '+g.join('; ')+'.':'To słowo zapisuje się jednym znakiem bez prostszych części; zapamiętaj je w całości.'};
+const others=(L,w,n,sameLen)=>{let o=L.filter(x=>x!==w);if(sameLen){const s=o.filter(x=>[...x[0]].length===[...w[0]].length);if(s.length>=n)o=s}return shuf(o).slice(0,n)};
+const TONE_H='Tony: ā – wysoki równy, á – rosnący, ǎ – opadająco-rosnący, à – opadający.';
+for(const [id,[cat,L]] of Object.entries(ZH)){
+ G[id]=[
+ ()=>{const w=pick(L);return{q:`Co znaczy ${zh(w[0])}?`,a:w[2],w:others(L,w,4).map(x=>x[2]),h:[`Czytanie: ${w[1]}.`,gl(w[0]),`Kategoria: ${cat.toLowerCase()}.`]}},
+ ()=>{const w=pick(L);return{q:`Jak po chińsku jest „${w[2]}”?`,a:zh(w[0]),w:others(L,w,4,1).map(x=>zh(x[0])),h:[`Czytanie: ${w[1]}.`,`Liczba znaków: ${[...w[0]].length}.`,`Pierwszy znak: ${zh(w[0][0])}${CG[w[0][0]]?' ('+CG[w[0][0]]+')':''}.`]}},
+ ()=>{const w=pick(L);const tv=[toneVar(w[1]),toneVar(w[1]),toneVar(w[1])];return{q:`Jak się czyta ${zh(w[0])}?`,a:w[1],w:[...tv.slice(0,2),...others(L,w,3,1).map(x=>x[1]),tv[2]],h:[`Znaczenie: ${w[2]}.`,TONE_H,'Uważaj: część odpowiedzi różni się tylko tonem.']}},
+ ()=>{const w=pick(L);return{q:`Które słowo czyta się „${w[1]}”?`,a:`${zh(w[0])} – ${w[2]}`,w:others(L,w,4,1).map(x=>`${zh(x[0])} – ${x[2]}`),h:[`Liczba sylab: ${[...w[0]].length}.`,`Znaczenie: ${w[2]}.`,gl(w[0])]}}
+ ];
+ SH[id]=cat+' po chińsku';
+ ZA[id]=['znaki uproszczone (jak w Chinach kontynentalnych)','pinyin z oznaczeniem tonów','znaczenia w kontekście technicznym'];
+}
 return{G,make,SH,ZA};
 })();
 </script>
@@ -569,18 +600,18 @@ $('copy').addEventListener('click',async()=>{
 const QK=Object.keys(QZ.G),LET='ABCDE';
 let QS={};try{QS=JSON.parse(localStorage.getItem('pnzi-quiz')||'{}')||{}}catch(e){}
 let cur=null,shown=0,picked=-1,ses={n:0,ok:0};
-const grp=[['Matematyka 1','MAT1'],['Matematyka 2','MAT2'],['Fizyka techniczna','FIZ']];
-$('qt').innerHTML='<optgroup label="Mieszane"><option value="ALL">Wszystkie tematy</option><option value="MAT">Cała matematyka</option><option value="FIZ">Cała fizyka</option><option value="WT">Tematy, które mam w trakcie</option></optgroup>'+grp.map(([n,p])=>`<optgroup label="${n}">${QK.filter(k=>k.startsWith(p+'-')).map(k=>`<option value="${k}">${k} · ${esc(QZ.SH[k])}</option>`).join('')}</optgroup>`).join('');
+const grp=[['Matematyka 1','MAT1'],['Matematyka 2','MAT2'],['Fizyka techniczna','FIZ'],['Chiński techniczny','CHN']];
+$('qt').innerHTML='<optgroup label="Mieszane"><option value="ALL">Wszystkie tematy</option><option value="MAT">Cała matematyka</option><option value="FIZ">Cała fizyka</option><option value="CHN">Cały chiński techniczny</option><option value="WT">Tematy, które mam w trakcie</option></optgroup>'+grp.map(([n,p])=>`<optgroup label="${n}">${QK.filter(k=>k.startsWith(p+'-')).map(k=>`<option value="${k}">${k} · ${esc(QZ.SH[k])}</option>`).join('')}</optgroup>`).join('');
 try{const v=localStorage.getItem('pnzi-qt');if(v&&[...$('qt').options].some(o=>o.value===v))$('qt').value=v}catch(e){}
 function saveQT(){try{localStorage.setItem('pnzi-qt',$('qt').value)}catch(e){}}
-function pool(){const v=$('qt').value;if(v==='ALL')return QK;if(v==='MAT')return QK.filter(k=>k.startsWith('MAT'));if(v==='FIZ')return QK.filter(k=>k.startsWith('FIZ'));if(v==='WT'){const w=QK.filter(k=>S[k]==='w_trakcie');return w.length?w:QK}return[v]}
+function pool(){const v=$('qt').value;if(v==='ALL')return QK;if(v==='MAT')return QK.filter(k=>k.startsWith('MAT'));if(v==='FIZ')return QK.filter(k=>k.startsWith('FIZ'));if(v==='CHN')return QK.filter(k=>k.startsWith('CHN'));if(v==='WT'){const w=QK.filter(k=>S[k]==='w_trakcie');return w.length?w:QK}return[v]}
 function newQ(){const p=pool();cur=QZ.make(p[Math.floor(Math.random()*p.length)]);shown=0;picked=-1;renderQ()}
 function renderQ(){
   if(!cur){$('qcard').innerHTML='<div class="empty">Nie udało się wylosować zadania. Kliknij „Losuj inne zadanie”.</div>';return}
   const done=picked>=0,t=byId[cur.id];
   const hs=done?cur.h:cur.h.slice(0,shown);
-  $('qcard').innerHTML=`<div class="qmeta"><span>${cur.id} · ${esc(QZ.SH[cur.id])} · ${esc(t.p.n)}</span><span>zadanie ${ses.n+(done?0:1)} w tej sesji</span></div>
-<div class="qq">${cur.q}</div>${QZ.ZA[cur.id]?`<p class="qza"><b>Założenia:</b> ${QZ.ZA[cur.id].join("; ")}.</p>`:""}<p class="qtip">${done?'Rozwiązanie krok po kroku jest poniżej.':'Policz na kartce i wybierz odpowiedź.'}</p>
+  $('qcard').innerHTML=`<div class="qmeta"><span>${cur.id} · ${esc(QZ.SH[cur.id])} · ${esc(t?t.p.n:'Chiński techniczny')}</span><span>zadanie ${ses.n+(done?0:1)} w tej sesji</span></div>
+<div class="qq">${cur.q}</div>${QZ.ZA[cur.id]?`<p class="qza"><b>Założenia:</b> ${QZ.ZA[cur.id].join("; ")}.</p>`:""}<p class="qtip">${done?'Rozwiązanie krok po kroku jest poniżej.':(cur.id.startsWith('CHN')?'Wybierz odpowiedź; podpowiedzi pokażą czytanie i znaczenie znaków.':'Policz na kartce i wybierz odpowiedź.')}</p>
 <div class="qopts">${cur.opts.map((o,i)=>`<button data-opt="${i}" ${done?'disabled':''} class="${done&&i===cur.ok?'good':done&&i===picked?'wrong':''}"><b>${LET[i]}</b><span>${o}</span></button>`).join('')}</div>
 ${done?`<div class="qres ${picked===cur.ok?'ok':'no'}">${picked===cur.ok?'Dobrze!':'Niestety. Poprawna odpowiedź to '+LET[cur.ok]+'.'}</div>`:''}
 ${hs.length?`<ol class="qhints">${hs.map(x=>`<li>${x}</li>`).join('')}${done?`<li>Wynik: <b>${cur.a}</b></li>`:''}</ol>`:''}
