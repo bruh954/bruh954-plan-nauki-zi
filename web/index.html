@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" data-o>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-o>
+<title data-o>Plan nauki ZI</title>
+<meta name="claude:search" content="Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych na studiach inżynierskich: matematyka, fizyka, grafika inżynierska, inżynieria jakości, symulacje i inżynieria produkcji. Każdy temat ma status, priorytet i zależności, a mapa semestrów pokazuje postęp jako kratki w stylu zeszytu inżynierskiego. Lista zadań do nauki z filtrami i podpowiedzią, co robić dalej." data-o>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-o>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" data-o>
+<style data-o>
+/* VOICE everyday: a study plan used every week, calm and practical
+   IDEA an engineering notebook sheet: squared paper, pencil marks, a drafting title block
+   PICTURE the term map: each subject a row on a 5-term track, each topic a square you fill in
+   COLOUR squared white paper, graphite ink, blue = w trakcie, green = zrobione, red pencil = wysoki priorytet
+   TYPE Archivo 800 for titles and figures, Archivo for text
+   LAYOUT title block with progress figures, map full width beneath; then next-up cards, filters, list by stage; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#14171c);--grid:light-dark(#e6ebf1,#1f242c);--ink:light-dark(#16191e,#e8ebef);--mut:light-dark(#5b6370,#9aa3b0);--line:light-dark(#cfd6de,#323944);--card:light-dark(#ffffff,#1a1e24);--blue:light-dark(#1f5fd1,#6ea0ff);--green:light-dark(#1d8a4e,#4cc382);--red:light-dark(#d1293d,#ff6b7a);--empty:light-dark(#ffffff,#1a1e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;font-weight:700}
+.sub{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border:2px solid var(--ink);background:var(--card);padding:18px 20px}
+.figs{display:grid;grid-template-columns:repeat(3,auto);gap:0;border-left:1px solid var(--line)}
+.fg{padding:0 18px;border-right:1px solid var(--line)}.fg:last-child{border-right:0}
+.fg b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fg span{color:var(--mut);font-size:14px;white-space:nowrap}
+.bar{height:10px;border:1px solid var(--ink);margin-top:14px;display:flex;background:var(--empty)}
+.bar i{display:block;height:100%}
+.map{border:2px solid var(--ink);border-top:0;background:var(--card)}
+.mrow{display:grid;grid-template-columns:15em repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.mrow>div{padding:10px 8px;border-left:1px solid var(--line)}
+.mrow>div:first-child{border-left:0;font-weight:600;font-size:15px}
+.mhead>div{font-weight:700;font-size:14px;padding:8px}
+.mhead small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.now{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.mrow .nm small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.sq{display:flex;flex-wrap:wrap;gap:5px}
+.sq button{width:20px;height:20px;padding:0;border:1.5px solid var(--ink);background:var(--empty);cursor:pointer;position:relative}
+.sq button.w{background:linear-gradient(135deg,var(--blue) 50%,var(--empty) 50%)}
+.sq button.z{background:var(--green);border-color:var(--green)}
+.sq button.hi::after{content:"";position:absolute;right:-4px;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.sq button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mpct{font-size:13px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);padding:10px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border:1.5px solid var(--ink);display:inline-block}
+section{margin-top:36px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.nc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:6px}
+.nc.w{border-left-color:var(--blue)}
+.nc .id{font-weight:700;font-size:14px;color:var(--mut)}
+.nc p{margin:0;font-size:15px}
+.nc button{align-self:flex-start;margin-top:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:16px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:44px}
+input[type=search]{flex:1 1 14em}
+label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px;white-space:nowrap}
+label.ck input{width:20px;height:20px}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;border-radius:4px}
+.btn:hover{background:var(--grid)}
+.stage{margin-bottom:26px}
+.stage h3{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stage h3 small{color:var(--mut);font-weight:400;font-size:14px}
+.t{background:var(--card);border:1px solid var(--line);border-top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:10px 12px;align-items:center}
+.t:first-of-type{border-top:1px solid var(--line)}
+.t.done .tt{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.tt{all:unset;cursor:pointer;display:block;font-size:15.5px;line-height:1.4}
+.tt:focus-visible{outline:3px solid var(--blue)}
+.tt .id{font-weight:700;margin-right:8px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:13px;color:var(--mut)}
+.pr{font-weight:700;white-space:nowrap}.pr.wysoki{color:var(--red)}
+.lock{white-space:nowrap}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;min-height:40px;padding:6px 10px;border:0;border-left:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true].todo{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true].w_trakcie{background:var(--blue);color:#fff}
+.seg button[aria-pressed=true].zrobione{background:var(--green);color:#fff}
+.det{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:10px;font-size:15px;display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px}
+.det dt{color:var(--mut)}.det dd{margin:0}
+.det a{color:var(--blue)}
+.dep{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border:1px solid var(--line);border-radius:10px;font-size:13px;cursor:pointer;background:var(--bg);color:var(--ink);font-family:inherit}
+.dep.ok{border-color:var(--green);color:var(--green)}
+.empty{padding:20px;background:var(--card);border:1px dashed var(--line);color:var(--mut)}
+.todo-list{background:var(--card);border:1px solid var(--line);padding:14px 18px 14px 34px;margin:0}
+.todo-list li{margin:4px 0}
+.bottom{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#save{color:var(--mut);font-size:14px}
+.flash{animation:fl 1.2s ease-out}
+@keyframes fl{from{background:color-mix(in srgb,var(--blue) 25%,var(--card))}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0}.fg:first-child{padding-left:0}.mrow{grid-template-columns:repeat(5,minmax(0,1fr))}.mrow>div:first-child{grid-column:1/-1;border-left:0;padding-bottom:0}.mrow>div:nth-child(2){border-left:0}.mhead>div:first-child{display:none}.sq button{width:18px;height:18px}}
+@media(max-width:600px){.t{grid-template-columns:minmax(0,1fr)}.det{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:6px}.fg{padding:0 10px}.mrow>div{padding:8px 4px}.mhead small{display:none}}
+</style>
+</head>
+<body>
+<div id="app" data-o>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <h1>Plan nauki: przedmioty ścisłe i techniczne</h1>
+      <p class="sub">Zarządzanie inżynierskie PG, niestacjonarne, scenariusz bardzo optymistyczny. Kliknij kratkę albo status tematu, żeby zapisać postęp.</p>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </header>
+  <div class="map" id="map" role="table" aria-label="Mapa przedmiotów i terminów"></div>
+  <div class="legend">
+    <span><i></i>do zrobienia</span>
+    <span><i style="background:linear-gradient(135deg,var(--blue) 50%,var(--empty) 50%)"></i>w trakcie</span>
+    <span><i style="background:var(--green);border-color:var(--green)"></i>zrobione</span>
+    <span><i style="border-radius:50%;width:8px;height:8px;border:0;background:var(--red)"></i>wysoki priorytet</span>
+  </div>
+
+  <section>
+    <h2>Co dalej</h2>
+    <div class="next" id="next"></div>
+  </section>
+
+  <section>
+    <h2>Tematy</h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Szukaj w tematach i umiejętnościach" aria-label="Szukaj">
+      <select id="fp" aria-label="Przedmiot"></select>
+      <select id="fpr" aria-label="Priorytet"><option value="">Każdy priorytet</option><option value="wysoki">Wysoki</option><option value="sredni">Średni</option><option value="niski">Niski</option></select>
+      <select id="fs" aria-label="Status"><option value="">Każdy status</option><option value="todo">Do zrobienia</option><option value="w_trakcie">W trakcie</option><option value="zrobione">Zrobione</option><option value="nie">Niezrobione</option></select>
+      <label class="ck"><input type="checkbox" id="fr">Tylko gotowe do nauki</label>
+    </div>
+    <div id="list"></div>
+    <div class="bottom">
+      <button class="btn" id="undo" disabled>Cofnij zmianę</button>
+      <button class="btn" id="copy">Kopiuj statusy jako YAML</button>
+      <button class="btn" id="reset">Wyczyść wszystkie statusy</button>
+      <span id="save" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Do uzupełnienia po publikacji kart</h2>
+    <ul class="todo-list">
+      <li>Brak kart w katalogu ECTS: Zarządzanie produkcją, Systemowe zarządzanie jakością, Współczesne koncepcje zarządzania produkcją, Organizacja procesów pracy, Ergonomia techniczna, Systemy informatyczne przedsiębiorstw. Tematy trzeba dopisać.</li>
+      <li>Potwierdzić narzędzie do modelowania 3D (AutoCAD jest w sylabusie, Fusion 360 i Inventor tylko w literaturze).</li>
+      <li>Sprawdzić, czy karty Matematyki i Fizyki po aktualizacji dodają wymagania wstępne (teraz pole jest puste).</li>
+      <li>Poziom i priorytet tematów to ocena autora planu, nie zapis z kart.</li>
+    </ul>
+  </section>
+</div>
+</div>
+<script type="application/json" id="st" data-o>{"status":{},"stamp":0}</script>
+<script id="main" data-o>
+{
+const TPL_HEAD=[...document.head.children].filter(e=>e.hasAttribute('data-o')).map(e=>e.outerHTML).join('\n');
+const TPL_BODY=[...document.body.children].filter(e=>e.hasAttribute('data-o')&&e.id!=='st').map(e=>e.outerHTML);
+
+const P=[
+ {n:'Matematyka 1',s:'MAT1',k:395005,t:'Z1',e:6,h:45},
+ {n:'Matematyka 2',s:'MAT2',k:395007,t:'L1',e:6,h:45},
+ {n:'Fizyka techniczna',s:'FIZ',k:395008,t:'L1',e:6,h:36},
+ {n:'Grafika inżynierska i modelowanie 3D',s:'GRA',k:395761,t:'L1',e:2,h:18},
+ {n:'Inżynieria jakości',s:'JAK',k:395027,t:'Z2',e:5,h:45},
+ {n:'Modelowanie symulacyjne procesów',s:'SYM',k:395026,t:'Z2',e:6,h:45},
+ {n:'Inżynieria produkcji',s:'PRO',k:395019,t:'L2',e:5,h:36}];
+const TERMS=[['Z1','zima 2026/27'],['L1','lato 2027'],['Z2','zima 2027/28'],['L2','lato 2028'],['Z3','zima 2028/29']];
+const NOW='Z1';
+const ET={E1:'przed startem',E2:'w trakcie Z1',E3:'przed Z2',E4:'przed L2'};
+const T=[
+['MAT1-01','E1','Funkcje elementarne (wartość bezwzględna, wielomiany, wymierne, potęgowe, wykładnicze, logarytmiczne, trygonometryczne i odwrotne trygonometryczne)','liceum','wysoki','Rysować wykresy i znać własności funkcji, rozwiązywać równania i nierówności (także z wartością bezwzględną)',[]],
+['MAT1-02','E1','Ciągi liczbowe, granice ciągów i funkcji, ciągłość','liceum rozszerzone','wysoki','Obliczać granice, rozpoznawać symbole nieoznaczone',['MAT1-01']],
+['MAT1-03','E1','Pochodne i różniczki, monotoniczność i ekstrema lokalne, wklęsłość, wypukłość i punkty przegięcia, asymptoty','liceum rozszerzone','wysoki','Liczyć pochodne funkcji złożonych, wykonać pełne badanie przebiegu zmienności funkcji',['MAT1-02']],
+['MAT1-04','E1',"Twierdzenia Rolle'a, Lagrange'a, reguła de l'Hospitala, wzór Taylora i Maclaurina",'studia','sredni',"Stosować regułę de l'Hospitala do granic, rozwijać proste funkcje w szereg Taylora",['MAT1-03']],
+['MAT1-05','E1','Macierze (własności i działania), wyznaczniki, układy równań liniowych','studia (układy równań częściowo liceum)','wysoki','Wykonywać działania na macierzach, liczyć wyznaczniki, rozwiązywać układy równań (Gauss, Cramer)',[]],
+['MAT2-01','E2','Całka nieoznaczona jednej zmiennej, całkowanie przez części i przez podstawienie, całkowanie funkcji wymiernych, trygonometrycznych i niewymiernych','studia','wysoki','Stosować standardowe metody całkowania na zadaniach rachunkowych',['MAT1-03']],
+['MAT2-02','E2','Całka oznaczona Riemanna, wzór Newtona-Leibniza, metody obliczeniowe, całki niewłaściwe','studia','wysoki','Liczyć pole pod krzywą, obliczać całki oznaczone i badać zbieżność całek niewłaściwych',['MAT2-01']],
+['MAT2-03','E2','Algebra macierzy, geometria przestrzeni n-wymiarowej (wektory, długość, kąt), przestrzenie i podprzestrzenie liniowe, niezależność liniowa, baza i wymiar','studia','sredni','Operować wektorami w n wymiarach, wyznaczać bazę i wymiar przestrzeni',['MAT1-05']],
+['MAT2-04','E2','Wartości i wektory własne, formy kwadratowe','studia','sredni','Obliczać wartości i wektory własne macierzy, badać określoność formy kwadratowej',['MAT1-05','MAT2-03']],
+['MAT2-05','E2','Szeregi liczbowe i potęgowe','studia','sredni','Badać zbieżność szeregów (kryteria), wyznaczać promień zbieżności',['MAT1-02']],
+['MAT2-06','E2','Ekstrema funkcji dwóch i więcej zmiennych oraz ekstrema warunkowe','studia','sredni',"Liczyć pochodne cząstkowe, znajdować ekstrema, stosować mnożniki Lagrange'a",['MAT1-03','MAT2-04']],
+['MAT2-07','E2','Liniowe równania różniczkowe','studia','niski','Rozwiązywać najprostsze typy liniowych równań różniczkowych',['MAT2-01']],
+['FIZ-01','E2','Wektory i działania na nich, wielkości skalarne i wektorowe; kinematyka i dynamika punktu materialnego, ruch prostoliniowy i krzywoliniowy','liceum','wysoki','Rozkładać wektory na składowe, stosować zasady dynamiki Newtona, liczyć pracę, energię i pęd',[]],
+['FIZ-02','E2','Dynamika bryły sztywnej, układy cząstek, układy inercjalne i nieinercjalne','liceum rozszerzone lub studia','sredni','Liczyć moment siły, moment bezwładności, stosować zasadę zachowania momentu pędu',['FIZ-01']],
+['FIZ-03','E2','Elementy mechaniki płynów','liceum','sredni','Liczyć ciśnienie, stosować prawo Pascala i Archimedesa, równanie ciągłości i Bernoulliego',['FIZ-01']],
+['FIZ-04','E2','Termodynamika, przemiany gazu doskonałego, entropia, teoria kinetyczna gazów, elementy fizyki statystycznej','liceum oraz studia (entropia, fizyka statystyczna)','wysoki','Stosować równanie stanu gazu, I i II zasadę termodynamiki, rozumieć entropię jako pojęcie',[]],
+['FIZ-05','E2','Ruch drgający i falowy','liceum','wysoki','Opisywać drgania harmoniczne (okres, częstotliwość), znać podstawy fal i interferencji',['FIZ-01']],
+['FIZ-06','E2','Elementy optyki falowej i geometrycznej','liceum','sredni','Stosować równanie soczewki, prawa odbicia i załamania, znać interferencję i dyfrakcję',['FIZ-05']],
+['FIZ-07','E2',"Laboratorium (18 h): opracowanie wyników pomiarów i niepewności; 10 ćwiczeń (gęstość cieczy, wahadło proste, moduł Younga, przenikalność elektryczna, fale dźwiękowe w prętach, ogniskowa soczewek, rozszerzalność cieplna, mostek Wheatstone'a, pierścienie Newtona, widma emisyjne)",'liceum oraz studia','wysoki','Liczyć średnią i niepewność pomiarową, wykonywać wykresy, pisać sprawozdanie z ćwiczenia',[]],
+['GRA-01','E2','Rysunek techniczny (rodzaje i grubości linii, formaty arkuszy, zasady rzutowania, wymiarowanie i opisy)','studia','sredni','Czytać i wykonywać rysunki, wymiarować elementy',[]],
+['GRA-02','E2','AutoCAD (część I) i modelowanie 3D (część II: bryły proste, z szkiców płaskich, swobodne, złożenia, wizualizacja, dokumentacja rysunkowa)','studia','sredni','Obsługiwać AutoCAD i budować model 3D z dokumentacją. Karta wymienia w literaturze też Fusion 360 i Inventor, więc trzeba sprawdzić, które narzędzie jest używane na zajęciach',['GRA-01']],
+['JAK-01','E3','Zmienność, stabilność i zdolność procesu, podstawowe narzędzia analizy danych ilościowych','studia (statystyka znana z MSG)','niski','Odnowić statystykę opisową i rozkład normalny',[]],
+['JAK-02','E3','Six Sigma i DMAIC, analiza systemów pomiarowych (MSA), statystyczna kontrola procesu (SPC), prawdopodobieństwo i ryzyko wyrobów niezgodnych','studia','sredni','Czytać karty kontrolne, liczyć wskaźniki zdolności procesu, stosować schemat DMAIC',['JAK-01']],
+['JAK-03','E3','Podstawy metrologii, walidacja narzędzi pomiarowych, rysunek techniczny','studia','sredni','Rozumieć niepewność i błąd pomiaru, odczytywać rysunek',['GRA-01']],
+['SYM-01','E3','Systemy i modele kolejkowe, wybrane zagadnienia teorii kolejek, statyczna i dynamiczna struktura modeli symulacyjnych','studia (prawdopodobieństwo z liceum)','sredni','Znać rozkłady Poissona i wykładniczy, zbudować prosty model kolejki z opisu',[]],
+['SYM-02','E3','Laboratorium (27 h): mapy procesów, narzędzie iGrafx Process, scenariusze, eksperymenty symulacyjne, analiza wyników, prototyp w platformie no-code','studia','niski','Obsługiwać iGrafx, na którym wykonuje się laboratoria; karta nie podaje wymagań z matematyki i statystyki',['SYM-01']],
+['PRO-01','E4','Planowanie i sterowanie produkcją (prognozowanie popytu, planowanie zdolności, S&OP, MPS, MRP, ERP, APS, MES)','studia','niski','Wykonywać obliczenia prognoz i zdolności produkcyjnej oraz prosty bilans MRP. Karta nie podaje jawnych metod matematycznych',[]],
+['PRO-02','E4','Systemy ciągnione i JIT (kanban, heijunka, supermarkety), Teoria Ograniczeń i metoda DBR','studia','niski','Rozumieć zasady kanban i heijunka oraz schemat DBR',['PRO-01']]
+].map(([id,et,temat,poziom,pr,umiec,dep])=>{const p=P.find(x=>id.startsWith(x.s+'-'));return{id,et,temat,poziom,pr,umiec,dep,p}});
+const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+const PRW={wysoki:0,sredni:1,niski:2},PRL={wysoki:'wysoki',sredni:'średni',niski:'niski'};
+const SL={todo:'Do zrobienia',w_trakcie:'W trakcie',zrobione:'Zrobione'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+let saved={status:{},stamp:0};
+try{saved=JSON.parse($('st').textContent)}catch(e){}
+try{const l=JSON.parse(localStorage.getItem('pnzi-state')||'null');if(l&&l.stamp>(saved.stamp||0))saved=l}catch(e){}
+const S=Object.fromEntries(T.map(t=>[t.id,['todo','w_trakcie','zrobione'].includes(saved.status?.[t.id])?saved.status[t.id]:'todo']));
+let stamp=saved.stamp||0;
+const hist=[];
+let open=new Set();
+let F={q:'',p:'',pr:'',s:'',r:false};
+try{Object.assign(F,JSON.parse(localStorage.getItem('pnzi-f')||'{}'))}catch(e){}
+
+const ready=t=>t.dep.every(d=>S[d]==='zrobione');
+
+function renderHead(){
+  const n=T.length,z=T.filter(t=>S[t.id]==='zrobione').length,w=T.filter(t=>S[t.id]==='w_trakcie').length;
+  const hi=T.filter(t=>t.pr==='wysoki'),hz=hi.filter(t=>S[t.id]==='zrobione').length;
+  $('figs').innerHTML=`<div class="fg"><b>${z}/${n}</b><span>tematów zrobionych</span></div><div class="fg"><b>${w}</b><span>w trakcie</span></div><div class="fg"><b>${hz}/${hi.length}</b><span>z priorytetem wysokim</span></div>`;
+  $('bar').innerHTML=`<i style="width:${z/n*100}%;background:var(--green)"></i><i style="width:${w/n*100}%;background:var(--blue)"></i>`;
+}
+function renderMap(){
+  let h=`<div class="mrow mhead" role="row"><div role="columnheader">Przedmiot</div>${TERMS.map(([k,d])=>`<div role="columnheader" class="${k===NOW?'now':''}">${k}${k===NOW?' · teraz':''}<small>${d}</small></div>`).join('')}</div>`;
+  h+=P.map(p=>{
+    const ts=T.filter(t=>t.p===p),z=ts.filter(t=>S[t.id]==='zrobione').length;
+    return `<div class="mrow" role="row"><div class="nm" role="rowheader">${esc(p.n)}<small>${p.e} ECTS · ${p.h} h</small></div>${TERMS.map(([k])=>`<div role="cell" class="${k===NOW?'now':''}">${k===p.t?`<div class="sq">${ts.map(t=>`<button class="${S[t.id]==='zrobione'?'z':S[t.id]==='w_trakcie'?'w':''} ${t.pr==='wysoki'?'hi':''}" data-go="${t.id}" title="${t.id}: ${esc(SL[S[t.id]])}" aria-label="${t.id}, ${SL[S[t.id]]}"></button>`).join('')}</div><div class="mpct">${z}/${ts.length}</div>`:''}</div>`).join('')}</div>`;
+  }).join('');
+  $('map').innerHTML=h;
+}
+function renderNext(){
+  const c=T.filter(t=>S[t.id]!=='zrobione'&&ready(t)).sort((a,b)=>(S[b.id]==='w_trakcie')-(S[a.id]==='w_trakcie')||a.et.localeCompare(b.et)||PRW[a.pr]-PRW[b.pr]).slice(0,4);
+  $('next').innerHTML=c.length?c.map(t=>`<div class="nc ${S[t.id]==='w_trakcie'?'w':''}"><span class="id">${t.id} · ${esc(t.p.n)} · ${ET[t.et]}</span><p>${esc(t.temat)}</p><span class="meta"><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${S[t.id]==='w_trakcie'?'w trakcie':'gotowy do nauki'}</span></span><button class="btn" data-set="${t.id}" data-v="${S[t.id]==='w_trakcie'?'zrobione':'w_trakcie'}">${S[t.id]==='w_trakcie'?'Oznacz jako zrobione':'Zacznij'}</button></div>`).join(''):`<div class="empty">Wszystko zrobione. Czas dopisać tematy z nowych kart.</div>`;
+}
+function renderList(){
+  const q=F.q.trim().toLowerCase();
+  const vis=T.filter(t=>(!F.p||t.p.s===F.p)&&(!F.pr||t.pr===F.pr)&&(!F.s||(F.s==='nie'?S[t.id]!=='zrobione':S[t.id]===F.s))&&(!F.r||(ready(t)&&S[t.id]!=='zrobione'))&&(!q||(t.id+' '+t.temat+' '+t.umiec+' '+t.p.n).toLowerCase().includes(q)));
+  const h=Object.keys(ET).map(e=>{
+    const ts=vis.filter(t=>t.et===e);if(!ts.length)return'';
+    const all=T.filter(t=>t.et===e),z=all.filter(t=>S[t.id]==='zrobione').length;
+    return `<div class="stage"><h3>${e}: ${ET[e]}<small>${z}/${all.length} zrobione</small></h3>${ts.map(row).join('')}</div>`;
+  }).join('');
+  $('list').innerHTML=h||`<div class="empty">Żaden temat nie pasuje do filtrów.</div>`;
+}
+function row(t){
+  const st=S[t.id],r=ready(t),o=open.has(t.id),miss=t.dep.filter(d=>S[d]!=='zrobione');
+  return `<div class="t ${st==='zrobione'?'done':''}" id="t-${t.id}">
+<div><button class="tt" data-tog="${t.id}" aria-expanded="${o}"><span class="id">${t.id}</span>${esc(t.temat)}</button>
+<div class="meta"><span>${esc(t.p.n)} · ${t.p.t}</span><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${esc(t.poziom)}</span>${!r&&st!=='zrobione'?`<span class="lock">wymaga: ${miss.join(', ')}</span>`:''}</div></div>
+<div class="seg" role="group" aria-label="Status ${t.id}">${Object.keys(SL).map(v=>`<button class="${v}" data-set="${t.id}" data-v="${v}" aria-pressed="${st===v}">${SL[v]}</button>`).join('')}</div>
+${o?`<dl class="det"><dt>Co trzeba umieć</dt><dd>${esc(t.umiec)}</dd><dt>Zależy od</dt><dd>${t.dep.length?t.dep.map(d=>`<button class="dep ${S[d]==='zrobione'?'ok':''}" data-go="${d}">${d} · ${SL[S[d]].toLowerCase()}</button>`).join(''):'nic, można zacząć od razu'}</dd><dt>Odblokowuje</dt><dd>${T.filter(x=>x.dep.includes(t.id)).map(x=>`<button class="dep" data-go="${x.id}">${x.id}</button>`).join('')||'—'}</dd><dt>Karta przedmiotu</dt><dd><a href="https://ects.pg.edu.pl/pl/subjects/${t.p.k}/card.pdf" target="_blank" rel="noopener">karta ${t.p.k} (PDF)</a></dd></dl>`:''}
+</div>`;
+}
+function renderAll(){renderHead();renderMap();renderNext();renderList();$('undo').disabled=!hist.length}
+
+function set(id,v,rec=true){
+  if(S[id]===v)return;
+  if(rec)hist.push([id,S[id]]);
+  S[id]=v;stamp=Date.now();renderAll();persist();
+}
+function go(id){
+  const t=byId[id];if(!t)return;
+  F={q:'',p:'',pr:'',s:'',r:false};syncF();open.add(id);renderList();
+  const el=$('t-'+id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.querySelector('.tt')?.focus({preventScroll:true})}
+}
+
+let art=null,timer=null;
+function persist(){
+  const data={status:{...S},stamp};
+  try{localStorage.setItem('pnzi-state',JSON.stringify(data))}catch(e){}
+  $('save').textContent=art?'Zapisywanie…':'Zapisano w tej przeglądarce';
+  if(!art)return;
+  clearTimeout(timer);
+  timer=setTimeout(async()=>{
+    const json=JSON.stringify(data).replace(/</g,'\\u003c');
+    const doc='<!DOCTYPE html>\n<html lang="pl">\n<head>\n'+TPL_HEAD+'\n</head>\n<body>\n'+TPL_BODY[0]+'\n<script type="application/json" id="st" data-o>'+json+'<\/script>\n'+TPL_BODY.slice(1).join('\n')+'\n</body>\n</html>';
+    try{await art.publish(doc);$('save').textContent='Zapisano'}
+    catch(e){$('save').textContent=/conflict/i.test(String(e?.code||e))?'Ktoś zapisał w tym czasie, strona się odświeży':'Zapisano tylko w tej przeglądarce'}
+  },2500);
+}
+
+function syncF(){$('q').value=F.q;$('fp').value=F.p;$('fpr').value=F.pr;$('fs').value=F.s;$('fr').checked=F.r;try{localStorage.setItem('pnzi-f',JSON.stringify(F))}catch(e){}}
+$('fp').innerHTML='<option value="">Każdy przedmiot</option>'+P.map(p=>`<option value="${p.s}">${esc(p.n)}</option>`).join('');
+syncF();
+const onF=()=>{F={q:$('q').value,p:$('fp').value,pr:$('fpr').value,s:$('fs').value,r:$('fr').checked};syncF();renderList()};
+['q','fp','fpr','fs','fr'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',onF));
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.set)set(b.dataset.set,b.dataset.v);
+  else if(b.dataset.go)go(b.dataset.go);
+  else if(b.dataset.tog){const id=b.dataset.tog;open.has(id)?open.delete(id):open.add(id);renderList();document.querySelector(`[data-tog="${id}"]`)?.focus()}
+});
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(h)set(h[0],h[1],false)});
+let resetArm=false;
+$('reset').addEventListener('click',()=>{
+  if(!resetArm){resetArm=true;$('reset').textContent='Na pewno? Kliknij ponownie';setTimeout(()=>{resetArm=false;$('reset').textContent='Wyczyść wszystkie statusy'},4000);return}
+  resetArm=false;$('reset').textContent='Wyczyść wszystkie statusy';
+  T.forEach(t=>{if(S[t.id]!=='todo')hist.push([t.id,S[t.id]]);S[t.id]='todo'});stamp=Date.now();renderAll();persist();
+});
+$('copy').addEventListener('click',async()=>{
+  const y=T.map(t=>`- id: ${t.id}\n  status: ${S[t.id]}`).join('\n');
+  try{await navigator.clipboard.writeText(y);$('save').textContent='Skopiowano statusy'}catch(e){$('save').textContent='Przeglądarka nie pozwoliła skopiować'}
+});
+
+renderAll();
+(async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}})();
+}
+</script>
+</body>
+</html>
