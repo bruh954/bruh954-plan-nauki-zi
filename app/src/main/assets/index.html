@@ -126,6 +126,20 @@ label.ck input{width:20px;height:20px}
 .wh{font-size:13px;font-weight:700;margin:12px 0 2px}
 .zal{margin:0 0 16px;padding-left:18px;font-size:14px}
 .zal li{margin:4px 0}
+.fcard{background:var(--card);border:2px solid var(--ink);padding:clamp(18px,4vw,36px);max-width:640px;margin:0 auto;text-align:center}
+.fcard .fmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);text-align:left;flex-wrap:wrap}
+.fcard .ffront{margin:28px 0 18px;min-height:2.2em}
+.fcard .ffront .zh{font-size:clamp(44px,11vw,72px)}
+.fcard .ffront .pl{font-size:clamp(22px,5vw,30px);font-weight:700}
+.fcard .fback{border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.fcard .fpy{font-size:26px;font-weight:700;color:var(--blue)}
+.fcard .fpl{font-size:20px;margin:6px 0}
+.fcard .fback .zh.big{font-size:48px}
+.fcard .zh.long,.fcard .fback .zh.big.long{font-size:clamp(26px,6vw,36px)}
+.fcard .fx{font-size:14px;color:var(--mut);text-align:left;margin:10px 0 0}
+.fcard .fbtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.fcard .fbtn .btn{min-width:9em;min-height:48px;font-size:17px}
+.fcard .btn.no{border-color:var(--red);color:var(--red)}.fcard .btn.yes{border-color:var(--green);color:var(--green)}
 .zh{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:1.35em;line-height:1.2}
 .qq .zh{font-size:1.9em;vertical-align:-.1em}
 .qtip{color:var(--mut);font-size:14px;margin:0 0 14px}
@@ -157,7 +171,7 @@ label.ck input{width:20px;height:20px}
 <body>
 <div id="app" data-o>
 <div class="wrap">
-  <nav class="tabs" role="tablist" aria-label="Widok"><button role="tab" id="tab-plan" aria-selected="true">Plan nauki</button><button role="tab" id="tab-quiz" aria-selected="false">Zadania ABCDE</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Widok"><button role="tab" id="tab-plan" aria-selected="true">Plan nauki</button><button role="tab" id="tab-quiz" aria-selected="false">Zadania ABCDE</button><button role="tab" id="tab-fisz" aria-selected="false">Fiszki: chiński</button></nav>
   <div id="planv">
   <header class="head">
     <div>
@@ -207,6 +221,19 @@ label.ck input{width:20px;height:20px}
       <li>Poziom i priorytet tematów to ocena autora planu, nie zapis z kart.</li>
     </ul>
   </section>
+  </div>
+  <div id="fiszv" hidden>
+    <header class="head">
+      <div>
+        <h1>Fiszki: chiński techniczny i wycenowy</h1>
+        <p class="sub">Spójrz na kartę i przypomnij sobie znaczenie i czytanie, potem odwróć i oceń się uczciwie. Karty, których nie umiesz, wracają jeszcze dziś; te, które umiesz, po 1, 3, 7, 14 i 30 dniach. Klawisze: spacja odwraca, 1 nie umiem, 2 umiem.</p>
+      </div>
+      <div class="figs" id="ffigs" style="grid-template-columns:repeat(3,auto)"></div>
+    </header>
+    <section style="margin-top:20px">
+      <div class="qbar"><select id="fdeck" aria-label="Talia"></select><select id="fdir" aria-label="Kierunek" style="flex:0 1 14em"><option value="zh">znaki → znaczenie</option><option value="pl">polski → znaki</option></select></div>
+      <div class="fcard" id="fcard" aria-live="polite"></div>
+    </section>
   </div>
   <div id="quizv" hidden>
     <header class="head">
@@ -410,6 +437,85 @@ G['FIZ-07']=[
 ()=>{const l=pick([0.5,0.8,1,1.2]),T=+(2*Math.PI*Math.sqrt(l/9.81)).toFixed(2);return{q:`Wahadło o długości ${num(l)} m ma zmierzony okres ${num(T)} s. Jakie przyspieszenie ziemskie z tego wychodzi?`,a:U(4*Math.PI**2*l/T**2,'m/s²'),w:[U(4*Math.PI*l/T**2,'m/s²'),U(4*Math.PI**2*l/T,'m/s²'),U(2*Math.PI*l/T**2,'m/s²'),U(Math.PI**2*l/T**2,'m/s²')],s:[`g = 4·9,8696·${num(l)}/${num(T*T,4)} = ${num(4*Math.PI**2*l/T**2)} m/s².`],h:['Z T = 2π√(l/g) wylicz g: podnieś obie strony do kwadratu.','T² = 4π²·l/g → g = 4π²l/T².',`T² = ${num(T*T,4)} s².`]}}
 ];
 
+// --- dodatkowe zadania (v1.8) ---
+G['MAT1-01'].push(
+()=>{const a=ri(-4,3),b=a+ri(1,5);return{q:`Wyznacz dziedzinę funkcji f(x) = √(${lin(a)}) + ${frac(1,lin(b))}.`,a:`x ∈ ⟨${sg(a)}; ${sg(b)}) ∪ (${sg(b)}; +∞)`,w:[`x ∈ (${sg(a)}; +∞)`,`x ∈ ⟨${sg(a)}; +∞)`,`x ∈ ℝ \\ {${sg(b)}}`,`x ∈ ⟨${sg(a)}; ${sg(b)})`],s:[`${lin(a)} ≥ 0 → x ≥ ${sg(a)}; ${lin(b)} ≠ 0 → x ≠ ${sg(b)}.`],h:['Pod pierwiastkiem kwadratowym musi być liczba ≥ 0.','Mianownik ułamka nie może być równy 0.','Weź część wspólną obu warunków.']}},
+()=>{const k=nz(-4,4),m=ri(-6,6),x0=ri(-5,5),y0=k*x0+m;return{q:`f(x) = ${J([[k,'x'],[m,'']])}. Oblicz f${sup(-1)}(${sg(y0)}).`,a:sg(x0),w:[sg(k*y0+m),num((y0+m)/k),sg(y0-m),sg(-x0),num(y0/k)],s:[`${k===1?'':k===-1?'−':sg(k)}x${plus(sg(m))} = ${sg(y0)} → ${k===1?'':k===-1?'−':sg(k)}x = ${sg(y0-m)} → x = ${sg(x0)}.`],h:['f⁻¹(y) to taki x, dla którego f(x) = y.',`Rozwiąż równanie ${J([[k,'x'],[m,'']])} = ${sg(y0)}.`]}}
+);
+G['MAT1-02'].push(
+()=>{const a=nz(-6,6);return{q:`Oblicz ${lim('x→+∞')} (√(${J([[1,'x'+sup(2)],[a,'x']])}) − x).`,a:fr(a,2),w:['0',sg(a),'+∞',fr(a,4),fr(-a,2)],s:[`= ${frac(`${a===1?'':a===-1?'−':sg(a)}x`,`√(${J([[1,'x'+sup(2)],[a,'x']])}) + x`)}; po podzieleniu przez x: ${frac(sg(a),'√(1 + '+sg(a)+'/x) + 1')} → ${frac(sg(a),2)} = ${fr(a,2)}.`],h:['To symbol ∞ − ∞. Pomnóż i podziel przez sprzężenie: √(…) + x.','W liczniku zostaje (x² + ax) − x² = ax.','Podziel licznik i mianownik przez x.']}},
+()=>{const k=ri(1,8);return{q:`Oblicz ${lim('x→0')} ${frac(`√(1 + ${k===1?'':k}x) − 1`,'x')}.`,a:fr(k,2),w:[sg(k),'0','1',fr(k,4),fr(1,2*k)],s:[`= ${frac(`${k===1?'':k}x`,`x(√(1 + ${k===1?'':k}x) + 1)`)} = ${frac(k,`√(1 + ${k===1?'':k}x) + 1`)} → ${frac(k,2)} = ${fr(k,2)}.`],h:['Podstawienie daje 0/0.','Pomnóż licznik i mianownik przez √(1 + kx) + 1.','(√u − 1)(√u + 1) = u − 1.']}}
+);
+G['MAT1-03'].push(
+()=>{const a=ri(1,5),b=ri(1,5),x0=ri(0,3),u=a*x0+b;return{q:`f(x) = ln(${J([[a,'x'],[b,'']])}). Oblicz f′(${x0}).`,a:fr(a,u),w:[fr(1,u),sg(a),fr(u,a),fr(a,u*u),`ln ${u}`],s:[`f′(x) = ${frac(a,J([[a,'x'],[b,'']]))}; f′(${x0}) = ${frac(a,u)} = ${fr(a,u)}.`],h:['(ln u)′ = u′/u.',`Tu u = ${J([[a,'x'],[b,'']])}, u′ = ${a}.`]}},
+()=>{const b=ri(-4,4),c=ri(-5,5),x0=nz(-3,3),m=2*x0+b,f0=x0*x0+b*x0+c,n=f0-m*x0;const L=(mm,nn)=>`y = ${J([[mm,'x'],[nn,'']])}`;return{q:`Wyznacz równanie stycznej do wykresu f(x) = ${P([[1,2],[b,1],[c,0]])} w punkcie o odciętej x₀ = ${sg(x0)}.`,a:L(m,n),w:[L(m,f0),L(f0,n),L(m,-n),L(2*x0,f0-2*x0*x0),L(-m,n)],s:[`f(${sg(x0)}) = ${sg(f0)}, f′(x) = ${J([[2,'x'],[b,'']])} → f′(${sg(x0)}) = ${sg(m)}.`,`y = ${sg(m)}(x − ${par(x0)}) + ${par(f0)} → ${L(m,n)}.`],h:['Styczna: y = f′(x₀)(x − x₀) + f(x₀).','Policz f(x₀) i f′(x₀).']}}
+);
+G['MAT1-04'].push(
+()=>{const k=ri(1,6),m=ri(1,6);return{q:`Oblicz ${lim('x→0')} ${frac(`sin(${k===1?'':k}x)`,`e${sup((m===1?'':m)+'x')} − 1`)}.`,a:fr(k,m),w:[fr(m,k),'1','0',sg(k*m),'+∞'],s:[`Po regule de l'Hospitala: ${frac(`${k}cos(${k===1?'':k}x)`,`${m}e${sup((m===1?'':m)+'x')}`)} → ${frac(k,m)} = ${fr(k,m)}.`],h:['0/0: reguła de l\'Hospitala.',`(sin(${k}x))′ = ${k}cos(${k}x), (e${sup(m+'x')})′ = ${m}e${sup(m+'x')}.`]}},
+()=>{const d=pick([0.02,0.04,0.06,0.1,0.2]);return{q:`Korzystając z wielomianu Taylora pierwszego stopnia (√(1 + x) ≈ 1 + x/2), oszacuj √${num(1+d,2)}.`,a:num(1+d/2,3),w:[num(1+d,3),num(1+d/4,3),num(1-d/2,3),num(1+d*d,4)],s:[`x = ${num(d,2)} → 1 + ${num(d,2)}/2 = ${num(1+d/2,3)}.`],h:['f(x) ≈ f(0) + f′(0)·x.','Dla f(x) = √(1 + x): f(0) = 1, f′(0) = 1/2.']}}
+);
+G['MAT1-05'].push(
+()=>{let a,b,c,d,D;do{a=ri(-4,4);b=ri(-4,4);c=ri(-4,4);d=ri(-4,4);D=a*d-b*c}while(![1,-1,2,-2].includes(D));const ij=pick([[0,0,d],[0,1,-b],[1,0,-c],[1,1,a]]);return{q:`A = ${mat([[a,b],[c,d]])}. Ile wynosi element w wierszu ${ij[0]+1} i kolumnie ${ij[1]+1} macierzy A${sup(-1)}?`,a:fr(ij[2],D),w:[fr(-ij[2],D),sg(ij[2]),fr(D,ij[2]||1),fr([a,b,c,d][ij[0]*2+ij[1]],D)],s:[`det A = ${sg(D)}, A${sup(-1)} = ${frac(1,sg(D))}·${mat([[d,-b],[-c,a]])}.`,`Szukany element: ${fr(ij[2],D)}.`],h:['Dla macierzy 2×2: A⁻¹ = (1/det A)·[[d, −b], [−c, a]].','Zamień miejscami elementy na głównej przekątnej, a pozostałym zmień znak.']}},
+()=>{const a=nz(-4,4),b=nz(-5,5),t=nz(-3,3),c=a*t,k=b*t;return{q:`Dla jakiego k wyznacznik ${(()=>{const t=mat([[a,b],[c,0]],1),i=t.lastIndexOf('<td>0</td>');return t.slice(0,i)+'<td>k</td>'+t.slice(i+10)})()} jest równy 0?`,a:`k = ${sg(k)}`,w:[`k = ${sg(-k)}`,`k = ${fr(a*c,b)}`,`k = ${sg(b*c)}`,`k = ${sg(k+1)}`],s:[`${sg(a)}·k − ${par(b)}·${par(c)} = 0 → k = ${frac(sg(b*c),sg(a))} = ${sg(k)}.`],h:['det = ad − bc.',`Tu: ${sg(a)}·k − ${par(b)}·${par(c)} = 0.`]}}
+);
+G['MAT2-01'].push(
+()=>{const k=ri(2,7),a=nz(-5,5);return{q:`Oblicz ∫${frac(k,lin(-a))} dx.`,a:`${k}·ln|${lin(-a)}| + C`,w:[`ln|${lin(-a)}| + C`,`${frac(-k,`(${lin(-a)})${sup(2)}`)} + C`,`${frac(k,`(${lin(-a)})${sup(2)}`)} + C`,`${frac(1,k)}ln|${lin(-a)}| + C`],s:[`∫${frac(k,lin(-a))}dx = ${k}∫${frac(1,lin(-a))}dx = ${k}·ln|${lin(-a)}| + C.`],h:['∫dx/(x + a) = ln|x + a| + C.','Stały współczynnik wyciągnij przed całkę.']}},
+()=>{const n=ri(1,3);const xn=pw('x',n+1);return{q:`Oblicz ∫x${n>1?sup(n):''}·ln x dx.`,a:`${frac(xn,n+1)}ln x − ${frac(xn,(n+1)**2)} + C`,w:[`${frac(xn,n+1)}ln x + ${frac(xn,(n+1)**2)} + C`,`${frac(xn,n+1)}ln x + C`,`${frac(xn,n+1)}ln x − x + C`,`${frac(1,'x')} + C`],s:[`u = ln x, dv = x${n>1?sup(n):''}dx → du = dx/x, v = ${frac(xn,n+1)}.`,`∫ = ${frac(xn,n+1)}ln x − ∫${frac(n>0?pw('x',n):'1',n+1)}dx = ${frac(xn,n+1)}ln x − ${frac(xn,(n+1)**2)} + C.`],h:['Całkowanie przez części: ∫u dv = uv − ∫v du.','Wybierz u = ln x (łatwo się różniczkuje), dv = xⁿ dx.']}}
+);
+G['MAT2-02'].push(
+()=>{const k=ri(1,6),b=ri(1,6);return{q:`Oblicz średnią wartość funkcji f(x) = ${k===1?'':k}x${sup(2)} na przedziale ⟨0; ${b}⟩.`,a:fr(k*b*b,3),w:[fr(k*b**3,3),fr(k*b*b,2),sg(k*b*b),fr(k*b,3)],s:[`∫<sub>0</sub><sup>${b}</sup>${k===1?'':k}x${sup(2)}dx = ${frac(k*b**3,3)}; podziel przez ${b}: ${fr(k*b*b,3)}.`],h:['Średnia wartość funkcji: f<sub>śr</sub> = (1/(b − a))·∫<sub>a</sub><sup>b</sup> f(x) dx.','Funkcja pierwotna kx² to kx³/3.']}},
+()=>{const b=ri(1,6);return{q:`Oblicz objętość bryły powstałej z obrotu wykresu y = √x, x ∈ ⟨0; ${b}⟩, wokół osi OX.`,a:`${fr(b*b,2)}π`,w:[`${fr(b**3,3)}π`,`${sg(b*b)}π`,`${fr(b*b,2)}`,`${fr(b*b,4)}π`],s:[`V = π∫<sub>0</sub><sup>${b}</sup>(√x)${sup(2)}dx = π∫<sub>0</sub><sup>${b}</sup>x dx = π·${frac(b*b,2)} = ${fr(b*b,2)}π.`],h:['Objętość bryły obrotowej: V = π∫<sub>a</sub><sup>b</sup> f(x)² dx.','(√x)² = x.']}}
+);
+G['MAT2-03'].push(
+()=>{const u=[ri(-3,3),ri(-3,3),ri(-3,3)],v=[ri(-3,3),ri(-3,3),ri(-3,3)];const c=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];if(c.every(x=>!x))c[0]=0;return{q:`Oblicz iloczyn wektorowy u × v dla u = ${vec(u)}, v = ${vec(v)}.`,a:vec(c),w:[vec(c.map(x=>-x)),vec([u[0]*v[0],u[1]*v[1],u[2]*v[2]]),vec([c[0],-c[1],c[2]]),vec([c[1],c[0],c[2]])],s:[`x: ${par(u[1])}·${par(v[2])} − ${par(u[2])}·${par(v[1])} = ${sg(c[0])}; y: ${par(u[2])}·${par(v[0])} − ${par(u[0])}·${par(v[2])} = ${sg(c[1])}; z: ${par(u[0])}·${par(v[1])} − ${par(u[1])}·${par(v[0])} = ${sg(c[2])}.`],h:['u × v = [u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁].','Możesz też liczyć wyznacznik z wersorami i, j, k w pierwszym wierszu.']}},
+()=>{const u=[ri(-4,4),ri(-4,4),ri(-4,4)],v=[ri(-4,4),ri(-4,4),ri(-4,4)],d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];return{q:`Oblicz iloczyn skalarny u·v dla u = ${vec(u)}, v = ${vec(v)}.`,a:sg(d),w:[sg(-d),sg(u[0]+u[1]+u[2]+v[0]+v[1]+v[2]),sg(u[0]*v[0]),sg(d+2)],s:[`${par(u[0])}·${par(v[0])} + ${par(u[1])}·${par(v[1])} + ${par(u[2])}·${par(v[2])} = ${sg(u[0]*v[0])}${plus(sg(u[1]*v[1]))}${plus(sg(u[2]*v[2]))} = ${sg(d)}.`],h:['u·v = u₁v₁ + u₂v₂ + u₃v₃.','Wynik to liczba, nie wektor. Gdy wychodzi 0, wektory są prostopadłe.']}}
+);
+G['MAT2-04'].push(
+()=>{const [x,y,A]=eig(),v=pick([0,1]);return{q:`A = ${mat(A)}. Ile wynosi ${v?'iloczyn':'suma'} wartości własnych tej macierzy (bez liczenia ich)?`,a:sg(v?x*y:x+y),w:[sg(v?x+y:x*y),sg(v?-x*y:-(x+y)),sg(A[0][1]+A[1][0]),sg(A[0][0]*A[1][1])],s:[v?`det A = ${par(A[0][0])}·${par(A[1][1])} − ${par(A[0][1])}·${par(A[1][0])} = ${sg(x*y)}.`:`tr A = ${sg(A[0][0])} + ${par(A[1][1])} = ${sg(x+y)}.`],h:['Suma wartości własnych = ślad macierzy (suma elementów na przekątnej).','Iloczyn wartości własnych = wyznacznik macierzy.']}},
+()=>{const a=nz(-5,5),b=nz(-4,4),c=nz(-5,5);return{q:`Jaka jest macierz formy kwadratowej Q(x, y) = ${J([[a,'x'+sup(2)],[2*b,'xy'],[c,'y'+sup(2)]])}?`,a:mat([[a,b],[b,c]]),w:[mat([[a,2*b],[2*b,c]]),mat([[a,b],[-b,c]]),mat([[c,b],[b,a]]),mat([[a,0],[0,c]])],s:[`Współczynnik przy xy to ${sg(2*b)}, więc poza przekątną stoi ${sg(2*b)}/2 = ${sg(b)}.`],h:['Macierz formy jest symetryczna: [[a, b], [b, c]] dla Q = ax² + 2bxy + cy².','Na przekątnej współczynniki przy x² i y².']}}
+);
+G['MAT2-05'].push(
+()=>{const a=ri(1,6),b=ri(1,6);let c=a===b?a+1:a;const conv=c<b;return{q:`Zbadaj zbieżność szeregu Σ<sub>n=1</sub><sup>∞</sup> (${frac(`${c}n + 1`,`${b}n + 2`)})${sup('n')} kryterium Cauchy'ego.`,a:conv?'zbieżny':'rozbieżny',w:['zbieżny','rozbieżny','kryterium nie rozstrzyga'],fixed:1,s:[`ⁿ√aₙ = ${frac(`${c}n + 1`,`${b}n + 2`)} → ${fr(c,b)} ${conv?'&lt; 1 → zbieżny':'&gt; 1 → rozbieżny'}.`],h:['Kryterium Cauchy\'ego: policz lim ⁿ√aₙ.','ⁿ√ z n-tej potęgi zostawia sam ułamek.','Granica &lt; 1 → zbieżny, &gt; 1 → rozbieżny.']}},
+()=>{const k=ri(1,3),H=[[1,1],[3,2],[11,6]][k-1];return{q:`Oblicz sumę szeregu Σ<sub>n=1</sub><sup>∞</sup> ${frac(1,`n(n + ${k})`)}.`,a:fr(H[0],H[1]*k),w:[fr(H[0],H[1]),fr(1,k),'1','szereg rozbieżny',fr(1,k+1)],s:[`${frac(1,`n(n + ${k})`)} = ${frac(1,k)}(${frac(1,'n')} − ${frac(1,`n + ${k}`)}).`,`Szereg teleskopowy: zostaje ${frac(1,k)}·(${Array.from({length:k},(_,i)=>'1/'+(i+1)).join(' + ')}) = ${fr(H[0],H[1]*k)}.`],h:['Rozłóż na ułamki proste.','Wyrazy w sumie częściowej się skracają (szereg teleskopowy).']}}
+);
+G['MAT2-06'].push(
+()=>{const a=nz(-3,3),b=nz(-4,4),c=nz(-3,3),x=nz(-2,2),y=nz(-2,2);const g=[2*a*x+b*y,b*x+2*c*y];return{q:`f(x, y) = ${J([[a,'x'+sup(2)],[b,'xy'],[c,'y'+sup(2)]])}. Oblicz gradient f w punkcie (${sg(x)}, ${sg(y)}).`,a:vec(g),w:[vec([g[1],g[0]]),vec([a*x+b*y,b*x+c*y]),vec([2*a*x,2*c*y]),vec(g.map(t=>-t))],s:[`f′<sub>x</sub> = ${par(2*a)}·${par(x)} + ${par(b)}·${par(y)} = ${sg(g[0])}; f′<sub>y</sub> = ${par(b)}·${par(x)} + ${par(2*c)}·${par(y)} = ${sg(g[1])}.`],h:['grad f = [∂f/∂x, ∂f/∂y].',`∂f/∂x = ${J([[2*a,'x'],[b,'y']])}, ∂f/∂y = ${J([[b,'x'],[2*c,'y']])}.`]}},
+()=>{const a=nz(-3,3),m=ri(2,3),n=ri(2,3),x=nz(-2,2),y=nz(-2,2);const v=a*m*n*x**(m-1)*y**(n-1);return{q:`f(x, y) = ${a===1?'':a===-1?'−':sg(a)}x${sup(m)}y${sup(n)}. Oblicz ∂²f/∂x∂y w punkcie (${sg(x)}, ${sg(y)}).`,a:sg(v),w:[sg(a*m*x**(m-1)*y**n),sg(a*x**m*y**n),sg(-v),sg(a*m*n)],s:[`∂²f/∂x∂y = ${sg(a*m*n)}x${m-1>1?sup(m-1):''}y${n-1>1?sup(n-1):''} → ${sg(a*m*n)}·${par(x)}${m-1>1?sup(m-1):''}·${par(y)}${n-1>1?sup(n-1):''} = ${sg(v)}.`],h:['Najpierw policz ∂f/∂x (y stałe), potem wynik różniczkuj po y.','(xᵐ)′ = m·xᵐ⁻¹.']}}
+);
+G['MAT2-07'].push(
+()=>{const k=ri(1,5),K=k===1?'':k;return{q:`Podaj rozwiązanie ogólne równania y″ − ${k*k===1?'':k*k}y = 0.`,a:`y = C₁${ex(k)} + C₂${ex(-k)}`,w:[`y = C₁cos(${K}x) + C₂sin(${K}x)`,`y = (C₁ + C₂x)${ex(k)}`,`y = C₁${ex(k*k)} + C₂${ex(-k*k)}`,`y = C₁${ex(k)} + C₂`],s:[`r² − ${k*k} = 0 → r = ±${k}; y = C₁${ex(k)} + C₂${ex(-k)}.`],h:['Równanie charakterystyczne: r² − k² = 0.','Dwa różne pierwiastki rzeczywiste r₁, r₂ dają y = C₁e<sup>r₁x</sup> + C₂e<sup>r₂x</sup>.']}},
+()=>{const r=nz(-4,4);return{q:`Podaj rozwiązanie ogólne równania ${J([[1,'y″'],[-2*r,'y′'],[r*r,'y']])} = 0.`,a:`y = (C₁ + C₂x)${ex(r)}`,w:[`y = C₁${ex(r)} + C₂${ex(-r)}`,`y = C₁${ex(r)}`,`y = C₁cos(${Math.abs(r)===1?'':Math.abs(r)}x) + C₂sin(${Math.abs(r)===1?'':Math.abs(r)}x)`,`y = (C₁ + C₂x)${ex(-r)}`],s:[`${J([[1,'r'+sup(2)],[-2*r,'r'],[r*r,'']])} = (${J([[1,'r'],[-r,'']])})² → r = ${sg(r)} (pierwiastek podwójny).`,`y = (C₁ + C₂x)${ex(r)}.`],h:['Równanie charakterystyczne ma tu pierwiastek podwójny (Δ = 0).','Dla podwójnego r: y = (C₁ + C₂x)e<sup>rx</sup>.']}}
+);
+G['FIZ-01'].push(
+()=>{const v0=pick([10,15,20,25,30]);return{q:`Piłkę wyrzucono pionowo w górę z prędkością ${v0} m/s. Na jaką maksymalną wysokość się wzniesie? (g = 10 m/s², bez oporu powietrza)`,a:U(v0*v0/20,'m'),w:[U(v0*v0/10,'m'),U(v0/10,'m'),U(v0*v0/2,'m'),U(v0/2,'m')],s:[`h = ${v0}²/(2·10) = ${v0*v0}/20 = ${num(v0*v0/20)} m.`],h:['W najwyższym punkcie prędkość jest równa 0.','Z zasady zachowania energii: mv₀²/2 = mgh → h = v₀²/(2g).']}},
+()=>{const m=pick([0.5,1,2,5]),v=pick([2,4,5,10]),r=pick([0.5,1,2,5]);return{q:`Ciało o masie ${num(m)} kg porusza się po okręgu o promieniu ${num(r)} m z prędkością ${v} m/s. Jaka siła dośrodkowa na nie działa?`,a:U(m*v*v/r,'N'),w:[U(m*v/r,'N'),U(m*v*v*r,'N'),U(m*v*v/(2*r),'N'),U(v*v/r,'N')],s:[`F = ${num(m)}·${v}²/${num(r)} = ${num(m*v*v)}/${num(r)} = ${num(m*v*v/r)} N.`],h:['Siła dośrodkowa: F = mv²/r.']}},
+()=>{const m=pick([20,50,80,100]),h=pick([2,5,10,15]),t=pick([4,5,10,20]);return{q:`Dźwig podnosi ładunek o masie ${m} kg na wysokość ${h} m w czasie ${t} s ze stałą prędkością. Jaka jest średnia moc? (g = 10 m/s²)`,a:U(m*10*h/t,'W'),w:[U(m*h/t,'W'),U(m*10*h*t,'W',0),U(m*10*h,'W',0),U(m*10/t,'W')],s:[`W = ${m}·10·${h} = ${m*10*h} J; P = ${m*10*h}/${t} = ${num(m*10*h/t)} W.`],h:['Praca przy podnoszeniu: W = mgh.','Moc: P = W/t.']}}
+);
+G['FIZ-02'].push(
+()=>{const I=pick([0.5,1,2,4]),w=pick([2,5,10,20]);return{q:`Koło zamachowe o momencie bezwładności ${num(I)} kg·m² obraca się z prędkością kątową ${w} rad/s. Jaka jest jego energia kinetyczna?`,a:U(I*w*w/2,'J'),w:[U(I*w*w,'J'),U(I*w/2,'J'),U(I*w*w/4,'J'),U(I*w,'J')],s:[`E = ½·${num(I)}·${w}² = ${num(I*w*w/2)} J.`],h:['Energia kinetyczna ruchu obrotowego: E = ½Iω².']}},
+()=>{const m=pick([1,2,3,6]),L=pick([0.5,1,1.2,2]);return{q:`Jaki jest moment bezwładności cienkiego jednorodnego pręta o masie ${m} kg i długości ${num(L)} m względem osi prostopadłej przechodzącej przez jego koniec?`,a:U(m*L*L/3,'kg·m²',3),w:[U(m*L*L/12,'kg·m²',3),U(m*L*L,'kg·m²',3),U(m*L*L/2,'kg·m²',3),U(m*L/3,'kg·m²',3)],s:[`I = ${frac('1',12)}·${m}·${num(L*L,2)} + ${m}·${num(L/2,2)}² = ${num(m*L*L/12,3)} + ${num(m*L*L/4,3)} = ${num(m*L*L/3,3)} kg·m².`],h:['Względem środka pręta: I₀ = mL²/12.','Twierdzenie Steinera: I = I₀ + md², tu d = L/2.']}}
+);
+G['FIZ-03'].push(
+()=>{const h=pick([0.2,0.45,0.8,1.25,1.8,5]);return{q:`Ze zbiornika wypływa woda przez mały otwór ${num(h)} m poniżej powierzchni. Z jaką prędkością wypływa? (g = 10 m/s², ciecz bez lepkości)`,a:U(Math.sqrt(20*h),'m/s'),w:[U(Math.sqrt(10*h),'m/s'),U(20*h,'m/s'),U(Math.sqrt(2*h),'m/s'),U(10*h,'m/s')],s:[`v = √(2·10·${num(h)}) = √${num(20*h)} = ${num(Math.sqrt(20*h))} m/s.`],h:['Prawo Torricellego: v = √(2gh).','Wynika z równania Bernoulliego, tak samo jak dla swobodnego spadku z wysokości h.']}},
+()=>{const d=pick([2,4,5,10]),v=pick([0.5,1,2,3]);const A=Math.PI*(d/100)**2/4;return{q:`Woda płynie rurą o średnicy ${d} cm z prędkością ${num(v)} m/s. Ile litrów wody przepływa w ciągu sekundy?`,a:U(A*v*1000,'l/s',3),w:[U(Math.PI*(d/100)**2*v*1000,'l/s',3),U(A*v,'l/s',5),U(Math.PI*(d/100)*v*1000/4,'l/s',3),U(A*v*100,'l/s',3)],s:[`A = π·${num(d/100,2)}²/4 = ${num(A,6)} m²; Q = ${num(A,6)}·${num(v)} = ${num(A*v,6)} m³/s = ${num(A*v*1000,3)} l/s.`],h:['Strumień objętości: Q = A·v.','A = πd²/4, d w metrach.','1 m³ = 1000 l.']}}
+);
+G['FIZ-04'].push(
+()=>{const m=pick([0.5,1,2,3]),t1=pick([10,15,20]),t2=pick([60,80,100]);return{q:`Ile ciepła trzeba dostarczyć, żeby ogrzać ${num(m)} kg wody od ${t1}°C do ${t2}°C? (c = 4200 J/(kg·K), bez strat)`,a:U(m*4200*(t2-t1)/1000,'kJ',1),w:[U(m*4200*t2/1000,'kJ',1),U(m*4200*(t2-t1),'kJ',0),U(m*4200*(t2-t1)/1e6,'kJ',4),U(4200*(t2-t1)/1000,'kJ',1)],s:[`Q = ${num(m)}·4200·${t2-t1} = ${num(m*4200*(t2-t1),0)} J = ${num(m*4200*(t2-t1)/1000,1)} kJ.`],h:['Q = m·c·ΔT.','Różnica temperatur jest taka sama w °C i w K.']}},
+()=>{const p=pick([100,150,200,300]),V1=pick([2,5,10]),V2=V1+pick([1,2,3,5]);return{q:`Gaz pod stałym ciśnieniem ${p} kPa rozpręża się od ${V1} dm³ do ${V2} dm³. Jaką pracę wykonuje?`,a:U(p*(V2-V1),'J',0),w:[U(p*(V2-V1)/1000,'J',3),U(p*V2,'J',0),U(p*1000*(V2-V1),'J',0),U(p*(V1+V2)/2,'J',1)],s:[`W = ${p}·10³ Pa · ${V2-V1}·10⁻³ m³ = ${p*(V2-V1)} J.`],h:['Praca w przemianie izobarycznej: W = p·ΔV.','kPa·dm³ = 10³ Pa·10⁻³ m³ = 1 J.']}}
+);
+G['FIZ-05'].push(
+()=>{const A=pick([2,5,10]),T=pick([0.5,1,2]);const w=2*Math.PI/T;return{q:`Ciało drga harmonicznie z amplitudą ${A} cm i okresem ${num(T)} s. Jaka jest jego maksymalna prędkość?`,a:U(A/100*w,'m/s',3),w:[U(A*w,'m/s',2),U(A/100/T,'m/s',3),U(A/100*w*w,'m/s',3),U(A/100*Math.PI/T,'m/s',3)],s:[`ω = 2π/${num(T)} = ${num(w,3)} rad/s; v<sub>max</sub> = ${num(A/100)}·${num(w,3)} = ${num(A/100*w,3)} m/s.`],h:['v<sub>max</sub> = A·ω.','ω = 2π/T, amplituda w metrach.']}},
+()=>{const L=pick([0.5,0.65,1,1.2]),v=pick([200,300,400,520]);return{q:`Struna o długości ${num(L)} m jest zamocowana na obu końcach. Fala biegnie po niej z prędkością ${v} m/s. Jaka jest częstotliwość tonu podstawowego?`,a:U(v/(2*L),'Hz',1),w:[U(v/L,'Hz',1),U(v/(4*L),'Hz',1),U(2*L*v,'Hz',0),U(v*L,'Hz',1)],s:[`f₁ = ${v}/(2·${num(L)}) = ${num(v/(2*L),1)} Hz.`],h:['Ton podstawowy: na strunie mieści się połowa długości fali, λ = 2L.','f = v/λ.']}}
+);
+G['FIZ-06'].push(
+()=>{const f=pick([10,20,25,40,50,-20,-50]);return{q:`Jaka jest zdolność skupiająca soczewki o ogniskowej ${sg(f)} cm?`,a:U(100/f,'D',1),w:[U(f/100,'D',2),U(1/f,'D',3),U(-100/f,'D',1),U(10/f,'D',2)],s:[`Z = 1/${num(f/100,2)} m = ${num(100/f,1)} D.`],h:['Z = 1/f, ogniskowa w metrach.','Soczewka rozpraszająca ma ujemną ogniskową i ujemną zdolność skupiającą.']}},
+()=>{const n=pick([1.33,1.5,1.6,2.42]);return{q:`Jaka jest prędkość światła w ośrodku o współczynniku załamania n = ${num(n)}? (c = 3·10⁸ m/s)`,a:U(3e5/n,'km/s',0),w:[U(3e5*n,'km/s',0),U(3e5/(n*n),'km/s',0),U(3e5,'km/s',0),U(3e5/(n-1),'km/s',0)],s:[`v = 3·10⁸/${num(n)} = ${num(3e8/n/1e8,3)}·10⁸ m/s = ${num(3e5/n,0)} km/s.`],h:['n = c/v → v = c/n.']}}
+);
+G['FIZ-07'].push(
+()=>{const base=pick([12,25,48,100]);const xs=Array.from({length:4},()=>+(base+ri(-9,9)/10).toFixed(1));const m=xs.reduce((a,b)=>a+b)/4;return{q:`Zmierzono długość czterokrotnie: ${xs.map(x=>num(x,1)).join('; ')} mm. Ile wynosi średnia arytmetyczna?`,a:U(m,'mm',3),w:[U((Math.max(...xs)+Math.min(...xs))/2,'mm',3),U(m+0.1,'mm',3),U(xs.reduce((a,b)=>a+b),'mm',1),U(xs[1],'mm',1)],s:[`(${xs.map(x=>num(x,1)).join(' + ')})/4 = ${num(xs.reduce((a,b)=>a+b),1)}/4 = ${num(m,3)} mm.`],h:['Średnia = suma pomiarów / liczba pomiarów.']}},
+()=>{const S=pick([['objętość sześcianu V = a³','a',3],['pole koła S = πr²','r',2],['objętość kuli V = 4/3·πr³','r',3]]),x=pick([20,25,40,50]),u=pick([0.1,0.2,0.5]);return{q:`Liczymy ${S[0]}. Zmierzono ${S[1]} = (${x} ± ${num(u)}) mm. Jaka jest niepewność względna wyniku?`,a:U(100*S[2]*u/x,'%',2),w:[U(100*u/x,'%',2),U(100*u/x**S[2],'%',5),U(100*u*u/x,'%',4),U(100*(S[2]+1)*u/x,'%',2)],s:[`${S[2]}·${num(u)}/${x} = ${num(S[2]*u/x,4)} = ${num(100*S[2]*u/x,2)}%.`],h:['Dla potęgi xⁿ niepewność względna mnoży się przez n: u(y)/y = n·u(x)/x.','Stałe (π, 4/3) nie wpływają na niepewność względną.']}}
+);
+
 const SH={'MAT1-01':'Funkcje elementarne','MAT1-02':'Granice','MAT1-03':'Pochodne i przebieg funkcji','MAT1-04':"De l'Hospital, Taylor, Lagrange",'MAT1-05':'Macierze i wyznaczniki','MAT2-01':'Całki nieoznaczone','MAT2-02':'Całki oznaczone','MAT2-03':'Wektory, przestrzenie liniowe','MAT2-04':'Wartości własne, formy kwadratowe','MAT2-05':'Szeregi','MAT2-06':'Ekstrema funkcji wielu zmiennych','MAT2-07':'Równania różniczkowe','FIZ-01':'Kinematyka i dynamika','FIZ-02':'Bryła sztywna','FIZ-03':'Mechanika płynów','FIZ-04':'Termodynamika','FIZ-05':'Drgania i fale','FIZ-06':'Optyka','FIZ-07':'Pomiary i niepewności'};
 
 // extra distractors: change the first number of the answer
@@ -498,7 +604,7 @@ G['WYC-Z']=[
 SH['WYC-Z']='Zwroty do dostawcy';
 ZA['WYC-Z']=['zwroty do korespondencji z dostawcą i do oględzin','pinyin z tonami słownikowymi','w zdaniu Z-06 poprawione 提单 = tídān (w pliku było dīdān)'];
 const W={M:WM,W:WW,Z:WZ,T:WT,srs,today};
-return{G,make,SH,ZA,W};
+return{G,make,SH,ZA,W,ZH,GL:gl};
 })();
 </script>
 <script type="application/json" id="st" data-o>{"status":{},"stamp":0}</script>
@@ -714,15 +820,43 @@ let qrArm=false;
 $('qreset').addEventListener('click',()=>{if(!qrArm){qrArm=true;$('qreset').textContent='Na pewno? Kliknij ponownie';setTimeout(()=>{qrArm=false;$('qreset').textContent='Wyzeruj wyniki'},4000);return}qrArm=false;$('qreset').textContent='Wyzeruj wyniki';QS={};try{localStorage.removeItem('pnzi-quiz')}catch(e){}renderQS()});
 $('qt').addEventListener('change',()=>{saveQT();newQ()});
 $('qnew').addEventListener('click',newQ);
-function show(v){const q=v==='quiz';$('planv').hidden=q;$('quizv').hidden=!q;$('tab-plan').setAttribute('aria-selected',!q);$('tab-quiz').setAttribute('aria-selected',q);try{if(q&&location.hash!=='#zadania')history.replaceState(null,'','#zadania');if(!q&&location.hash==='#zadania')history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(q&&!cur)newQ()}
+function show(v){const q=v==='quiz',f=v==='fisz';$('planv').hidden=q||f;$('quizv').hidden=!q;$('fiszv').hidden=!f;$('tab-plan').setAttribute('aria-selected',!q&&!f);$('tab-quiz').setAttribute('aria-selected',q);$('tab-fisz').setAttribute('aria-selected',f);const h=q?'#zadania':f?'#fiszki':'';try{if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}if(q&&!cur)newQ();if(f&&!fc)fNext()}
+// --- Fiszki ---
+const FC=[];
+for(const [id,[cat,L]] of Object.entries(QZ.ZH))for(const w of L)FC.push({id:id+'/'+w[0],d:id,han:w[0],py:w[1],pl:w[2],cat:'Chiński techniczny · '+cat,x:''});
+for(const w of WY.W){const m=w[0].split('-')[0];FC.push({id:w[0],d:'WYC-'+m,han:w[1],py:w[2],pl:w[3],cat:'Chiński wycenowy · '+WY.M[m][0],x:w[5]})}
+for(const z of WY.Z)FC.push({id:z[0],d:'WYC-Z',han:z[1],py:z[2],pl:z[3],cat:'Chiński wycenowy · zwroty do dostawcy',x:''});
+$('fdeck').innerHTML='<optgroup label="Wszystko"><option value="ALL">Cały chiński (wszystkie karty)</option><option value="CHN">Cały chiński techniczny</option><option value="WYC">Cały chiński wycenowy</option></optgroup><optgroup label="Chiński techniczny">'+Object.entries(QZ.ZH).map(([k,[c]])=>`<option value="${k}">${k} · ${esc(c)}</option>`).join('')+'</optgroup><optgroup label="Chiński wycenowy">'+Object.keys(WY.M).map(m=>`<option value="WYC-${m}">${m} · ${esc(WY.M[m][0])}</option>`).join('')+'<option value="WYC-Z">Zwroty do dostawcy</option></optgroup>';
+try{const v=JSON.parse(localStorage.getItem('pnzi-fisz')||'{}');if(v.d&&[...$('fdeck').options].some(o=>o.value===v.d))$('fdeck').value=v.d;if(v.r)$('fdir').value=v.r}catch(e){}
+let fc=null,fflip=false,fextra=false,fses={n:0,ok:0},flast=[];
+const fdeck=()=>{const v=$('fdeck').value;return FC.filter(c=>v==='ALL'||(v==='CHN'?c.d.startsWith('CHN'):v==='WYC'?c.d.startsWith('WYC'):c.d===v))};
+function fNext(){const D=fdeck();const due=D.filter(c=>WY.srs.due(c.id));let P=fextra?D:due;if(!P.length){fc=null;renderF();return}const P2=P.filter(c=>!flast.includes(c.id));if(P2.length)P=P2;
+ const w=c=>{const st=WY.srs.st(c.id);return st==='uczy_sie'?3:st==='nowe'?2:1};let r=P.reduce((a,c)=>a+w(c),0)*Math.random();fc=P[P.length-1];for(const c of P){r-=w(c);if(r<=0){fc=c;break}}
+ flast=[fc.id,...flast].slice(0,Math.min(5,Math.floor(P.length/2)));fflip=false;renderF()}
+function renderF(){const D=fdeck(),due=D.filter(c=>WY.srs.due(c.id)).length,zn=D.filter(c=>WY.srs.st(c.id)==='znane').length;
+ $('ffigs').innerHTML=`<div class="fg"><b>${due}</b><span>do powtórki w talii</span></div><div class="fg"><b>${zn}/${D.length}</b><span>znane</span></div><div class="fg"><b>${fses.ok}/${fses.n}</b><span>umiem w tej sesji</span></div>`;
+ if(!fc){$('fcard').innerHTML=`<div class="ffront"><p class="fpl">Na dziś wszystkie karty z tej talii są powtórzone.</p></div><div class="fbtn"><button class="btn" id="fmore">Ćwicz dalej mimo to</button></div>`;$('fmore').addEventListener('click',()=>{fextra=true;fNext()});return}
+ const zhF=$('fdir').value==='zh',st=WY.srs.st(fc.id),r=WY.srs.get()[fc.id];
+ const lg=[...fc.han].length>6?" long":"";const front=zhF?`<span class="zh${lg}" lang="zh-Hans">${fc.han}</span>`:`<span class="pl">${esc(fc.pl)}</span>`;
+ const back=`<div class="fback">${zhF?'':`<div class="zh big${lg}" lang="zh-Hans">${fc.han}</div>`}<div class="fpy">${esc(fc.py)}</div>${zhF?`<div class="fpl">${esc(fc.pl)}</div>`:''}${fc.han.length<12?`<p class="fx">${QZ.GL(fc.han)}</p>`:''}${fc.x?`<p class="fx">Uwaga: ${esc(fc.x)}</p>`:''}</div>`;
+ $('fcard').innerHTML=`<div class="fmeta"><span>${esc(fc.cat)}</span><span>status: ${STL[st]}${r?' · powtórka '+fmtD(r.d):''}</span></div><div class="ffront">${front}</div>${fflip?back:''}<div class="fbtn">${fflip?'<button class="btn no" id="fno">Nie umiem (1)</button><button class="btn yes" id="fyes">Umiem (2)</button>':'<button class="btn" id="fflip">Odwróć kartę (spacja)</button>'}</div>`;
+ $('fflip')?.addEventListener('click',fFlip);$('fno')?.addEventListener('click',()=>fGrade(false));$('fyes')?.addEventListener('click',()=>fGrade(true));
+ ($('fflip')||$('fyes')).focus({preventScroll:true})}
+function fFlip(){if(fc&&!fflip){fflip=true;renderF()}}
+function fGrade(ok){if(!fc||!fflip)return;WY.srs.upd(fc.id,ok);fses.n++;if(ok)fses.ok++;renderWyc();fNext()}
+function fSave(){try{localStorage.setItem('pnzi-fisz',JSON.stringify({d:$('fdeck').value,r:$('fdir').value}))}catch(e){}}
+$('fdeck').addEventListener('change',()=>{fSave();fextra=false;flast=[];fNext()});
+$('fdir').addEventListener('change',()=>{fSave();renderF()});
+document.addEventListener('keydown',e=>{if($('fiszv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();if(!fflip)fFlip()}else if(e.key==='1'&&fflip)fGrade(false);else if(e.key==='2'&&fflip)fGrade(true)});
+$('tab-fisz').addEventListener('click',()=>show('fisz'));
 $('tab-plan').addEventListener('click',()=>show('plan'));
 $('tab-quiz').addEventListener('click',()=>show('quiz'));
-window.addEventListener('hashchange',()=>show(location.hash==='#zadania'?'quiz':'plan'));
+window.addEventListener('hashchange',()=>show(location.hash==='#zadania'?'quiz':location.hash==='#fiszki'?'fisz':'plan'));
 document.addEventListener('keydown',e=>{if($('quizv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key==='Enter')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();const i='abcde'.indexOf(k);if(i>=0&&cur&&i<cur.opts.length&&picked===-1){answer(i);return}if(k==='r'&&cur&&!/^(CHN|WYC)/.test(cur.id)){showSol();return}if(k==='h'&&picked===-1&&cur&&shown<cur.h.length){shown++;renderQ()}else if(k==='n'){newQ()}});
 renderQS();
 renderWyc();
 renderAll();
-show(location.hash==='#zadania'?'quiz':'plan');
+show(location.hash==='#zadania'?'quiz':location.hash==='#fiszki'?'fisz':'plan');
 (async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}})();
 }
 </script>
