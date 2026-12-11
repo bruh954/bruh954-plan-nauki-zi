@@ -6,8 +6,8 @@ android {
         applicationId 'pl.plannauki.zi'
         minSdk 26
         targetSdk 34
-        versionCode 10
-        versionName '1.9'
+        versionCode 1
+        versionName '1.0'
         // gałęzie inne niż main dostają dopisek (patrz .github/workflows/apk.yml)
         if (project.hasProperty('appSuffix')) applicationIdSuffix project.appSuffix
     }
