@@ -126,6 +126,22 @@ label.ck input{width:20px;height:20px}
 .wh{font-size:13px;font-weight:700;margin:12px 0 2px}
 .zal{margin:0 0 16px;padding-left:18px;font-size:14px}
 .zal li{margin:4px 0}
+.hform{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:0 0 16px}
+.hform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.hform input,.hform select{font:inherit;font-size:16px;min-height:44px;padding:6px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.htoday{background:var(--card);border:2px solid var(--ink);border-left:8px solid var(--blue);padding:16px 18px;margin:0 0 18px}
+.htoday h3{margin:0 0 8px;font-size:18px}.htoday ul{margin:0;padding-left:18px}.htoday li{margin:4px 0}
+.hsub{display:grid;gap:6px}
+.hs{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:10px 12px;font-size:14px}
+.hs b{font-size:15px}.hs small{display:block;color:var(--mut)}
+.hs .ok{color:var(--green);font-weight:700}.hs .late{color:var(--red);font-weight:700}
+.hbar{grid-column:1/-1;height:6px;background:var(--grid);position:relative}.hbar span{position:absolute;top:0;bottom:0;background:var(--blue)}
+.hw{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);padding:8px 12px;margin:0 0 6px;font-size:14px}
+.hw.now{border-left-color:var(--blue)}.hw.rev{border-left-color:var(--green)}
+.hw .hd{display:flex;justify-content:space-between;gap:8px;font-weight:700}.hw .hd span{color:var(--mut);font-weight:400}
+.hw ul{margin:4px 0 0;padding-left:18px}
+.sec{font-size:18px;margin:22px 0 10px}
+@media(max-width:600px){.hs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hs>div:first-child{grid-column:1/-1}}
 .fcard{background:var(--card);border:2px solid var(--ink);padding:clamp(18px,4vw,36px);max-width:640px;margin:0 auto;text-align:center}
 .fcard .fmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);text-align:left;flex-wrap:wrap}
 .fcard .ffront{margin:28px 0 18px;min-height:2.2em}
@@ -164,14 +180,14 @@ label.ck input{width:20px;height:20px}
 .qrow i span{display:block;height:100%;background:var(--green)}
 .qrow em{font-style:normal;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0}.fg:first-child{padding-left:0}.mrow{grid-template-columns:repeat(5,minmax(0,1fr))}.mrow>div:first-child{grid-column:1/-1;border-left:0;padding-bottom:0}.mrow>div:nth-child(2){border-left:0}.mhead>div:first-child{display:none}.sq button{width:18px;height:18px}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0}#hfigs .fg span{white-space:normal}#hfigs .fg{min-width:0}.fg:first-child{padding-left:0}.mrow{grid-template-columns:repeat(5,minmax(0,1fr))}.mrow>div:first-child{grid-column:1/-1;border-left:0;padding-bottom:0}.mrow>div:nth-child(2){border-left:0}.mhead>div:first-child{display:none}.sq button{width:18px;height:18px}}
 @media(max-width:600px){.t{grid-template-columns:minmax(0,1fr)}.det{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:6px}.fg{padding:0 10px}.mrow>div{padding:8px 4px}.mhead small{display:none}}
 </style>
 </head>
 <body>
 <div id="app" data-o>
 <div class="wrap">
-  <nav class="tabs" role="tablist" aria-label="Widok"><button role="tab" id="tab-plan" aria-selected="true">Plan nauki</button><button role="tab" id="tab-quiz" aria-selected="false">Zadania ABCDE</button><button role="tab" id="tab-fisz" aria-selected="false">Fiszki: chiński</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Widok"><button role="tab" id="tab-plan" aria-selected="true">Plan nauki</button><button role="tab" id="tab-quiz" aria-selected="false">Zadania ABCDE</button><button role="tab" id="tab-fisz" aria-selected="false">Fiszki: chiński</button><button role="tab" id="tab-harm" aria-selected="false">Harmonogram</button></nav>
   <div id="planv">
   <header class="head">
     <div>
@@ -221,6 +237,29 @@ label.ck input{width:20px;height:20px}
       <li>Poziom i priorytet tematów to ocena autora planu, nie zapis z kart.</li>
     </ul>
   </section>
+  </div>
+  <div id="harmv" hidden>
+    <header class="head">
+      <div>
+        <h1>Harmonogram nauki</h1>
+        <p class="sub">Plan liczy się od dziś z tematów, które nie są oznaczone jako zrobione. Najpierw przedmioty z najbliższego terminu, a w obrębie terminu najpierw najbardziej ścisłe (matematyka, potem fizyka). Ostatnie 15% czasu zostaje na powtórki. Godziny na temat to szacunek z poziomu i priorytetu.</p>
+      </div>
+      <div class="figs" id="hfigs" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    </header>
+    <section style="margin-top:20px">
+      <div class="hform">
+        <label>Koniec nauki<input type="date" id="hend"></label>
+        <label>Dni nauki w tygodniu<select id="hdays"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+        <label>Minut dziennie (przedmioty)<select id="hmin"></select></label>
+        <label>Terminy sesji<select id="hses"><option value="1">pilnuj sesji</option><option value="0">ścisłe najpierw, bez sesji</option></select></label>
+        <label>Minut dziennie (chiński)<select id="hzh"><option value="0">0</option><option value="10">10</option><option value="15" selected>15</option><option value="20">20</option><option value="30">30</option></select></label>
+      </div>
+      <div id="htoday"></div>
+      <h2 class="sec">Przedmioty: kiedy start i koniec</h2>
+      <div id="hsub"></div>
+      <h2 class="sec">Tydzień po tygodniu</h2>
+      <div id="hweeks"></div>
+    </section>
   </div>
   <div id="fiszv" hidden>
     <header class="head">
@@ -709,7 +748,7 @@ function row(t){
 ${o?`<dl class="det"><dt>Co trzeba umieć</dt><dd>${esc(t.umiec)}</dd><dt>Zależy od</dt><dd>${t.dep.length?t.dep.map(d=>`<button class="dep ${S[d]==='zrobione'?'ok':''}" data-go="${d}">${d} · ${SL[S[d]].toLowerCase()}</button>`).join(''):'nic, można zacząć od razu'}</dd><dt>Odblokowuje</dt><dd>${T.filter(x=>x.dep.includes(t.id)).map(x=>`<button class="dep" data-go="${x.id}">${x.id}</button>`).join('')||'—'}</dd><dt>Karta przedmiotu</dt><dd><a href="https://ects.pg.edu.pl/pl/subjects/${t.p.k}/card.pdf" target="_blank" rel="noopener">karta ${t.p.k} (PDF)</a></dd></dl>`:''}
 </div>`;
 }
-function renderAll(){renderHead();renderMap();renderNext();renderList();$('undo').disabled=!hist.length}
+function renderAll(){renderHead();renderMap();renderNext();renderList();$('undo').disabled=!hist.length;if(typeof renderHarm==='function'&&!$('harmv').hidden)renderHarm()}
 
 function set(id,v,rec=true){
   if(S[id]===v)return;
@@ -820,7 +859,8 @@ let qrArm=false;
 $('qreset').addEventListener('click',()=>{if(!qrArm){qrArm=true;$('qreset').textContent='Na pewno? Kliknij ponownie';setTimeout(()=>{qrArm=false;$('qreset').textContent='Wyzeruj wyniki'},4000);return}qrArm=false;$('qreset').textContent='Wyzeruj wyniki';QS={};try{localStorage.removeItem('pnzi-quiz')}catch(e){}renderQS()});
 $('qt').addEventListener('change',()=>{saveQT();newQ()});
 $('qnew').addEventListener('click',newQ);
-function show(v){const q=v==='quiz',f=v==='fisz';$('planv').hidden=q||f;$('quizv').hidden=!q;$('fiszv').hidden=!f;$('tab-plan').setAttribute('aria-selected',!q&&!f);$('tab-quiz').setAttribute('aria-selected',q);$('tab-fisz').setAttribute('aria-selected',f);const h=q?'#zadania':f?'#fiszki':'';try{if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}if(q&&!cur)newQ();if(f&&!fc)fNext()}
+function show(v){const V={plan:'planv',quiz:'quizv',fisz:'fiszv',harm:'harmv'},H={quiz:'#zadania',fisz:'#fiszki',harm:'#harmonogram'};if(!V[v])v='plan';for(const k in V){$(V[k]).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',k===v)}const h=H[v]||'';try{if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}if(v==='quiz'&&!cur)newQ();if(v==='fisz'&&!fc)fNext();if(v==='harm')renderHarm()}
+const fromHash=()=>({'#zadania':'quiz','#fiszki':'fisz','#harmonogram':'harm'})[location.hash]||'plan';
 // --- Fiszki ---
 const FC=[];
 for(const [id,[cat,L]] of Object.entries(QZ.ZH))for(const w of L)FC.push({id:id+'/'+w[0],d:id,han:w[0],py:w[1],pl:w[2],cat:'Chiński techniczny · '+cat,x:''});
@@ -849,14 +889,70 @@ $('fdeck').addEventListener('change',()=>{fSave();fextra=false;flast=[];fNext()}
 $('fdir').addEventListener('change',()=>{fSave();renderF()});
 document.addEventListener('keydown',e=>{if($('fiszv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();if(!fflip)fFlip()}else if(e.key==='1'&&fflip)fGrade(false);else if(e.key==='2'&&fflip)fGrade(true)});
 $('tab-fisz').addEventListener('click',()=>show('fisz'));
+// --- Harmonogram ---
+const hn=x=>(Math.round(x*10)/10).toLocaleString('pl-PL');
+const EXACT={MAT1:1,MAT2:2,FIZ:3,SYM:4,JAK:5,GRA:6,PRO:7};
+const TERMI={Z1:0,L1:1,Z2:2,L2:3,Z3:4};
+const SESJA={Z1:'2027-02-15',L1:'2027-06-30',Z2:'2028-02-15',L2:'2028-06-30',Z3:'2029-02-15'};
+const tHours=t=>{const b=/studia/.test(t.poziom)&&!/liceum/.test(t.poziom)?14:/rozszerzone|studia/.test(t.poziom)?11:7;return Math.round(b*({wysoki:1.3,sredni:1,niski:.7})[t.pr])};
+const dISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dPL=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'short',year:'numeric'});
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let HS={end:'',days:5,min:0,zh:15,ses:1};try{Object.assign(HS,JSON.parse(localStorage.getItem('pnzi-harm')||'{}'))}catch(e){}
+if(!HS.end){const e=new Date();e.setFullYear(e.getFullYear()+1);HS.end=dISO(e)}
+function topo(list){const out=[],seen=new Set(),inL=new Set(list.map(t=>t.id));const visit=t=>{if(seen.has(t.id))return;seen.add(t.id);for(const d of t.dep)if(inL.has(d))visit(byId[d]);out.push(t)};for(const t of list)visit(t);return out}
+function hPlan(){
+  const today=new Date();today.setHours(0,0,0,0);const end=new Date(HS.end+'T00:00:00');
+  let todo=T.filter(t=>S[t.id]!=='zrobione');
+  todo.sort((a,b)=>(HS.ses?TERMI[a.p.t]-TERMI[b.p.t]:0)||EXACT[a.p.s]-EXACT[b.p.s]||(S[b.id]==='w_trakcie')-(S[a.id]==='w_trakcie')||a.id.localeCompare(b.id));
+  // kolejność w obrębie przedmiotu zgodna z zależnościami
+  const bySub={};for(const t of todo)(bySub[t.p.s]=bySub[t.p.s]||[]).push(t);
+  const subs=[...new Set(todo.map(t=>t.p.s))];todo=subs.flatMap(k=>topo(bySub[k]));
+  const H=todo.reduce((a,t)=>a+tHours(t),0);
+  const weeks=Math.max(1,Math.floor((end-today)/864e5/7));const workW=Math.max(1,Math.floor(weeks*.85));
+  let need=H/(workW*HS.days),crit='';
+  if(HS.ses){let cum=0;for(const k of ['Z1','L1','Z2','L2','Z3']){const hk=todo.filter(t=>t.p.t===k).reduce((a,t)=>a+tHours(t),0);if(!hk)continue;cum+=hk;const D=Math.min(new Date(SESJA[k]+'T00:00:00'),end);const wd=Math.max(1,(D-today)/864e5/7*.9)*HS.days;if(cum/wd>need){need=cum/wd;crit=k}}}
+  const rec=Math.max(20,Math.ceil(need*60/5)*5);
+  const min=HS.min||rec,cap=min*HS.days/60;
+  // rozkład na tygodnie
+  const W=[];let wi=0,left=cap;const span={};
+  for(const t of todo){let h=tHours(t);while(h>1e-9){if(!W[wi])W[wi]=[];const take=Math.min(h,left);W[wi].push([t,take]);(span[t.p.s]=span[t.p.s]||{a:wi,b:wi}).b=wi;span[t.p.s].a=Math.min(span[t.p.s].a,wi);h-=take;left-=take;if(left<1e-9){wi++;left=cap}}}
+  const used=W.length;return{today,end,todo,H,weeks,workW,rec,min,cap,W,span,used,crit}}
+function renderHarm(){
+  const R=hPlan();const sel=$('hmin');
+  const opts=[0,20,30,40,45,50,60,75,90,105,120,150,180];sel.innerHTML=opts.map(m=>`<option value="${m}" ${m===HS.min?'selected':''}>${m?m+' min':'zalecane: '+R.rec+' min'}</option>`).join('');
+  $('hend').value=HS.end;$('hdays').value=String(HS.days);$('hzh').value=String(HS.zh);$('hses').value=HS.ses?'1':'0';
+  const wk=i=>addD(R.today,i*7);
+  const fin=R.used?addD(wk(R.used),-1):R.today;
+  $('hfigs').innerHTML=`<div class="fg"><b>${R.min} min</b><span>dziennie, ${HS.days} dni w tygodniu${HS.zh?' + '+HS.zh+' min chiński':''}</span></div><div class="fg"><b>${Math.round(R.H)} h</b><span>nauki zostało (${R.todo.length} tematów)</span></div><div class="fg"><b>${R.used} tyg.</b><span>z ${R.weeks} do końca (${dPL(fin)})</span></div>`;
+  const tight=R.used>R.weeks;
+  // na dziś
+  const w0=R.W[0]||[];const curT=w0[0]?w0[0][0]:null;
+  $('htoday').innerHTML=`<div class="htoday"><h3>Na dziś i ten tydzień</h3>${curT?`<ul><li><b>${R.min} min:</b> ${curT.id} · ${esc(curT.temat.split('(')[0].trim())}${QZ.G[curT.id]?` <button class="lnk" data-quiz="${curT.id}">ćwicz zadania</button>`:''}${S[curT.id]!=='w_trakcie'?` <button class="lnk" data-set="${curT.id}" data-v="w_trakcie">oznacz jako w trakcie</button>`:''}</li>${HS.zh?`<li><b>${HS.zh} min:</b> chiński, fiszki z powtórkami <button class="lnk" id="hgofisz">otwórz fiszki</button></li>`:''}<li>W tym tygodniu: ${w0.map(([t,h])=>`${t.id} (${hn(h)} h)`).join(', ')}.</li><li>Gdy skończysz temat, oznacz go w planie jako zrobiony; harmonogram przeliczy się sam.</li></ul>`:'<p>Wszystkie tematy są zrobione. Zostają powtórki i fiszki.</p>'}${R.crit&&!HS.min?`<p style="margin:10px 0 0">Zalecane minuty wynikają z sesji ${R.crit}: tematy do niej muszą być gotowe przed ${dPL(new Date(SESJA[R.crit]))}. Bez pilnowania sesji wystarczyłoby mniej.</p>`:''}${tight?`<p class="late" style="color:var(--red);font-weight:700;margin:10px 0 0">Przy ${R.min} min dziennie nie zmieścisz się przed końcem. Zalecane: ${R.rec} min.</p>`:''}</div>`;
+  // przedmioty
+  const subs=P.filter(x=>R.span[x.s]).sort((a,b)=>R.span[a.s].a-R.span[b.s].a);
+  $('hsub').innerHTML='<div class="hsub">'+subs.map(x=>{const sp=R.span[x.s],a=wk(sp.a),b=addD(wk(sp.b+1),-1),dl=new Date(SESJA[x.t]+'T00:00:00'),ok=b<=dl,hrs=R.todo.filter(t=>t.p===x).reduce((s,t)=>s+tHours(t),0),tot=Math.max(R.used,1);return`<div class="hs"><div><b>${esc(x.n)}</b><small>${R.todo.filter(t=>t.p===x).length} tematów, ok. ${hrs} h · termin ${x.t}</small></div><div>start<small>${dPL(a)}</small></div><div>koniec<small>${dPL(b)}</small></div><div>sesja ${x.t} (orient.)<small class="${ok?'ok':'late'}">${dPL(dl)} · ${ok?'zdążysz':'za późno'}</small></div><div class="hbar"><span style="left:${100*sp.a/tot}%;width:${100*(sp.b-sp.a+1)/tot}%"></span></div></div>`}).join('')+'</div>';
+  // tygodnie
+  let hw='';for(let i=0;i<R.W.length;i++){const a=wk(i),b=addD(a,6);hw+=`<div class="hw ${i===0?'now':''}"><div class="hd">Tydzień ${i+1}<span>${dPL(a)} – ${dPL(b)}</span></div><ul>${R.W[i].map(([t,h])=>`<li>${t.id} · ${esc(t.temat.split('(')[0].split(',')[0].trim())} – ${hn(h)} h</li>`).join('')}${HS.zh?`<li>chiński: ${HS.days}×${HS.zh} min</li>`:''}</ul></div>`}
+  if(R.used<R.weeks)hw+=`<div class="hw rev"><div class="hd">Tygodnie ${R.used+1}–${R.weeks}<span>${dPL(wk(R.used))} – ${dPL(R.end)}</span></div><ul><li>Powtórki: zadania ABCDE z całości (opcja „Wszystkie tematy”), fiszki, tematy oznaczone na czerwono w wynikach.</li></ul></div>`;
+  $('hweeks').innerHTML=hw;
+}
+const hSave=()=>{try{localStorage.setItem('pnzi-harm',JSON.stringify(HS))}catch(e){}renderHarm()};
+$('hend').addEventListener('change',()=>{if($('hend').value){HS.end=$('hend').value;hSave()}});
+$('hdays').addEventListener('change',()=>{HS.days=+$('hdays').value;hSave()});
+$('hmin').addEventListener('change',()=>{HS.min=+$('hmin').value;hSave()});
+$('hzh').addEventListener('change',()=>{HS.zh=+$('hzh').value;hSave()});
+$('hses').addEventListener('change',()=>{HS.ses=+$('hses').value;hSave()});
+document.addEventListener('click',e=>{if(e.target.id==='hgofisz')show('fisz')});
+$('tab-harm').addEventListener('click',()=>show('harm'));
 $('tab-plan').addEventListener('click',()=>show('plan'));
 $('tab-quiz').addEventListener('click',()=>show('quiz'));
-window.addEventListener('hashchange',()=>show(location.hash==='#zadania'?'quiz':location.hash==='#fiszki'?'fisz':'plan'));
+window.addEventListener('hashchange',()=>show(fromHash()));
 document.addEventListener('keydown',e=>{if($('quizv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key==='Enter')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();const i='abcde'.indexOf(k);if(i>=0&&cur&&i<cur.opts.length&&picked===-1){answer(i);return}if(k==='r'&&cur&&!/^(CHN|WYC)/.test(cur.id)){showSol();return}if(k==='h'&&picked===-1&&cur&&shown<cur.h.length){shown++;renderQ()}else if(k==='n'){newQ()}});
 renderQS();
 renderWyc();
 renderAll();
-show(location.hash==='#zadania'?'quiz':location.hash==='#fiszki'?'fisz':'plan');
+show(fromHash());
 (async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}})();
 }
 </script>
