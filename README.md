@@ -10,6 +10,8 @@ Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych (Zarządzan
 
 ## APK
 
-Każdy push na `main` uruchamia GitHub Actions (`.github/workflows/apk.yml`), które buduje APK i publikuje je w wydaniu **latest** (zakładka Releases). Na telefonie pobierz `plan-nauki-zi.apk` i zainstaluj (trzeba zezwolić na instalację z nieznanych źródeł).
+Każdy push uruchamia GitHub Actions (`.github/workflows/apk.yml`), które buduje APK. Z `main` trafia ono do wydania **latest**, z innej gałęzi do wydania **latest-<gałąź>** (zakładka Releases). Na telefonie pobierz `plan-nauki-zi.apk` i zainstaluj (trzeba zezwolić na instalację z nieznanych źródeł).
 
 Po zmianie strony skopiuj `web/index.html` do `app/src/main/assets/index.html`.
+
+Jak zbudować taką aplikację dla innego kierunku (jako osobną gałąź): `PODEJSCIE.md`.

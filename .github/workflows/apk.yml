@@ -1,8 +1,13 @@
 name: Zbuduj APK
 
+# Każda gałąź buduje własne APK:
+#   main          -> wydanie "latest",          plik plan-nauki-zi.apk
+#   inna gałąź X  -> wydanie "latest-X",        plik plan-nauki-X.apk,
+#                    applicationId z dopiskiem, więc obie aplikacje
+#                    instalują się na telefonie obok siebie.
 on:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -20,19 +25,40 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Ustal nazwy dla gałęzi
+        id: n
+        run: |
+          b="$GITHUB_REF_NAME"
+          slug=$(printf '%s' "$b" | tr 'A-Z/_' 'a-z--' | tr -cd 'a-z0-9-')
+          if [ "$b" = main ]; then
+            echo "tag=latest" >> "$GITHUB_OUTPUT"
+            echo "apk=plan-nauki-zi.apk" >> "$GITHUB_OUTPUT"
+            echo "suffix=" >> "$GITHUB_OUTPUT"
+            echo "latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=latest-$slug" >> "$GITHUB_OUTPUT"
+            echo "apk=plan-nauki-$slug.apk" >> "$GITHUB_OUTPUT"
+            echo "suffix=.b_$(printf '%s' "$slug" | tr '-' '_')" >> "$GITHUB_OUTPUT"
+            echo "latest=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        env:
+          SUF: ${{ steps.n.outputs.suffix }}
+        run: |
+          if [ -n "$SUF" ]; then gradle :app:assembleDebug --no-daemon -PappSuffix="$SUF"
+          else gradle :app:assembleDebug --no-daemon; fi
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk plan-nauki-zi.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk "${{ steps.n.outputs.apk }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: plan-nauki-zi-apk
-          path: plan-nauki-zi.apk
-      - name: Publish as release "latest"
+          name: ${{ steps.n.outputs.tag }}-apk
+          path: ${{ steps.n.outputs.apk }}
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: Plan nauki ZI (najnowsza wersja)
-          body: Automatycznie zbudowane APK z gałęzi main. Pobierz plan-nauki-zi.apk na telefon i zainstaluj.
-          files: plan-nauki-zi.apk
-          make_latest: true
+          tag_name: ${{ steps.n.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: APK z gałęzi ${{ github.ref_name }} (najnowsza wersja)
+          body: Automatycznie zbudowane APK z gałęzi ${{ github.ref_name }}. Pobierz ${{ steps.n.outputs.apk }} na telefon i zainstaluj.
+          files: ${{ steps.n.outputs.apk }}
+          make_latest: ${{ steps.n.outputs.latest }}
