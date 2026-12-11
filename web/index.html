@@ -108,6 +108,7 @@ label.ck input{width:20px;height:20px}
 .qcard{background:var(--card);border:2px solid var(--ink);padding:clamp(16px,3vw,28px)}
 .qmeta{color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .qq{font-size:clamp(19px,2.2vw,23px);line-height:1.6;margin:12px 0 6px}
+.qres.sol{color:var(--blue)}
 .qza{font-size:14px;color:var(--mut);margin:4px 0 0;padding:6px 10px;border-left:3px solid var(--line)}
 .wyc{margin:0 0 16px;font-size:14px}
 .wyc .cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
@@ -211,7 +212,7 @@ label.ck input{width:20px;height:20px}
     <header class="head">
       <div>
         <h1>Zadania: matematyka, fizyka, chiński</h1>
-        <p class="sub">Policz na kartce, potem wybierz odpowiedź. Podpowiedzi odsłaniają kolejne kroki. Liczby są losowane, więc zadań nie zabraknie. Klawisze: A–E odpowiedź, H podpowiedź, N następne.</p>
+        <p class="sub">Policz na kartce, potem wybierz odpowiedź. Podpowiedzi odsłaniają kolejne kroki. Liczby są losowane, więc zadań nie zabraknie. Klawisze: A–E odpowiedź, H podpowiedź, R całe rozwiązanie, N następne.</p>
       </div>
       <div class="figs" id="qfigs" style="grid-template-columns:repeat(2,auto)"></div>
     </header>
@@ -690,18 +691,20 @@ function pool(){const v=$('qt').value;if(v==='ALL')return QK;if(v==='MAT')return
 function newQ(){const p=pool();cur=QZ.make(p[Math.floor(Math.random()*p.length)]);shown=0;picked=-1;renderQ()}
 function renderQ(){
   if(!cur){$('qcard').innerHTML='<div class="empty">Nie udało się wylosować zadania. Kliknij „Losuj inne zadanie”.</div>';return}
-  const done=picked>=0,t=byId[cur.id];
+  const rev=picked===-2,done=picked>=0||rev,t=byId[cur.id],calc=!/^(CHN|WYC)/.test(cur.id);
   const hs=done?cur.h:cur.h.slice(0,shown);
-  $('qcard').innerHTML=`<div class="qmeta"><span>${cur.id} · ${esc(QZ.SH[cur.id])} · ${esc(t?t.p.n:cur.id.startsWith('WYC')?'Chiński wycenowy':'Chiński techniczny')}</span><span>zadanie ${ses.n+(done?0:1)} w tej sesji</span></div>
+  $('qcard').innerHTML=`<div class="qmeta"><span>${cur.id} · ${esc(QZ.SH[cur.id])} · ${esc(t?t.p.n:cur.id.startsWith('WYC')?'Chiński wycenowy':'Chiński techniczny')}</span><span>zadanie ${ses.n+(picked>=0?0:1)} w tej sesji</span></div>
 <div class="qq">${cur.q}</div>${QZ.ZA[cur.id]?`<p class="qza"><b>Założenia:</b> ${QZ.ZA[cur.id].join("; ")}.</p>`:""}<p class="qtip">${done?'Rozwiązanie krok po kroku jest poniżej.':(/^(CHN|WYC)/.test(cur.id)?'Wybierz odpowiedź; podpowiedzi pokażą czytanie i znaczenie znaków.':'Policz na kartce i wybierz odpowiedź.')}</p>
 <div class="qopts">${cur.opts.map((o,i)=>`<button data-opt="${i}" ${done?'disabled':''} class="${done&&i===cur.ok?'good':done&&i===picked?'wrong':''}"><b>${LET[i]}</b><span>${o}</span></button>`).join('')}</div>
-${done?`<div class="qres ${picked===cur.ok?'ok':'no'}">${picked===cur.ok?'Dobrze!':'Niestety. Poprawna odpowiedź to '+LET[cur.ok]+'.'}${cur.wid?` Status ${cur.wid}: ${STL[WY.srs.st(cur.wid)]}, następna powtórka: ${fmtD(WY.srs.get()[cur.wid].d)}.`:''}</div>`:''}
+${rev?`<div class="qres sol">Całe rozwiązanie jest poniżej. Poprawna odpowiedź to ${LET[cur.ok]}. Tego zadania nie liczę do wyników.</div>`:done?`<div class="qres ${picked===cur.ok?'ok':'no'}">${picked===cur.ok?'Dobrze!':'Niestety. Poprawna odpowiedź to '+LET[cur.ok]+'.'}${cur.wid?` Status ${cur.wid}: ${STL[WY.srs.st(cur.wid)]}, następna powtórka: ${fmtD(WY.srs.get()[cur.wid].d)}.`:''}</div>`:''}
 ${hs.length?`<ol class="qhints">${hs.map(x=>`<li>${x}</li>`).join('')}${done?`<li>Wynik: <b>${cur.a}</b></li>`:''}</ol>`:''}
-<div class="qact">${done?'':`<button class="btn" id="qhint" ${shown>=cur.h.length?'disabled':''}>Podpowiedź (${shown}/${cur.h.length})</button>`}<button class="btn" id="qnext" style="${done?'background:var(--ink);color:var(--bg)':''}">${done?'Następne zadanie':'Pomiń'}</button></div>`;
+<div class="qact">${done?'':`<button class="btn" id="qhint" ${shown>=cur.h.length?'disabled':''}>Podpowiedź (${shown}/${cur.h.length})</button>${calc?'<button class="btn" id="qsol">Pokaż całe rozwiązanie</button>':''}`}<button class="btn" id="qnext" style="${done?'background:var(--ink);color:var(--bg)':''}">${done?'Następne zadanie':'Pomiń'}</button></div>`;
   $('qhint')?.addEventListener('click',()=>{if(shown<cur.h.length){shown++;renderQ();$('qhint')?.focus()}});
   $('qnext').addEventListener('click',()=>{newQ();$('qnext')?.focus()});
+  $('qsol')?.addEventListener('click',()=>{showSol();$('qnext')?.focus()});
 }
-function answer(i){if(!cur||picked>=0)return;picked=i;const ok=i===cur.ok;ses.n++;if(ok)ses.ok++;const r=QS[cur.id]||(QS[cur.id]={n:0,ok:0});r.n++;if(ok)r.ok++;try{localStorage.setItem('pnzi-quiz',JSON.stringify(QS))}catch(e){}if(cur.wid){WY.srs.upd(cur.wid,ok);renderWyc()}renderQ();renderQS();$('qnext')?.focus()}
+function showSol(){if(!cur||picked!==-1)return;picked=-2;shown=cur.h.length;renderQ()}
+function answer(i){if(!cur||picked!==-1)return;picked=i;const ok=i===cur.ok;ses.n++;if(ok)ses.ok++;const r=QS[cur.id]||(QS[cur.id]={n:0,ok:0});r.n++;if(ok)r.ok++;try{localStorage.setItem('pnzi-quiz',JSON.stringify(QS))}catch(e){}if(cur.wid){WY.srs.upd(cur.wid,ok);renderWyc()}renderQ();renderQS();$('qnext')?.focus()}
 function renderQS(){
   const n=QK.reduce((a,k)=>a+(QS[k]?.n||0),0),ok=QK.reduce((a,k)=>a+(QS[k]?.ok||0),0);
   $('qfigs').innerHTML=`<div class="fg"><b>${ses.ok}/${ses.n}</b><span>dobrze w tej sesji</span></div><div class="fg"><b>${n?Math.round(100*ok/n):0}%</b><span>skuteczność, ${n} zadań</span></div>`;
@@ -715,7 +718,7 @@ function show(v){const q=v==='quiz';$('planv').hidden=q;$('quizv').hidden=!q;$('
 $('tab-plan').addEventListener('click',()=>show('plan'));
 $('tab-quiz').addEventListener('click',()=>show('quiz'));
 window.addEventListener('hashchange',()=>show(location.hash==='#zadania'?'quiz':'plan'));
-document.addEventListener('keydown',e=>{if($('quizv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key==='Enter')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();const i='abcde'.indexOf(k);if(i>=0&&cur&&i<cur.opts.length&&picked<0){answer(i);return}if(k==='h'&&picked<0&&cur&&shown<cur.h.length){shown++;renderQ()}else if(k==='n'){newQ()}});
+document.addEventListener('keydown',e=>{if($('quizv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.key==='Enter')return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();const i='abcde'.indexOf(k);if(i>=0&&cur&&i<cur.opts.length&&picked===-1){answer(i);return}if(k==='r'&&cur&&!/^(CHN|WYC)/.test(cur.id)){showSol();return}if(k==='h'&&picked===-1&&cur&&shown<cur.h.length){shown++;renderQ()}else if(k==='n'){newQ()}});
 renderQS();
 renderWyc();
 renderAll();
