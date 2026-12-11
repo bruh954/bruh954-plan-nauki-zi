@@ -543,3 +543,9 @@ Kolumny: `id`, `etap`, `termin` (zwykle termin przedmiotu; inny tylko dla semina
 | ZM-05 | E4 | L2 | Łańcuch wartości, offshoring, atrakcyjność lokalizacji | studia II st. | niski | Odróżnić offshoring i outsourcing; wymienić kryteria lokalizacji | ZM-04 |
 | ZM-06 | E4 | L2 | Strategie ponadnarodowe: adaptacja, standaryzacja | studia II st. | niski | Odróżnić strategie międzynarodową, wielonarodową, globalną i transnarodową (Bartlett i Ghoshal) | ZM-04 |
 | ZM-07 | E4 | L2 | Globalny marketing i kulturowe aspekty biznesu międzynarodowego | studia II st. | niski | Opisać wymiary kultury Hofstede w kontekście zarządzania | ZM-06 |
+
+## Poprawki po weryfikacji
+
+- Godziny na temat w harmonogramie liczone są z ECTS (25 h za punkt minus godziny zajęć, z tego 60% na naukę tematów, podział w przedmiocie według priorytetu: wysoki 1,3, średni 1, niski 0,7). Pierwotny szacunek z poziomu tematu (7/11/14 h) dawał około 3350 h, czyli więcej niż cała praca własna z programu. PDS: 5 h × priorytet na temat, SEM: 8 h na etap pracy.
+- Tematy bez własnych fiszek (27) dostają pytania ABCDE z fiszek całego przedmiotu.
+- Pełny opis testów i niezależnego przeliczenia zadań: `zrodla-fic.md`, sekcja „Poprawki po weryfikacji”.
