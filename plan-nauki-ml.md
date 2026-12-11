@@ -1934,3 +1934,23 @@ przedmioty:
 - Seminarium: wpisać temat pracy i promotora, gdy będą znane.
 - Zajęcia fakultatywne od semestru 2 (opis programu o nich wspomina, ale lista przedmiotów na stronie kierunku ich nie pokazuje). Dopisać tematy po wyborze.
 - Godziny i priorytety to szacunek. Po pierwszych tygodniach nauki warto je poprawić.
+
+## Weryfikacja wiedzy (etap 3)
+
+Sprawdzono wzory i fakty, na których opierają się zadania ABCDE. Źródła są w `zrodla-ml.md`.
+
+| Obszar | Co sprawdzono | Źródło | Wynik |
+|---|---|---|---|
+| Statystyka | Kwantyle t-Studenta (df 1–30; 90, 95, 99%), χ² (0,025 i 0,975 dla df 9, 14, 19, 24, 29), dystrybuanta Φ | obliczenie numeryczne (całka gęstości metodą Simpsona) w teście generatorów | zgodne (odchyłka t < 6·10⁻⁵, Φ < 2·10⁻⁷) |
+| Statystyka | Test serii: E(R) = 2n₁n₂/(n₁ + n₂) + 1; przedział dla wariancji ze statystyki χ² | Sobczyk (2024), Wasilewska (2015) | zgodne |
+| Badania operacyjne | PERT tₑ = (a + 4m + b)/6, σ² = ((b − a)/6)²; kryteria Walda, Hurwicza, Savage'a, Laplace'a; wartość gry 2×2 | Anholcer (2023), Jędrzejczyk i in. (2016) | zgodne |
+| Logistyka i zapasy | EOQ = √(2DK/h), TC = √(2DKh), ROP, zapas bezpieczeństwa z·σ·√L | Harris (1913), Blaik (2010) | zgodne |
+| Rachunkowość zarządcza | Różnica RKP − RKZ = koszty stałe produkcji w zapasie; BEP, margines bezpieczeństwa, DOL | Czubakowska i in. (2014) | zgodne |
+| Makroekonomia | Solow: √k* = s/(n + δ) dla y = k^0,5, złota reguła s = α; MRW przy α = β = 1/3: y* = s_K·s_H/(n + g + δ)² | Solow (1956), Mankiw, Romer, Weil (1992), Romer | zgodne |
+| CRM | CLV = m·r/(1 + d − r); NPS = % promotorów − % krytyków | Gupta i in. (2006), Reichheld (2003) | zgodne |
+| Psychologia | SLII: D1→S1, D2→S2, D3→S3, D4→S4 | Blanchard (2016) | zgodne |
+| Prawo cywilne | Przedawnienie 6 lat lub 3 lata (świadczenia okresowe, działalność gospodarcza), koniec w ostatnim dniu roku (art. 118 KC); zasiedzenie 20/30 lat nieruchomości, 3 lata rzeczy ruchomej (art. 172, 174); udział małżonka ≥ 1/4 (art. 931); zachowek 1/2 lub 2/3 (art. 991) | Kodeks cywilny (ISAP), Goettel (2022) | zgodne |
+
+### Poprawki po weryfikacji
+
+Nie znaleziono błędów merytorycznych we wzorach ani w danych. Przy budowie generatorów poprawiono trzy rzeczy techniczne, zanim trafiły do repozytorium: zbędny fragment tekstu w rozwiązaniu zadania MAK-01 o PKB realnym oraz dwa martwe warunki przy losowaniu błędnych odpowiedzi w STAT-04.
