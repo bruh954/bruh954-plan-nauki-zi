@@ -8,7 +8,8 @@ https://podyplomowe.uj.edu.pl/documents/16059160/16124308/wspolczesne_Chiny/719f
 - Moduły, ich zakres (w nawiasach na stronie) i prowadzący pochodzą ze strony studiów na stronie Instytutu Bliskiego i Dalekiego Wschodu UJ, edycja 2026/2027: https://orient.uj.edu.pl/dla-kandydatow/-studia-podyplomowe. Tematy w module to rozpisanie tego zakresu przez autora planu.
 - Osobnych kart przedmiotów (sylabusów) z godzinami i ECTS na stronie nie ma, dlatego pole `karta` ma wartość `brak`. Studia mają łącznie 50 ECTS, 2 semestry i 10 zjazdów (sobota 10:00–19:00, niedziela 9:00–18:00), zajęcia hybrydowe.
 - Zaliczenie: obecność i aktywność na zajęciach oraz testy po I i II semestrze, osobno test ogólny i test z języka chińskiego. Egzaminy są stacjonarne.
-- Przypisanie modułów do semestrów (S1, S2) to założenie autora planu: harmonogram I semestru jest w osobnym pliku PDF, którego jeszcze nie pobrałem.
+- Semestr tematu wynika z harmonogramu I semestru (zjazdy 1–5, plik „HARMONOGRAM sem I 2026”: https://orient.uj.edu.pl/documents/20745011/161651144/HARMONOGRAM+sem+I+2026-08.xlsx.pdf/5620a527-1224-418f-acd3-3e46b8a82005). Tematy, których w nim nie ma, przypisano do II semestru (harmonogramu II semestru na stronie jeszcze nie ma). Moduły są rozłożone na oba semestry, dlatego przedmiot ma listę terminów, a semestr jest też przy każdym temacie.
+- W harmonogramie I semestru są trzy grupy chińskiego: A (od zera), B (HSK1–HSK2) i biznesowa (HSK3 i wyżej), oraz warsztaty z kaligrafii (tylko stacjonarnie).
 - Język chiński: grupa początkująca (język ogólny) albo zaawansowana (biznesowy), przydział według zadeklarowanego poziomu HSK. Plan zakłada grupę początkującą.
 - Pola `poziom` i `priorytet` to ocena autora planu. `liceum` znaczy wiedzę ogólną, `liceum rozszerzone` wiedzę do doczytania w podręczniku, `studia` wiedzę specjalistyczną. Liczby i daty w polu `umiec` zostaną sprawdzone ze źródłami na etapie weryfikacji.
 - Etapy nauki: E1 do testu po I semestrze (13–14 marca 2027), E2 do testu po II semestrze (5–6 czerwca 2027).
@@ -66,7 +67,7 @@ przedmioty:
     zakres: "Dzieje cesarstwa, najnowsza historia Chin, wprowadzenie do kwestii Hongkongu i Tajwanu"
     prowadzacy: "prof. dr hab. Bogdan Góralczyk, dr Joanna Wardęga, dr Bogdan Zemanek"
     karta: brak
-    termin: S1
+    termin: [S1]
     efekty: [W1]
     tematow: 8
   - nazwa: Kultura Chin
@@ -74,7 +75,7 @@ przedmioty:
     zakres: "Cywilizacja i kultura, estetyka i sztuka chińska, chińska filozofia"
     prowadzacy: "dr hab. Krzysztof Jakubczak, dr Katarzyna Sarek, dr Adina Zemanek, dr Bogdan Zemanek"
     karta: brak
-    termin: S1
+    termin: [S1, S2]
     efekty: [W4, U6]
     tematow: 5
   - nazwa: Chińskie społeczeństwo w procesie przemian
@@ -82,7 +83,7 @@ przedmioty:
     zakres: "Problemy współczesnego społeczeństwa chińskiego, mozaika religijna Chin, wielokulturowość i wieloetniczność Chin"
     prowadzacy: "dr Joanna Wardęga, dr Jakub Zamorski, dr Bogdan Zemanek"
     karta: brak
-    termin: S1
+    termin: [S1]
     efekty: [W3, W7, K5]
     tematow: 5
   - nazwa: Bezpieczeństwo i polityka zagraniczna Chin
@@ -90,7 +91,7 @@ przedmioty:
     zakres: "System polityczny ChRL, Chiny w stosunkach międzynarodowych, bezpieczeństwo Chin"
     prowadzacy: "dr hab. Michał Lubina, prof. UJ, dr hab. Bartosz Kowalski, dr Rafał Kwieciński"
     karta: brak
-    termin: S1
+    termin: [S1]
     efekty: [W2, K3]
     tematow: 5
   - nazwa: Język chiński – semestr I
@@ -98,7 +99,7 @@ przedmioty:
     zakres: "Grupa początkująca: język ogólny (grupa zaawansowana: język biznesowy)"
     prowadzacy: polscy i chińscy lektorzy
     karta: brak
-    termin: S1
+    termin: [S1]
     efekty: [U2]
     tematow: 4
   - nazwa: Gospodarka Chin
@@ -106,23 +107,23 @@ przedmioty:
     zakres: "System gospodarczy Chin, Chiny w światowej gospodarce, instytucjonalne ramy stosunków gospodarczych Polski i Chin"
     prowadzacy: "dr Adrian Brona, Radosław Pyffel"
     karta: brak
-    termin: S2
+    termin: [S1, S2]
     efekty: [W5, W6, K4]
     tematow: 6
   - nazwa: "Relacje międzynarodowe: Polska–Chiny"
     skrot: REL
     zakres: "Relacje polsko-chińskie, komunikowanie międzykulturowe, warsztaty z chińskiego savoir-vivre"
-    prowadzacy: "dr hab. Jarosław Jura, dr Adrian Brona, Jan Chmielowski"
+    prowadzacy: "dr hab. Jarosław Jura, dr Adrian Brona, Jan Chmielowski (w harmonogramie także dr hab. Adriana Prizel-Kania)"
     karta: brak
-    termin: S2
+    termin: [S1]
     efekty: [U1, U3, K1]
-    tematow: 4
+    tematow: 5
   - nazwa: System prawny Chin
     skrot: PRA
     zakres: "Podstawy funkcjonowania systemu prawnego w Chinach, uwarunkowania prawne prowadzenia biznesu w Chinach, współpraca między Chinami a Polską na poziomie samorządów"
     prowadzacy: "mec. Michał Kłaczyński, dr hab. Dominik Mierzejewski, prof. UŁ"
     karta: brak
-    termin: S2
+    termin: [S2]
     efekty: [W6, K6]
     tematow: 4
   - nazwa: Biznes w Chinach
@@ -130,7 +131,7 @@ przedmioty:
     zakres: "Negocjacje w Chinach, współpraca z tłumaczem, polskie doświadczenia w chińskim biznesie"
     prowadzacy: "dr Adina Zemanek, Tadeusz Głuchowski, spotkania z praktykami"
     karta: brak
-    termin: S2
+    termin: [S2]
     efekty: [U1, U4, U5, K2, K4]
     tematow: 4
   - nazwa: Potencjał kulturowy współczesnych Chin
@@ -138,7 +139,7 @@ przedmioty:
     zakres: "Potencjał turystyczny Chin, systemy medyczne Chin, współczesne kino chińskie, chińska sztuka kulinarna"
     prowadzacy: "dr Marek Kalmus, dr Agnieszka Mikrut-Żaczkiewicz, dr Joanna Wardęga, dr Bogdan Zemanek"
     karta: brak
-    termin: S2
+    termin: [S2]
     efekty: [U6, U7, U8]
     tematow: 5
   - nazwa: Język chiński – semestr II
@@ -146,7 +147,7 @@ przedmioty:
     zakres: Kontynuacja lektoratu z semestru I
     prowadzacy: polscy i chińscy lektorzy
     karta: brak
-    termin: S2
+    termin: [S2]
     efekty: [U2]
     tematow: 2
 ```
@@ -268,8 +269,8 @@ tematy:
   - id: KUL-03
     przedmiot: Kultura Chin
     karta: brak
-    termin: S1
-    etap_nauki: E1
+    termin: S2
+    etap_nauki: E2
     temat: "Cywilizacja i kultura: święta (Nowy Rok księżycowy, Qingming, Smocza Łódź, Środek Jesieni), symbolika liczb i kolorów"
     poziom: liceum
     priorytet: wysoki
@@ -279,8 +280,8 @@ tematy:
   - id: KUL-04
     przedmiot: Kultura Chin
     karta: brak
-    termin: S1
-    etap_nauki: E1
+    termin: S2
+    etap_nauki: E2
     temat: "Literatura klasyczna: Konfucjusz, Laozi, Sunzi, „cztery wielkie powieści”"
     poziom: liceum rozszerzone
     priorytet: sredni
@@ -290,8 +291,8 @@ tematy:
   - id: KUL-05
     przedmiot: Kultura Chin
     karta: brak
-    termin: S1
-    etap_nauki: E1
+    termin: S2
+    etap_nauki: E2
     temat: "Estetyka i sztuka chińska: malarstwo tuszem, porcelana, opera pekińska, architektura i ogrody"
     poziom: liceum rozszerzone
     priorytet: sredni
@@ -306,7 +307,7 @@ tematy:
     temat: "Wielokulturowość i wieloetniczność: 56 narodowości, Han, regiony autonomiczne (Tybet, Xinjiang, Mongolia Wewnętrzna)"
     poziom: studia
     priorytet: wysoki
-    umiec: "Wiedzieć, że Han to ok. 91% ludności, wymienić największe mniejszości i wyjaśnić politykę wobec mniejszości"
+    umiec: "Wiedzieć, że Han to ok. 91% ludności, wymienić największe mniejszości, wyjaśnić politykę wobec mniejszości i podstawy kwestii tybetańskiej"
     zalezy_od: [HIS-01]
     status: todo
   - id: SPO-02
@@ -391,7 +392,7 @@ tematy:
     karta: brak
     termin: S1
     etap_nauki: E1
-    temat: "Chiny w stosunkach międzynarodowych: Inicjatywa Pasa i Szlaku (2013), relacje z USA, UE i Rosją, Globalne Południe"
+    temat: "Chiny w stosunkach międzynarodowych: Europa Środkowa, USA, Inicjatywa Pasa i Szlaku (2013), relacje z UE i Rosją"
     poziom: studia
     priorytet: wysoki
     umiec: Opisać cele BRI i stan relacji Chin z głównymi partnerami
@@ -455,8 +456,8 @@ tematy:
   - id: GOS-01
     przedmiot: Gospodarka Chin
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "System gospodarczy: od gospodarki planowej do „socjalistycznej gospodarki rynkowej”, plany pięcioletnie"
     poziom: studia
     priorytet: wysoki
@@ -466,8 +467,8 @@ tematy:
   - id: GOS-02
     przedmiot: Gospodarka Chin
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Wskaźniki makro: PKB, struktura gospodarki, handel zagraniczny, juan"
     poziom: studia
     priorytet: wysoki
@@ -477,8 +478,8 @@ tematy:
   - id: GOS-03
     przedmiot: Gospodarka Chin
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Przedsiębiorstwa państwowe i prywatne, SASAC, czempioni technologiczni"
     poziom: studia
     priorytet: wysoki
@@ -488,8 +489,8 @@ tematy:
   - id: GOS-04
     przedmiot: Gospodarka Chin
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Specjalne strefy ekonomiczne (Shenzhen 1980), strefy wolnego handlu, polityka przemysłowa (Made in China 2025, „podwójny obieg”)"
     poziom: studia
     priorytet: sredni
@@ -521,8 +522,8 @@ tematy:
   - id: REL-01
     przedmiot: "Relacje międzynarodowe: Polska–Chiny"
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Relacje polsko-chińskie: uznanie ChRL (1949), partnerstwo strategiczne (2011) i kompleksowe partnerstwo strategiczne (2016), format 14+1"
     poziom: studia
     priorytet: wysoki
@@ -532,8 +533,8 @@ tematy:
   - id: REL-02
     przedmiot: "Relacje międzynarodowe: Polska–Chiny"
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Handel i transport Polska–Chiny: struktura wymiany, deficyt handlowy, kolej Chiny–Europa (Małaszewicze)"
     poziom: studia
     priorytet: wysoki
@@ -543,8 +544,8 @@ tematy:
   - id: REL-03
     przedmiot: "Relacje międzynarodowe: Polska–Chiny"
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Komunikowanie międzykulturowe: kontekst wysoki i niski (Hall), wymiary Hofstedego, guanxi, mianzi (twarz)"
     poziom: studia
     priorytet: wysoki
@@ -554,13 +555,24 @@ tematy:
   - id: REL-04
     przedmiot: "Relacje międzynarodowe: Polska–Chiny"
     karta: brak
-    termin: S2
-    etap_nauki: E2
+    termin: S1
+    etap_nauki: E1
     temat: "Chiński savoir-vivre: wizytówki, tytuły, prezenty, bankiet, toasty, miejsce przy stole"
     poziom: liceum
     priorytet: wysoki
     umiec: Przeprowadzić poprawne powitanie i zachować się na bankiecie biznesowym
-    zalezy_od: [REL-03, KUL-03]
+    zalezy_od: [REL-03]
+    status: todo
+  - id: REL-05
+    przedmiot: "Relacje międzynarodowe: Polska–Chiny"
+    karta: brak
+    termin: S1
+    etap_nauki: E1
+    temat: Polonistyka w Chinach i przekład literatury Polska–Chiny
+    poziom: studia
+    priorytet: niski
+    umiec: "Wiedzieć, gdzie w Chinach uczy się polskiego i które polskie książki przetłumaczono na chiński"
+    zalezy_od: [REL-01]
     status: todo
   - id: PRA-01
     przedmiot: System prawny Chin
@@ -731,12 +743,12 @@ tematy:
 
 ## Podsumowanie
 
-- Tematów: 52, w tym priorytet wysoki: 38, średni: 13, niski: 1.
-- E1: 27 tematów.
-- E2: 25 tematów.
+- Tematów: 53, w tym priorytet wysoki: 38, średni: 13, niski: 2.
+- E1: 33 tematów.
+- E2: 20 tematów.
 
 ## Do uzupełnienia
 
-- Harmonogram I semestru (PDF na stronie Instytutu): które moduły są w I, a które w II semestrze.
-- Grupa językowa (początkująca czy zaawansowana biznesowa).
+- Harmonogram II semestru, gdy pojawi się na stronie Instytutu: sprawdzić przypisanie tematów do S2.
+- Grupa językowa (A, B czy biznesowa).
 - Daty i liczby w polu `umiec` do sprawdzenia ze źródłami (etap 3).
