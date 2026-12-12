@@ -1,43 +1,56 @@
 # Plan nauki: Współczesne Chiny – społeczeństwo, polityka, gospodarka (UJ, studia podyplomowe)
 
-Plik jest specyfikacją danych dla aplikacji do nauki (etap 0 z `PODEJSCIE.md`). Program studiów pochodzi z dokumentu „Program studiów podyplomowych” Wydziału Studiów Międzynarodowych i Politycznych UJ, załącznik nr 56 do uchwały nr 70/IX/2020 Senatu UJ z 30 września 2020 r. (prowadzi Instytut Bliskiego i Dalekiego Wschodu):
+Plik jest specyfikacją danych dla aplikacji do nauki (etap 0 z `PODEJSCIE.md`). Efekty uczenia się pochodzą z dokumentu „Program studiów podyplomowych” Wydziału Studiów Międzynarodowych i Politycznych UJ, załącznik nr 56 do uchwały nr 70/IX/2020 Senatu UJ z 30 września 2020 r. (prowadzi Instytut Bliskiego i Dalekiego Wschodu):
 https://podyplomowe.uj.edu.pl/documents/16059160/16124308/wspolczesne_Chiny/719f5527-cbc0-c817-a767-9e450d6f2843
 
 ## Założenia
 
-- Dane ze strony programu w ofercie 2025/26 (Instytut Bliskiego i Dalekiego Wschodu, kierownik studiów dr Joanna Wardęga): 2 semestry, 50 ECTS, 10 zjazdów (sobota 10:00–19:00, niedziela 9:00–18:00), zajęcia stacjonarne, początek 11 października 2025 r. Język wykładowy polski, część lektoratów i spotkań z praktykami po angielsku.
-- Dokument z programem zawiera tylko ogólny opis i efekty uczenia się (W1–W7, U1–U8, K1–K7). Plan studiów (przedmioty, godziny) jest na stronie Instytutu: https://orient.uj.edu.pl/dla-kandydatow/-studia-podyplomowe. Jeszcze go nie pobrałem.
-- **Dopóki nie ma planu studiów, podział na przedmioty jest moją rekonstrukcją z efektów uczenia się.** Każdy przedmiot ma w polu `efekty` numery efektów, z których wynika. W polu `karta` jest `brak`. Po pobraniu planu tematy trzeba przypisać do prawdziwych przedmiotów.
-- Terminy: S1 (semestr zimowy, od października) i S2 (semestr letni). Daty zaliczeń do uzupełnienia.
-- Język chiński: przy rekrutacji podaje się poziom HSK 1–6 albo 0 (brak znajomości) i według niego trafia się do grupy językowej. Program przewiduje poziom podstawowy albo język biznesu. Plan zakłada poziom 0, czyli naukę od zera.
+- Moduły, ich zakres (w nawiasach na stronie) i prowadzący pochodzą ze strony studiów na stronie Instytutu Bliskiego i Dalekiego Wschodu UJ, edycja 2026/2027: https://orient.uj.edu.pl/dla-kandydatow/-studia-podyplomowe. Tematy w module to rozpisanie tego zakresu przez autora planu.
+- Osobnych kart przedmiotów (sylabusów) z godzinami i ECTS na stronie nie ma, dlatego pole `karta` ma wartość `brak`. Studia mają łącznie 50 ECTS, 2 semestry i 10 zjazdów (sobota 10:00–19:00, niedziela 9:00–18:00), zajęcia hybrydowe.
+- Zaliczenie: obecność i aktywność na zajęciach oraz testy po I i II semestrze, osobno test ogólny i test z języka chińskiego. Egzaminy są stacjonarne.
+- Przypisanie modułów do semestrów (S1, S2) to założenie autora planu: harmonogram I semestru jest w osobnym pliku PDF, którego jeszcze nie pobrałem.
+- Język chiński: grupa początkująca (język ogólny) albo zaawansowana (biznesowy), przydział według zadeklarowanego poziomu HSK. Plan zakłada grupę początkującą.
 - Pola `poziom` i `priorytet` to ocena autora planu. `liceum` znaczy wiedzę ogólną, `liceum rozszerzone` wiedzę do doczytania w podręczniku, `studia` wiedzę specjalistyczną. Liczby i daty w polu `umiec` zostaną sprawdzone ze źródłami na etapie weryfikacji.
-- Etapy nauki: E1 przed startem, E2 w trakcie S1, E3 przed S2, E4 w trakcie S2.
+- Etapy nauki: E1 do testu po I semestrze (13–14 marca 2027), E2 do testu po II semestrze (5–6 czerwca 2027).
+
+## Terminy zjazdów 2026/2027
+
+- 10–11 października 2026
+- 24–25 października 2026
+- 14–15 listopada 2026
+- 12–13 grudnia 2026
+- 16–17 stycznia 2027
+- 13–14 marca 2027 (egzaminy z I semestru)
+- 10–11 kwietnia 2027
+- 24–25 kwietnia 2027
+- 15–16 maja 2027
+- 5–6 czerwca 2027 (egzaminy z II semestru)
 
 ## Efekty uczenia się (z programu)
 
 | Kod | Efekt | Przedmiot w planie |
 |---|---|---|
 | W1 | Posiada wiedzę o historii Chin | Historia Chin |
-| W2 | Posiada wiedzę na temat funkcjonowania struktur politycznych w Chinach | System polityczny ChRL |
-| W3 | Ma rozszerzoną wiedzę na temat norm społecznych w cywilizacji chińskiej | Społeczeństwo i normy społeczne |
-| W4 | Posiada wiedzę o chińskiej kulturze i jej znaczeniu dla relacji z Chinami | Kultura i sztuka Chin |
+| W2 | Posiada wiedzę na temat funkcjonowania struktur politycznych w Chinach | Bezpieczeństwo i polityka zagraniczna Chin |
+| W3 | Ma rozszerzoną wiedzę na temat norm społecznych w cywilizacji chińskiej | Chińskie społeczeństwo w procesie przemian |
+| W4 | Posiada wiedzę o chińskiej kulturze i jej znaczeniu dla relacji z Chinami | Kultura Chin |
 | W5 | Posiada wiedzę na temat funkcjonowania gospodarki Chin | Gospodarka Chin |
-| W6 | Zna instytucjonalne i formalnoprawne zasady współpracy gospodarczej Polski i Chin | Współpraca gospodarcza Polska–Chiny |
-| W7 | Posiada wiedzę na temat przeobrażeń społeczeństwa chińskiego w okresie reform | Społeczeństwo i normy społeczne |
-| U1 | Potrafi wykorzystać wiedzę teoretyczną do budowy kontaktów biznesowych z chińskimi partnerami | Współpraca gospodarcza Polska–Chiny |
-| U2 | Potrafi w podstawowym zakresie komunikować się z otoczeniem w języku chińskim | Język chiński (poziom podstawowy) |
-| U3 | Analizuje relacje z Chinami na różnym poziomie struktur społecznych | wszystkie przedmioty wiedzy (HIS, POL, SPO, GOS) |
-| U4 | Potrafi projektować przedsięwzięcie gospodarcze z uwzględnieniem chińskiego charakteru prowadzenia biznesu | Współpraca gospodarcza Polska–Chiny |
-| U5 | Negocjuje uwzględniając chińskie zasady i specyfikę prowadzenia tego typu rozmów | Negocjacje i komunikacja międzykulturowa |
-| U6 | Rozpoznaje twory chińskiej kultury i sztuki oraz wykorzystuje te wartości w pracy zawodowej | Kultura i sztuka Chin |
-| U7 | Potrafi zaplanować imprezę turystyczną, której tematem są Chiny | Projekty turystyczne i kulturalne |
-| U8 | Potrafi zaplanować imprezę kulturalną, której tematem jest cywilizacja Chin | Projekty turystyczne i kulturalne |
-| K1 | Ma pogłębioną świadomość specyfiki pracy w grupie międzykulturowej | Negocjacje i komunikacja międzykulturowa |
-| K2 | Potrafi zarządzać zespołem uwzględniając chińskie normy społeczne | Społeczeństwo i normy społeczne, Negocjacje i komunikacja międzykulturowa |
-| K3 | Jest gotowy w podstawowym zakresie do uczestniczenia w relacjach politycznych z Chinami | System polityczny ChRL |
-| K4 | … w relacjach gospodarczych z Chinami | Współpraca gospodarcza Polska–Chiny |
-| K5 | … w relacjach społecznych z Chinami | Społeczeństwo i normy społeczne |
-| K6 | Jest gotowy do pracy w instytucjach i organizacjach gospodarczych zajmujących się Chinami | Współpraca gospodarcza Polska–Chiny |
+| W6 | Zna instytucjonalne i formalnoprawne zasady współpracy gospodarczej Polski i Chin | Gospodarka Chin, System prawny Chin |
+| W7 | Posiada wiedzę na temat przeobrażeń społeczeństwa chińskiego w okresie reform | Chińskie społeczeństwo w procesie przemian |
+| U1 | Potrafi wykorzystać wiedzę teoretyczną do budowy kontaktów biznesowych z chińskimi partnerami | Relacje międzynarodowe: Polska–Chiny, Biznes w Chinach |
+| U2 | Potrafi w podstawowym zakresie komunikować się z otoczeniem w języku chińskim | Język chiński – semestr I, Język chiński – semestr II |
+| U3 | Analizuje relacje z Chinami na różnym poziomie struktur społecznych | Relacje międzynarodowe: Polska–Chiny |
+| U4 | Potrafi projektować przedsięwzięcie gospodarcze z uwzględnieniem chińskiego charakteru prowadzenia biznesu | Biznes w Chinach |
+| U5 | Negocjuje uwzględniając chińskie zasady i specyfikę prowadzenia tego typu rozmów | Biznes w Chinach |
+| U6 | Rozpoznaje twory chińskiej kultury i sztuki oraz wykorzystuje te wartości w pracy zawodowej | Kultura Chin, Potencjał kulturowy współczesnych Chin |
+| U7 | Potrafi zaplanować imprezę turystyczną, której tematem są Chiny | Potencjał kulturowy współczesnych Chin |
+| U8 | Potrafi zaplanować imprezę kulturalną, której tematem jest cywilizacja Chin | Potencjał kulturowy współczesnych Chin |
+| K1 | Ma pogłębioną świadomość specyfiki pracy w grupie międzykulturowej | Relacje międzynarodowe: Polska–Chiny |
+| K2 | Potrafi zarządzać zespołem uwzględniając chińskie normy społeczne | Biznes w Chinach |
+| K3 | Jest gotowy w podstawowym zakresie do uczestniczenia w relacjach politycznych z Chinami | Bezpieczeństwo i polityka zagraniczna Chin |
+| K4 | … w relacjach gospodarczych z Chinami | Gospodarka Chin, Biznes w Chinach |
+| K5 | … w relacjach społecznych z Chinami | Chińskie społeczeństwo w procesie przemian |
+| K6 | Jest gotowy do pracy w instytucjach i organizacjach gospodarczych zajmujących się Chinami | System prawny Chin |
 | K7 | Jest świadomy konieczności ciągłego rozwoju wiedzy i umiejętności istotnych dla współpracy z Chinami | cały plan (nie jest osobnym tematem) |
 
 ## Model danych
@@ -50,58 +63,92 @@ Taki sam jak w `plan-nauki-zi.md`: `id`, `przedmiot`, `karta`, `termin`, `etap_n
 przedmioty:
   - nazwa: Historia Chin
     skrot: HIS
+    zakres: "Dzieje cesarstwa, najnowsza historia Chin, wprowadzenie do kwestii Hongkongu i Tajwanu"
+    prowadzacy: "prof. dr hab. Bogdan Góralczyk, dr Joanna Wardęga, dr Bogdan Zemanek"
     karta: brak
     termin: S1
     efekty: [W1]
     tematow: 8
-  - nazwa: System polityczny ChRL
-    skrot: POL
+  - nazwa: Kultura Chin
+    skrot: KUL
+    zakres: "Cywilizacja i kultura, estetyka i sztuka chińska, chińska filozofia"
+    prowadzacy: "dr hab. Krzysztof Jakubczak, dr Katarzyna Sarek, dr Adina Zemanek, dr Bogdan Zemanek"
+    karta: brak
+    termin: S1
+    efekty: [W4, U6]
+    tematow: 5
+  - nazwa: Chińskie społeczeństwo w procesie przemian
+    skrot: SPO
+    zakres: "Problemy współczesnego społeczeństwa chińskiego, mozaika religijna Chin, wielokulturowość i wieloetniczność Chin"
+    prowadzacy: "dr Joanna Wardęga, dr Jakub Zamorski, dr Bogdan Zemanek"
+    karta: brak
+    termin: S1
+    efekty: [W3, W7, K5]
+    tematow: 5
+  - nazwa: Bezpieczeństwo i polityka zagraniczna Chin
+    skrot: BEZ
+    zakres: "System polityczny ChRL, Chiny w stosunkach międzynarodowych, bezpieczeństwo Chin"
+    prowadzacy: "dr hab. Michał Lubina, prof. UJ, dr hab. Bartosz Kowalski, dr Rafał Kwieciński"
     karta: brak
     termin: S1
     efekty: [W2, K3]
     tematow: 5
-  - nazwa: Społeczeństwo i normy społeczne
-    skrot: SPO
-    karta: brak
-    termin: S1
-    efekty: [W3, W7, K2, K5]
-    tematow: 6
-  - nazwa: Kultura i sztuka Chin
-    skrot: KUL
-    karta: brak
-    termin: S1
-    efekty: [W4, U6]
-    tematow: 6
-  - nazwa: Język chiński (poziom podstawowy)
-    skrot: JCH
+  - nazwa: Język chiński – semestr I
+    skrot: JC1
+    zakres: "Grupa początkująca: język ogólny (grupa zaawansowana: język biznesowy)"
+    prowadzacy: polscy i chińscy lektorzy
     karta: brak
     termin: S1
     efekty: [U2]
-    tematow: 6
+    tematow: 4
   - nazwa: Gospodarka Chin
     skrot: GOS
+    zakres: "System gospodarczy Chin, Chiny w światowej gospodarce, instytucjonalne ramy stosunków gospodarczych Polski i Chin"
+    prowadzacy: "dr Adrian Brona, Radosław Pyffel"
     karta: brak
     termin: S2
-    efekty: [W5]
+    efekty: [W5, W6, K4]
     tematow: 6
-  - nazwa: Współpraca gospodarcza Polska–Chiny
-    skrot: PLC
+  - nazwa: "Relacje międzynarodowe: Polska–Chiny"
+    skrot: REL
+    zakres: "Relacje polsko-chińskie, komunikowanie międzykulturowe, warsztaty z chińskiego savoir-vivre"
+    prowadzacy: "dr hab. Jarosław Jura, dr Adrian Brona, Jan Chmielowski"
     karta: brak
     termin: S2
-    efekty: [W6, U1, U4, K4, K6]
-    tematow: 6
-  - nazwa: Negocjacje i komunikacja międzykulturowa
-    skrot: NEG
+    efekty: [U1, U3, K1]
+    tematow: 4
+  - nazwa: System prawny Chin
+    skrot: PRA
+    zakres: "Podstawy funkcjonowania systemu prawnego w Chinach, uwarunkowania prawne prowadzenia biznesu w Chinach, współpraca między Chinami a Polską na poziomie samorządów"
+    prowadzacy: "mec. Michał Kłaczyński, dr hab. Dominik Mierzejewski, prof. UŁ"
     karta: brak
     termin: S2
-    efekty: [U5, K1, K2]
+    efekty: [W6, K6]
+    tematow: 4
+  - nazwa: Biznes w Chinach
+    skrot: BIZ
+    zakres: "Negocjacje w Chinach, współpraca z tłumaczem, polskie doświadczenia w chińskim biznesie"
+    prowadzacy: "dr Adina Zemanek, Tadeusz Głuchowski, spotkania z praktykami"
+    karta: brak
+    termin: S2
+    efekty: [U1, U4, U5, K2, K4]
+    tematow: 4
+  - nazwa: Potencjał kulturowy współczesnych Chin
+    skrot: POT
+    zakres: "Potencjał turystyczny Chin, systemy medyczne Chin, współczesne kino chińskie, chińska sztuka kulinarna"
+    prowadzacy: "dr Marek Kalmus, dr Agnieszka Mikrut-Żaczkiewicz, dr Joanna Wardęga, dr Bogdan Zemanek"
+    karta: brak
+    termin: S2
+    efekty: [U6, U7, U8]
     tematow: 5
-  - nazwa: Projekty turystyczne i kulturalne
-    skrot: PRO
+  - nazwa: Język chiński – semestr II
+    skrot: JC2
+    zakres: Kontynuacja lektoratu z semestru I
+    prowadzacy: polscy i chińscy lektorzy
     karta: brak
     termin: S2
-    efekty: [U7, U8]
-    tematow: 3
+    efekty: [U2]
+    tematow: 2
 ```
 
 ## Tematy
@@ -113,10 +160,10 @@ tematy:
     karta: brak
     termin: S1
     etap_nauki: E1
-    temat: "Geografia Chin: regiony, prowincje, główne rzeki i miasta, grupy etniczne"
+    temat: "Geografia Chin: regiony, główne rzeki i miasta, podział na Chiny północne i południowe"
     poziom: liceum
     priorytet: wysoki
-    umiec: "Wskazać na mapie główne regiony, Jangcy i Huang He, największe miasta; wiedzieć, że Han to ok. 91% ludności, a oficjalnie uznanych narodowości jest 56"
+    umiec: "Wskazać na mapie główne regiony, Jangcy i Huang He oraz największe miasta"
     zalezy_od: []
     status: todo
   - id: HIS-02
@@ -124,10 +171,10 @@ tematy:
     karta: brak
     termin: S1
     etap_nauki: E1
-    temat: "Chiny cesarskie: główne dynastie (Qin, Han, Tang, Song, Yuan, Ming, Qing) i system cesarski"
+    temat: "Dzieje cesarstwa: główne dynastie (Qin, Han, Tang, Song, Yuan, Ming, Qing) i system cesarski"
     poziom: liceum
     priorytet: wysoki
-    umiec: "Ułożyć dynastie w kolejności, podać jedno najważniejsze osiągnięcie każdej (np. Qin – zjednoczenie 221 p.n.e., Tang – „złoty wiek”)"
+    umiec: Ułożyć dynastie w kolejności i podać jedno najważniejsze osiągnięcie każdej (np. Qin – zjednoczenie 221 p.n.e.)
     zalezy_od: [HIS-01]
     status: todo
   - id: HIS-03
@@ -138,7 +185,7 @@ tematy:
     temat: "Wiek XIX: wojny opiumowe, traktaty nierówne, powstanie tajpingów i bokserów"
     poziom: liceum rozszerzone
     priorytet: wysoki
-    umiec: Wyjaśnić pojęcie „stulecia upokorzeń” i jego znaczenie we współczesnej narracji ChRL
+    umiec: Wyjaśnić pojęcie „stulecia upokorzeń” i jego miejsce we współczesnej narracji ChRL
     zalezy_od: [HIS-02]
     status: todo
   - id: HIS-04
@@ -149,462 +196,220 @@ tematy:
     temat: "Republika Chińska (1912–1949): Sun Jat-sen, Guomindang, KPCh, wojna z Japonią, wojna domowa"
     poziom: liceum rozszerzone
     priorytet: wysoki
-    umiec: Opisać drogę od rewolucji Xinhai do proklamacji ChRL 1 października 1949 r. i powstania władz na Tajwanie
+    umiec: Opisać drogę od rewolucji Xinhai do proklamacji ChRL 1 października 1949 r.
     zalezy_od: [HIS-03]
     status: todo
   - id: HIS-05
     przedmiot: Historia Chin
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
     temat: "Epoka Mao Zedonga: Wielki Skok Naprzód, rewolucja kulturalna"
     poziom: studia
     priorytet: wysoki
-    umiec: "Podać daty i skutki (głód 1959–1961, chaos 1966–1976) oraz jak ocenia je oficjalnie KPCh (rezolucja z 1981 r.)"
+    umiec: "Podać daty i skutki (głód 1959–1961, rewolucja kulturalna 1966–1976) i ocenę KPCh z rezolucji z 1981 r."
     zalezy_od: [HIS-04]
     status: todo
   - id: HIS-06
     przedmiot: Historia Chin
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
     temat: "Reformy i otwarcie: Deng Xiaoping (od 1978), Tiananmen 1989, Jiang Zemin, Hu Jintao"
     poziom: studia
     priorytet: wysoki
-    umiec: "Wyjaśnić, co zmieniło 3. plenum KC z grudnia 1978 r., i nazwać kolejnych przywódców z ich hasłami"
+    umiec: "Wyjaśnić, co zmieniło 3. plenum KC z grudnia 1978 r., i wymienić kolejnych przywódców"
     zalezy_od: [HIS-05]
     status: todo
   - id: HIS-07
     przedmiot: Historia Chin
     karta: brak
     termin: S1
-    etap_nauki: E2
-    temat: "Chiny Xi Jinpinga (od 2012): „chińskie marzenie”, walka z korupcją, zmiana konstytucji 2018"
+    etap_nauki: E1
+    temat: "Chiny Xi Jinpinga (od 2012): „chińskie marzenie”, kampania antykorupcyjna, zmiana konstytucji 2018"
     poziom: studia
     priorytet: wysoki
-    umiec: Opisać główne kierunki polityki po 2012 r. i ich znaczenie dla partnerów zagranicznych
-    zalezy_od: [HIS-06, POL-01]
+    umiec: Opisać główne kierunki polityki po 2012 r.
+    zalezy_od: [HIS-06]
     status: todo
   - id: HIS-08
     przedmiot: Historia Chin
     karta: brak
     termin: S1
-    etap_nauki: E2
-    temat: "Hongkong, Makau i Tajwan: zasada „jeden kraj, dwa systemy”, polityka jednych Chin"
+    etap_nauki: E1
+    temat: "Hongkong i Tajwan: „jeden kraj, dwa systemy”, polityka jednych Chin, ustawa o bezpieczeństwie narodowym Hongkongu (2020)"
     poziom: studia
-    priorytet: sredni
-    umiec: "Wyjaśnić status Hongkongu i Makau, spór o Tajwan i dlaczego ten temat jest drażliwy w rozmowach"
+    priorytet: wysoki
+    umiec: "Wyjaśnić status Hongkongu i Makau, spór o Tajwan i dlaczego jest to drażliwy temat w rozmowach"
     zalezy_od: [HIS-06]
     status: todo
-  - id: POL-01
-    przedmiot: System polityczny ChRL
+  - id: KUL-01
+    przedmiot: Kultura Chin
     karta: brak
     termin: S1
     etap_nauki: E1
-    temat: "Struktura władzy: KPCh i państwo, Biuro Polityczne i jego Stały Komitet, sekretarz generalny"
-    poziom: studia
+    temat: "Chińska filozofia: konfucjanizm, taoizm, legizm, buddyzm chiński"
+    poziom: liceum rozszerzone
     priorytet: wysoki
-    umiec: "Narysować schemat: partia – państwo – armia; wiedzieć, kto podejmuje decyzje i kto je wykonuje"
-    zalezy_od: [HIS-04]
-    status: todo
-  - id: POL-02
-    przedmiot: System polityczny ChRL
-    karta: brak
-    termin: S1
-    etap_nauki: E2
-    temat: "Organy państwa: Ogólnochińskie Zgromadzenie Przedstawicieli Ludowych, przewodniczący ChRL, Rada Państwa, CMC"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Opisać zadania OZPL, Rady Państwa (rząd, premier) i Centralnej Komisji Wojskowej; wyjaśnić „dwie sesje” (lianghui)"
-    zalezy_od: [POL-01]
-    status: todo
-  - id: POL-03
-    przedmiot: System polityczny ChRL
-    karta: brak
-    termin: S1
-    etap_nauki: E2
-    temat: "Administracja terytorialna: prowincje, regiony autonomiczne, miasta wydzielone, specjalne regiony administracyjne"
-    poziom: studia
-    priorytet: sredni
-    umiec: "Podać liczbę jednostek (22 prowincje, w oficjalnym podziale ChRL 23 z Tajwanem, 5 regionów autonomicznych, 4 miasta wydzielone, 2 SRA) i rolę sekretarza partii obok gubernatora"
-    zalezy_od: [POL-01]
-    status: todo
-  - id: POL-04
-    przedmiot: System polityczny ChRL
-    karta: brak
-    termin: S1
-    etap_nauki: E2
-    temat: "Prawo i ideologia: konstytucja, „socjalizm o chińskiej specyfice”, myśl Xi Jinpinga"
-    poziom: studia
-    priorytet: sredni
-    umiec: Wyjaśnić oficjalne hasła ideologiczne i jak przekładają się na prawo gospodarcze
-    zalezy_od: [POL-02]
-    status: todo
-  - id: POL-05
-    przedmiot: System polityczny ChRL
-    karta: brak
-    termin: S1
-    etap_nauki: E3
-    temat: "Polityka zagraniczna: Inicjatywa Pasa i Szlaku (2013), relacje z USA, UE i Rosją, format 14+1"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Opisać cele BRI, stan relacji z głównymi partnerami i miejsce Europy Środkowej (format zainicjowany w 2012 r. jako 16+1)"
-    zalezy_od: [POL-02, HIS-07]
-    status: todo
-  - id: SPO-01
-    przedmiot: Społeczeństwo i normy społeczne
-    karta: brak
-    termin: S1
-    etap_nauki: E1
-    temat: "Konfucjanizm, taoizm, buddyzm: wartości, które działają w życiu społecznym"
-    poziom: liceum
-    priorytet: wysoki
-    umiec: "Wyjaśnić pojęcia ren, li, xiao (synowska nabożność) i harmonia; wskazać ich ślady we współczesnym zachowaniu"
+    umiec: "Wyjaśnić pojęcia ren, li, xiao, dao, wuwei i wskazać ich ślady we współczesnym życiu społecznym"
     zalezy_od: []
     status: todo
-  - id: SPO-02
-    przedmiot: Społeczeństwo i normy społeczne
+  - id: KUL-02
+    przedmiot: Kultura Chin
     karta: brak
     termin: S1
-    etap_nauki: E2
-    temat: "Guanxi, mianzi (twarz), renqing: sieci relacji i wzajemność"
+    etap_nauki: E1
+    temat: "Pismo chińskie i kaligrafia: znaki, klucze, znaki uproszczone i tradycyjne"
+    poziom: liceum
+    priorytet: sredni
+    umiec: "Rozpoznać budowę znaku, odróżnić znaki uproszczone od tradycyjnych i wiedzieć, gdzie się ich używa"
+    zalezy_od: []
+    status: todo
+  - id: KUL-03
+    przedmiot: Kultura Chin
+    karta: brak
+    termin: S1
+    etap_nauki: E1
+    temat: "Cywilizacja i kultura: święta (Nowy Rok księżycowy, Qingming, Smocza Łódź, Środek Jesieni), symbolika liczb i kolorów"
+    poziom: liceum
+    priorytet: wysoki
+    umiec: "Podać termin i zwyczaje świąt, wpływ Nowego Roku na terminy w biznesie; wiedzieć, że 8 jest pomyślne, a 4 nie"
+    zalezy_od: []
+    status: todo
+  - id: KUL-04
+    przedmiot: Kultura Chin
+    karta: brak
+    termin: S1
+    etap_nauki: E1
+    temat: "Literatura klasyczna: Konfucjusz, Laozi, Sunzi, „cztery wielkie powieści”"
+    poziom: liceum rozszerzone
+    priorytet: sredni
+    umiec: Wymienić główne dzieła i autorów oraz przywołać jedną myśl z każdego
+    zalezy_od: [KUL-01]
+    status: todo
+  - id: KUL-05
+    przedmiot: Kultura Chin
+    karta: brak
+    termin: S1
+    etap_nauki: E1
+    temat: "Estetyka i sztuka chińska: malarstwo tuszem, porcelana, opera pekińska, architektura i ogrody"
+    poziom: liceum rozszerzone
+    priorytet: sredni
+    umiec: Rozpoznać główne formy sztuki i opisać zasady estetyki chińskiej (U6)
+    zalezy_od: [KUL-01]
+    status: todo
+  - id: SPO-01
+    przedmiot: Chińskie społeczeństwo w procesie przemian
+    karta: brak
+    termin: S1
+    etap_nauki: E1
+    temat: "Wielokulturowość i wieloetniczność: 56 narodowości, Han, regiony autonomiczne (Tybet, Xinjiang, Mongolia Wewnętrzna)"
     poziom: studia
     priorytet: wysoki
-    umiec: "Opisać, jak budować i utrzymywać guanxi, jak „dać twarz” i czego unikać, żeby ktoś jej nie stracił"
-    zalezy_od: [SPO-01]
+    umiec: "Wiedzieć, że Han to ok. 91% ludności, wymienić największe mniejszości i wyjaśnić politykę wobec mniejszości"
+    zalezy_od: [HIS-01]
     status: todo
-  - id: SPO-03
-    przedmiot: Społeczeństwo i normy społeczne
+  - id: SPO-02
+    przedmiot: Chińskie społeczeństwo w procesie przemian
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
+    temat: "Mozaika religijna Chin: religie ludowe, buddyzm, taoizm, islam, chrześcijaństwo, polityka religijna państwa"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Wymienić pięć oficjalnie uznanych religii i opisać, jak państwo nadzoruje życie religijne"
+    zalezy_od: [KUL-01]
+    status: todo
+  - id: SPO-03
+    przedmiot: Chińskie społeczeństwo w procesie przemian
+    karta: brak
+    termin: S1
+    etap_nauki: E1
     temat: "Rodzina i demografia: polityka jednego dziecka (1980–2015), starzenie się społeczeństwa, polityka trojga dzieci (2021)"
     poziom: studia
     priorytet: wysoki
     umiec: Podać daty zmian polityki ludnościowej i ich skutki dla rynku pracy i konsumpcji
-    zalezy_od: [SPO-01]
+    zalezy_od: []
     status: todo
   - id: SPO-04
-    przedmiot: Społeczeństwo i normy społeczne
+    przedmiot: Chińskie społeczeństwo w procesie przemian
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
     temat: "Urbanizacja i migracje: system hukou, pracownicy migrujący, nierówności miasto–wieś"
     poziom: studia
-    priorytet: sredni
+    priorytet: wysoki
     umiec: "Wyjaśnić, czym jest hukou i jak wpływa na dostęp do usług publicznych"
     zalezy_od: [SPO-03]
     status: todo
   - id: SPO-05
-    przedmiot: Społeczeństwo i normy społeczne
+    przedmiot: Chińskie społeczeństwo w procesie przemian
     karta: brak
     termin: S1
-    etap_nauki: E3
-    temat: "Klasa średnia, konsumpcja, internet i media społecznościowe (WeChat, Weibo, Douyin)"
+    etap_nauki: E1
+    temat: "Klasa średnia, konsumpcja, internet i media społecznościowe (WeChat, Weibo, Douyin), cenzura"
     poziom: studia
     priorytet: sredni
-    umiec: Opisać zwyczaje zakupowe i komunikacyjne chińskich konsumentów i firm
+    umiec: Opisać zwyczaje zakupowe i komunikacyjne Chińczyków oraz ograniczenia internetu w ChRL
     zalezy_od: [SPO-04]
     status: todo
-  - id: SPO-06
-    przedmiot: Społeczeństwo i normy społeczne
-    karta: brak
-    termin: S1
-    etap_nauki: E3
-    temat: "Hierarchia i praca w zespole: szacunek dla starszeństwa, decyzje, komunikacja z przełożonym"
-    poziom: studia
-    priorytet: wysoki
-    umiec: Zaplanować pracę zespołu z chińskimi członkami z uwzględnieniem hierarchii i twarzy (K2)
-    zalezy_od: [SPO-02]
-    status: todo
-  - id: KUL-01
-    przedmiot: Kultura i sztuka Chin
+  - id: BEZ-01
+    przedmiot: Bezpieczeństwo i polityka zagraniczna Chin
     karta: brak
     termin: S1
     etap_nauki: E1
-    temat: "Pismo chińskie: znaki, klucze, znaki uproszczone i tradycyjne, kaligrafia"
-    poziom: liceum
-    priorytet: sredni
-    umiec: "Rozpoznać zasadę budowy znaku, odróżnić znaki uproszczone od tradycyjnych i wiedzieć, gdzie się ich używa"
-    zalezy_od: []
-    status: todo
-  - id: KUL-02
-    przedmiot: Kultura i sztuka Chin
-    karta: brak
-    termin: S1
-    etap_nauki: E1
-    temat: "Święta i kalendarz: Nowy Rok księżycowy, Qingming, Smocza Łódź, Święto Środka Jesieni, Złoty Tydzień"
-    poziom: liceum
-    priorytet: wysoki
-    umiec: "Podać termin i zwyczaje każdego święta oraz wpływ na terminy w biznesie (przestoje fabryk, urlopy)"
-    zalezy_od: []
-    status: todo
-  - id: KUL-03
-    przedmiot: Kultura i sztuka Chin
-    karta: brak
-    termin: S1
-    etap_nauki: E2
-    temat: "Symbolika: liczby, kolory, prezenty, tabu"
-    poziom: liceum
-    priorytet: wysoki
-    umiec: "Wiedzieć, że 8 i 6 są pomyślne, a 4 nie; dobrać kolor i prezent (unikać zegarów, białych kopert)"
-    zalezy_od: [KUL-02]
-    status: todo
-  - id: KUL-04
-    przedmiot: Kultura i sztuka Chin
-    karta: brak
-    termin: S1
-    etap_nauki: E2
-    temat: "Literatura i filozofia klasyczna: Konfucjusz, Laozi, Sunzi, „cztery wielkie powieści”"
-    poziom: liceum rozszerzone
-    priorytet: sredni
-    umiec: "Wymienić główne dzieła i autorów, przywołać jedną myśl z każdego"
-    zalezy_od: [SPO-01]
-    status: todo
-  - id: KUL-05
-    przedmiot: Kultura i sztuka Chin
-    karta: brak
-    termin: S1
-    etap_nauki: E3
-    temat: "Sztuka: malarstwo tuszem, porcelana, opera pekińska, architektura i ogrody"
-    poziom: liceum rozszerzone
-    priorytet: sredni
-    umiec: Rozpoznać główne formy sztuki i wykorzystać je przy planowaniu wydarzenia kulturalnego (U6)
-    zalezy_od: [KUL-04]
-    status: todo
-  - id: KUL-06
-    przedmiot: Kultura i sztuka Chin
-    karta: brak
-    termin: S1
-    etap_nauki: E3
-    temat: "Kuchnia i etykieta przy stole: osiem kuchni regionalnych, toasty, kto płaci, miejsce przy stole"
-    poziom: liceum
-    priorytet: wysoki
-    umiec: "Zachować się poprawnie na bankiecie biznesowym: miejsce gościa, toast ganbei, kolejność dań"
-    zalezy_od: [KUL-03]
-    status: todo
-  - id: GOS-01
-    przedmiot: Gospodarka Chin
-    karta: brak
-    termin: S2
-    etap_nauki: E2
-    temat: "Model gospodarczy: od gospodarki planowej do „socjalistycznej gospodarki rynkowej”"
+    temat: "System polityczny ChRL: KPCh i państwo, Biuro Polityczne i jego Stały Komitet, sekretarz generalny"
     poziom: studia
     priorytet: wysoki
-    umiec: "Wyjaśnić, czym różni się chiński model od gospodarki rynkowej i jaką rolę ma plan pięcioletni"
+    umiec: "Narysować schemat partia – państwo – armia i wskazać, gdzie zapadają decyzje"
     zalezy_od: [HIS-06]
     status: todo
-  - id: GOS-02
-    przedmiot: Gospodarka Chin
+  - id: BEZ-02
+    przedmiot: Bezpieczeństwo i polityka zagraniczna Chin
     karta: brak
-    termin: S2
-    etap_nauki: E2
-    temat: "Wskaźniki makro: PKB, struktura (rolnictwo, przemysł, usługi), handel zagraniczny, juan"
+    termin: S1
+    etap_nauki: E1
+    temat: "Organy państwa: Ogólnochińskie Zgromadzenie Przedstawicieli Ludowych, przewodniczący ChRL, Rada Państwa, Centralna Komisja Wojskowa"
     poziom: studia
     priorytet: wysoki
-    umiec: Odczytać podstawowe dane NBS i opisać trendy wzrostu i spowolnienia
-    zalezy_od: [GOS-01]
+    umiec: "Opisać zadania OZPL, Rady Państwa (premier) i CKW; wyjaśnić „dwie sesje”"
+    zalezy_od: [BEZ-01]
     status: todo
-  - id: GOS-03
-    przedmiot: Gospodarka Chin
+  - id: BEZ-03
+    przedmiot: Bezpieczeństwo i polityka zagraniczna Chin
     karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Przedsiębiorstwa państwowe i prywatne, SASAC, czempioni technologiczni"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Rozróżnić SOE i firmy prywatne, podać przykłady firm (np. Huawei, Alibaba, CATL) i wyjaśnić ich związki z państwem"
-    zalezy_od: [GOS-01]
-    status: todo
-  - id: GOS-04
-    przedmiot: Gospodarka Chin
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Specjalne strefy ekonomiczne, Shenzhen, strefy wolnego handlu, regiony gospodarcze"
+    termin: S1
+    etap_nauki: E1
+    temat: "Administracja terytorialna: prowincje, regiony autonomiczne, miasta wydzielone, specjalne regiony administracyjne"
     poziom: studia
     priorytet: sredni
-    umiec: Wyjaśnić historię SSE (Shenzhen 1980) i do czego służą dziś strefy wolnego handlu
-    zalezy_od: [GOS-01]
+    umiec: "Podać liczby jednostek (22 prowincje, w oficjalnym podziale ChRL 23 z Tajwanem, 5 regionów autonomicznych, 4 miasta wydzielone, 2 SRA) i rolę sekretarza partii obok gubernatora"
+    zalezy_od: [BEZ-01]
     status: todo
-  - id: GOS-05
-    przedmiot: Gospodarka Chin
+  - id: BEZ-04
+    przedmiot: Bezpieczeństwo i polityka zagraniczna Chin
     karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Polityka przemysłowa i technologiczna: Made in China 2025, „podwójny obieg”, zielona transformacja"
-    poziom: studia
-    priorytet: sredni
-    umiec: Opisać cele polityki przemysłowej i jej skutki dla zagranicznych konkurentów i dostawców
-    zalezy_od: [GOS-03]
-    status: todo
-  - id: GOS-06
-    przedmiot: Gospodarka Chin
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Finanse i waluta: system bankowy, RMB, kontrola kapitału, rynek nieruchomości"
-    poziom: studia
-    priorytet: sredni
-    umiec: "Wyjaśnić, jak działają kontrole walutowe i dlaczego kryzys nieruchomości ma znaczenie dla gospodarki"
-    zalezy_od: [GOS-02]
-    status: todo
-  - id: PLC-01
-    przedmiot: Współpraca gospodarcza Polska–Chiny
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Historia relacji Polska–Chiny: uznanie ChRL (1949), stosunki dyplomatyczne, partnerstwo strategiczne (2011, 2016)"
+    termin: S1
+    etap_nauki: E1
+    temat: "Chiny w stosunkach międzynarodowych: Inicjatywa Pasa i Szlaku (2013), relacje z USA, UE i Rosją, Globalne Południe"
     poziom: studia
     priorytet: wysoki
-    umiec: Podać kamienie milowe relacji i ich obecny stan
-    zalezy_od: [POL-05]
+    umiec: Opisać cele BRI i stan relacji Chin z głównymi partnerami
+    zalezy_od: [BEZ-02, HIS-07]
     status: todo
-  - id: PLC-02
-    przedmiot: Współpraca gospodarcza Polska–Chiny
+  - id: BEZ-05
+    przedmiot: Bezpieczeństwo i polityka zagraniczna Chin
     karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Handel Polska–Chiny: struktura eksportu i importu, deficyt handlowy, kolej Chiny–Europa (Małaszewicze)"
+    termin: S1
+    etap_nauki: E1
+    temat: "Bezpieczeństwo Chin: Armia Ludowo-Wyzwoleńcza, Morze Południowochińskie, Cieśnina Tajwańska, bezpieczeństwo wewnętrzne"
     poziom: studia
     priorytet: wysoki
-    umiec: Opisać strukturę wymiany i rolę Polski jako bramy kolejowej do UE
-    zalezy_od: [PLC-01, GOS-02]
+    umiec: Wskazać główne obszary napięć i wyjaśnić chińskie pojęcie bezpieczeństwa narodowego
+    zalezy_od: [BEZ-04, HIS-08]
     status: todo
-  - id: PLC-03
-    przedmiot: Współpraca gospodarcza Polska–Chiny
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Ramy prawne: polityka handlowa UE, umowa CAI, prawo o inwestycjach zagranicznych ChRL (2020), cła i kontrola eksportu"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Wskazać, które reguły ustala UE, a które Polska, i co reguluje chińskie prawo o inwestycjach zagranicznych"
-    zalezy_od: [PLC-02, POL-04]
-    status: todo
-  - id: PLC-04
-    przedmiot: Współpraca gospodarcza Polska–Chiny
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Instytucje wsparcia: PAIH, ambasada i konsulaty, izby handlowe, targi (Canton Fair, CIIE)"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Wiedzieć, do kogo zwrócić się po pomoc przy wejściu na rynek chiński"
-    zalezy_od: [PLC-02]
-    status: todo
-  - id: PLC-05
-    przedmiot: Współpraca gospodarcza Polska–Chiny
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Formy wejścia na rynek: eksport, dystrybutor, WFOE, joint venture, e-commerce transgraniczny"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Porównać formy wejścia pod względem ryzyka i kosztu, wybrać formę dla danego produktu (U4)"
-    zalezy_od: [PLC-03, GOS-03]
-    status: todo
-  - id: PLC-06
-    przedmiot: Współpraca gospodarcza Polska–Chiny
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Projekt przedsięwzięcia z partnerem chińskim: analiza rynku, umowa, płatności, ochrona IP"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Przygotować prosty plan przedsięwzięcia: produkt, partner, umowa, ryzyka, harmonogram"
-    zalezy_od: [PLC-05]
-    status: todo
-  - id: NEG-01
-    przedmiot: Negocjacje i komunikacja międzykulturowa
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Komunikacja międzykulturowa: modele Halla i Hofstedego, kontekst wysoki i niski"
-    poziom: studia
-    priorytet: wysoki
-    umiec: Wyjaśnić różnice w stylu komunikacji Polaków i Chińczyków na przykładach
-    zalezy_od: [SPO-02]
-    status: todo
-  - id: NEG-02
-    przedmiot: Negocjacje i komunikacja międzykulturowa
-    karta: brak
-    termin: S2
-    etap_nauki: E3
-    temat: "Pierwsze spotkanie: wizytówki, tytuły, nazwiska, small talk, tematy do unikania"
-    poziom: liceum
-    priorytet: wysoki
-    umiec: "Przeprowadzić poprawne powitanie: wizytówka oburącz, nazwisko przed imieniem, zwracanie się tytułem"
-    zalezy_od: [NEG-01]
-    status: todo
-  - id: NEG-03
-    przedmiot: Negocjacje i komunikacja międzykulturowa
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Przebieg negocjacji po chińsku: etapy, budowanie relacji, cierpliwość, rola tłumacza"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Zaplanować negocjacje z chińskim partnerem i przewidzieć typowe taktyki (presja czasu, ponowne otwieranie ustaleń)"
-    zalezy_od: [NEG-02, SPO-02]
-    status: todo
-  - id: NEG-04
-    przedmiot: Negocjacje i komunikacja międzykulturowa
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: Strategie z „36 forteli” i Sunzi w praktyce negocjacyjnej
-    poziom: studia
-    priorytet: sredni
-    umiec: Rozpoznać kilka forteli w zachowaniu drugiej strony i zareagować bez utraty twarzy
-    zalezy_od: [NEG-03, KUL-04]
-    status: todo
-  - id: NEG-05
-    przedmiot: Negocjacje i komunikacja międzykulturowa
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Umowa i po umowie: znaczenie podpisu, utrzymanie relacji, rozwiązywanie sporów (CIETAC, mediacja)"
-    poziom: studia
-    priorytet: wysoki
-    umiec: "Wyjaśnić, dlaczego umowa to początek relacji, i wybrać sposób rozwiązywania sporów"
-    zalezy_od: [NEG-03, PLC-03]
-    status: todo
-  - id: PRO-01
-    przedmiot: Projekty turystyczne i kulturalne
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Turystyka: główne kierunki (Pekin, Xi'an, Szanghaj, Guilin, Syczuan), wizy, płatności (Alipay, WeChat Pay)"
-    poziom: liceum
-    priorytet: sredni
-    umiec: "Zaplanować wyjazd do Chin: trasa, wiza, transport, płatności, aplikacje (U7)"
-    zalezy_od: [HIS-01, KUL-06]
-    status: todo
-  - id: PRO-02
-    przedmiot: Projekty turystyczne i kulturalne
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Chińscy turyści w Polsce i Europie: oczekiwania, obsługa, marketing"
-    poziom: studia
-    priorytet: niski
-    umiec: Przygotować ofertę dla grupy chińskich turystów
-    zalezy_od: [PRO-01, SPO-05]
-    status: todo
-  - id: PRO-03
-    przedmiot: Projekty turystyczne i kulturalne
-    karta: brak
-    termin: S2
-    etap_nauki: E4
-    temat: "Wydarzenie kulturalne o Chinach: koncepcja, partnerzy (np. Instytut Konfucjusza), budżet, promocja"
-    poziom: studia
-    priorytet: sredni
-    umiec: Zaplanować imprezę kulturalną o cywilizacji Chin od pomysłu do budżetu (U8)
-    zalezy_od: [KUL-05]
-    status: todo
-  - id: JCH-01
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: JC1-01
+    przedmiot: Język chiński – semestr I
     karta: brak
     termin: S1
     etap_nauki: E1
@@ -614,8 +419,8 @@ tematy:
     umiec: "Czytać pinyin, słyszeć i wymawiać tony, stosować zasady zmiany tonu"
     zalezy_od: []
     status: todo
-  - id: JCH-02
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: JC1-02
+    przedmiot: Język chiński – semestr I
     karta: brak
     termin: S1
     etap_nauki: E1
@@ -623,65 +428,315 @@ tematy:
     poziom: liceum
     priorytet: wysoki
     umiec: "Przywitać się, przedstawić, podać narodowość i zawód"
-    zalezy_od: [JCH-01]
+    zalezy_od: [JC1-01]
     status: todo
-  - id: JCH-03
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: JC1-03
+    przedmiot: Język chiński – semestr I
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
     temat: "Liczby, daty, godziny, pieniądze: 一 do 万, 几点, 多少钱, 块/元"
     poziom: liceum
     priorytet: wysoki
-    umiec: "Podać datę, godzinę, cenę; zrozumieć duże liczby (万 = 10 000)"
-    zalezy_od: [JCH-01]
+    umiec: "Podać datę, godzinę i cenę; rozumieć duże liczby (万 = 10 000)"
+    zalezy_od: [JC1-01]
     status: todo
-  - id: JCH-04
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: JC1-04
+    przedmiot: Język chiński – semestr I
     karta: brak
     termin: S1
-    etap_nauki: E2
+    etap_nauki: E1
     temat: "Podstawowa gramatyka: szyk SVO, 是, 有, pytania z 吗 i 呢, przeczenie 不/没, klasyfikatory (个, 位, 张)"
     poziom: liceum
     priorytet: wysoki
     umiec: "Budować proste zdania twierdzące, przeczące i pytające"
-    zalezy_od: [JCH-02]
+    zalezy_od: [JC1-02]
     status: todo
-  - id: JCH-05
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: GOS-01
+    przedmiot: Gospodarka Chin
     karta: brak
-    termin: S1
-    etap_nauki: E3
+    termin: S2
+    etap_nauki: E2
+    temat: "System gospodarczy: od gospodarki planowej do „socjalistycznej gospodarki rynkowej”, plany pięcioletnie"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Wyjaśnić, czym chiński model różni się od gospodarki rynkowej"
+    zalezy_od: [HIS-06]
+    status: todo
+  - id: GOS-02
+    przedmiot: Gospodarka Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Wskaźniki makro: PKB, struktura gospodarki, handel zagraniczny, juan"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Odczytać podstawowe dane Krajowego Biura Statystycznego i opisać trendy wzrostu i spowolnienia
+    zalezy_od: [GOS-01]
+    status: todo
+  - id: GOS-03
+    przedmiot: Gospodarka Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Przedsiębiorstwa państwowe i prywatne, SASAC, czempioni technologiczni"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Rozróżnić przedsiębiorstwa państwowe i prywatne, podać przykłady firm (np. Huawei, Alibaba, CATL)"
+    zalezy_od: [GOS-01]
+    status: todo
+  - id: GOS-04
+    przedmiot: Gospodarka Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Specjalne strefy ekonomiczne (Shenzhen 1980), strefy wolnego handlu, polityka przemysłowa (Made in China 2025, „podwójny obieg”)"
+    poziom: studia
+    priorytet: sredni
+    umiec: Wyjaśnić historię stref i cele polityki przemysłowej
+    zalezy_od: [GOS-03]
+    status: todo
+  - id: GOS-05
+    przedmiot: Gospodarka Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Chiny w światowej gospodarce: WTO (2001), łańcuchy dostaw, spory handlowe z USA i UE"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Opisać miejsce Chin w handlu światowym i skutki sporów handlowych
+    zalezy_od: [GOS-02]
+    status: todo
+  - id: GOS-06
+    przedmiot: Gospodarka Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Instytucjonalne ramy stosunków gospodarczych Polski i Chin: polityka handlowa UE, PAIH, izby handlowe, targi"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Wskazać, które reguły ustala UE, a które Polska, i do kogo zwrócić się po wsparcie przy wejściu na rynek chiński"
+    zalezy_od: [GOS-05]
+    status: todo
+  - id: REL-01
+    przedmiot: "Relacje międzynarodowe: Polska–Chiny"
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Relacje polsko-chińskie: uznanie ChRL (1949), partnerstwo strategiczne (2011) i kompleksowe partnerstwo strategiczne (2016), format 14+1"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Podać kamienie milowe relacji i ich obecny stan
+    zalezy_od: [BEZ-04]
+    status: todo
+  - id: REL-02
+    przedmiot: "Relacje międzynarodowe: Polska–Chiny"
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Handel i transport Polska–Chiny: struktura wymiany, deficyt handlowy, kolej Chiny–Europa (Małaszewicze)"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Opisać strukturę wymiany i rolę Polski jako bramy kolejowej do UE
+    zalezy_od: [REL-01, GOS-02]
+    status: todo
+  - id: REL-03
+    przedmiot: "Relacje międzynarodowe: Polska–Chiny"
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Komunikowanie międzykulturowe: kontekst wysoki i niski (Hall), wymiary Hofstedego, guanxi, mianzi (twarz)"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Wyjaśnić różnice w stylu komunikacji Polaków i Chińczyków i jak budować guanxi bez utraty twarzy
+    zalezy_od: [KUL-01]
+    status: todo
+  - id: REL-04
+    przedmiot: "Relacje międzynarodowe: Polska–Chiny"
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Chiński savoir-vivre: wizytówki, tytuły, prezenty, bankiet, toasty, miejsce przy stole"
+    poziom: liceum
+    priorytet: wysoki
+    umiec: Przeprowadzić poprawne powitanie i zachować się na bankiecie biznesowym
+    zalezy_od: [REL-03, KUL-03]
+    status: todo
+  - id: PRA-01
+    przedmiot: System prawny Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Podstawy systemu prawnego ChRL: konstytucja, źródła prawa, sądy i prokuratura, rola partii"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Opisać hierarchię źródeł prawa i różnice między chińskim a europejskim rozumieniem praworządności
+    zalezy_od: [BEZ-02]
+    status: todo
+  - id: PRA-02
+    przedmiot: System prawny Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Prawo gospodarcze: Kodeks cywilny (2021), umowy, prawo o inwestycjach zagranicznych (2020), formy spółek (WFOE, joint venture)"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Wybrać formę prowadzenia działalności i wskazać kluczowe zapisy umowy z chińskim partnerem
+    zalezy_od: [PRA-01]
+    status: todo
+  - id: PRA-03
+    przedmiot: System prawny Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Ochrona własności intelektualnej i rozwiązywanie sporów: znaki towarowe (zasada „kto pierwszy, ten lepszy”), arbitraż CIETAC, mediacja"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Wyjaśnić, dlaczego znak towarowy trzeba zarejestrować w Chinach przed wejściem na rynek, i wybrać sposób rozwiązywania sporów"
+    zalezy_od: [PRA-02]
+    status: todo
+  - id: PRA-04
+    przedmiot: System prawny Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Współpraca samorządów: miasta i regiony partnerskie, dyplomacja regionalna"
+    poziom: studia
+    priorytet: sredni
+    umiec: "Opisać, jak polskie samorządy współpracują z chińskimi prowincjami i miastami"
+    zalezy_od: [REL-01]
+    status: todo
+  - id: BIZ-01
+    przedmiot: Biznes w Chinach
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Formy wejścia na rynek: eksport, dystrybutor, spółka, e-commerce transgraniczny"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Porównać formy wejścia pod względem ryzyka i kosztu dla danego produktu (U4)
+    zalezy_od: [PRA-02, GOS-03]
+    status: todo
+  - id: BIZ-02
+    przedmiot: Biznes w Chinach
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Negocjacje w Chinach: etapy, budowanie relacji, hierarchia w delegacji, typowe taktyki, „36 forteli”"
+    poziom: studia
+    priorytet: wysoki
+    umiec: "Zaplanować negocjacje i rozpoznać typowe taktyki (presja czasu, ponowne otwieranie ustaleń)"
+    zalezy_od: [REL-03]
+    status: todo
+  - id: BIZ-03
+    przedmiot: Biznes w Chinach
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Współpraca z tłumaczem: przygotowanie, tłumaczenie konsekutywne, własny tłumacz zamiast tłumacza partnera"
+    poziom: studia
+    priorytet: wysoki
+    umiec: Przygotować tłumacza do spotkania i prowadzić rozmowę przez tłumacza
+    zalezy_od: [BIZ-02]
+    status: todo
+  - id: BIZ-04
+    przedmiot: Biznes w Chinach
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Polskie doświadczenia w chińskim biznesie: projekt przedsięwzięcia, ryzyka, płatności, kontrola jakości"
+    poziom: studia
+    priorytet: sredni
+    umiec: Przygotować prosty plan przedsięwzięcia z partnerem chińskim (U4)
+    zalezy_od: [BIZ-01, BIZ-02]
+    status: todo
+  - id: POT-01
+    przedmiot: Potencjał kulturowy współczesnych Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Potencjał turystyczny Chin: główne kierunki (Pekin, Xi'an, Szanghaj, Guilin, Syczuan), wizy, płatności mobilne"
+    poziom: liceum
+    priorytet: sredni
+    umiec: "Zaplanować imprezę turystyczną do Chin: trasa, formalności, transport, płatności (U7)"
+    zalezy_od: [HIS-01]
+    status: todo
+  - id: POT-02
+    przedmiot: Potencjał kulturowy współczesnych Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Systemy medyczne Chin: tradycyjna medycyna chińska (TCM), akupunktura, system ochrony zdrowia"
+    poziom: liceum rozszerzone
+    priorytet: niski
+    umiec: "Wyjaśnić podstawowe pojęcia TCM (qi, yin i yang) i jej miejsce w chińskim systemie zdrowia"
+    zalezy_od: [KUL-01]
+    status: todo
+  - id: POT-03
+    przedmiot: Potencjał kulturowy współczesnych Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Współczesne kino chińskie: piąta generacja (Zhang Yimou, Chen Kaige), szósta generacja (Jia Zhangke), kino Hongkongu i Tajwanu"
+    poziom: liceum rozszerzone
+    priorytet: sredni
+    umiec: Wymienić głównych reżyserów i filmy i wykorzystać je w programie wydarzenia kulturalnego
+    zalezy_od: []
+    status: todo
+  - id: POT-04
+    przedmiot: Potencjał kulturowy współczesnych Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Chińska sztuka kulinarna: osiem kuchni regionalnych, zwyczaje stołu"
+    poziom: liceum
+    priorytet: sredni
+    umiec: "Wymienić główne kuchnie regionalne (np. syczuańska, kantońska) i ich cechy"
+    zalezy_od: [REL-04]
+    status: todo
+  - id: POT-05
+    przedmiot: Potencjał kulturowy współczesnych Chin
+    karta: brak
+    termin: S2
+    etap_nauki: E2
+    temat: "Projekt wydarzenia kulturalnego o Chinach: koncepcja, partnerzy (np. Instytut Konfucjusza), budżet, promocja"
+    poziom: studia
+    priorytet: sredni
+    umiec: Zaplanować imprezę kulturalną o cywilizacji Chin od pomysłu do budżetu (U8)
+    zalezy_od: [KUL-05, POT-03]
+    status: todo
+  - id: JC2-01
+    przedmiot: Język chiński – semestr II
+    karta: brak
+    termin: S2
+    etap_nauki: E2
     temat: "Język biznesu: firma, stanowisko, wizytówka, spotkanie, umowa, cena (公司, 经理, 名片, 会议, 合同, 价格)"
     poziom: liceum rozszerzone
     priorytet: wysoki
-    umiec: "Przedstawić firmę i siebie w kontekście zawodowym, umówić spotkanie"
-    zalezy_od: [JCH-04, JCH-03]
+    umiec: "Przedstawić siebie i firmę w kontekście zawodowym, umówić spotkanie"
+    zalezy_od: [JC1-04, JC1-03]
     status: todo
-  - id: JCH-06
-    przedmiot: Język chiński (poziom podstawowy)
+  - id: JC2-02
+    przedmiot: Język chiński – semestr II
     karta: brak
-    termin: S1
-    etap_nauki: E4
+    termin: S2
+    etap_nauki: E2
     temat: "Restauracja, podróż, zakupy: zamawianie, toasty, pytanie o drogę, bilety"
     poziom: liceum
     priorytet: sredni
     umiec: "Zamówić jedzenie, kupić bilet, zapytać o drogę"
-    zalezy_od: [JCH-05]
+    zalezy_od: [JC2-01]
     status: todo
 ```
 
 ## Podsumowanie
 
-- Tematów: 51, w tym priorytet wysoki: 35, średni: 15, niski: 1.
-- E1: 10 tematów.
-- E2: 16 tematów.
-- E3: 15 tematów.
-- E4: 10 tematów.
+- Tematów: 52, w tym priorytet wysoki: 38, średni: 13, niski: 1.
+- E1: 27 tematów.
+- E2: 25 tematów.
 
 ## Do uzupełnienia
 
-- Plan studiów ze strony orient.uj.edu.pl: lista przedmiotów, godziny, ECTS, forma zaliczenia i daty zjazdów. Wtedy tematy trzeba przypisać do prawdziwych przedmiotów i ustawić terminy.
-- Grupa językowa (HSK 0 czy wyższy poziom).
-- Forma zakończenia studiów (praca końcowa, egzamin), jeśli jest.
+- Harmonogram I semestru (PDF na stronie Instytutu): które moduły są w I, a które w II semestrze.
+- Grupa językowa (początkująca czy zaawansowana biznesowa).
 - Daty i liczby w polu `umiec` do sprawdzenia ze źródłami (etap 3).
