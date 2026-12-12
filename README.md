@@ -1,17 +1,20 @@
-# Plan nauki ZI
+# Plan nauki ONN – opodatkowanie nieruchomości
 
-Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych (Zarządzanie inżynierskie PG, niestacjonarne).
+Aplikacja do nauki na studiach podyplomowych UJ „Opodatkowanie nieruchomości i obrotu nieruchomościami” (Wydział Prawa i Administracji). Gałąź `onn` tego repozytorium; gałąź `main` zawiera aplikację dla kierunku ZI.
 
-- `plan-nauki-zi.md`: specyfikacja danych (tematy, priorytety, zależności).
-- `chinski-techniczny-wycenowy.md`: słówka, zwroty i zadania do chińskiego wycenowego (z poprawkami po weryfikacji na końcu).
-- `zrodla-chinski-wycenowy.md`: około 30 źródeł do chińskiego wycenowego.
-- `web/index.html`: aplikacja jako jedna strona, działa w każdej przeglądarce.
-- `app/`: aplikacja na Androida (WebView z tą samą stroną). Statusy zapisują się w pamięci telefonu.
+- `plan-nauki-onn.md`: specyfikacja danych (57 tematów w 10 modułach, priorytety, zależności), weryfikacja i poprawki.
+- `zrodla-onn.md`: 30 źródeł (program studiów, teksty jednolite ustaw, obwieszczenia, orzecznictwo).
+- `web/index.html`: aplikacja jako jedna strona (plan, zadania ABCDE, fiszki, harmonogram), działa w każdej przeglądarce.
+- `app/`: aplikacja na Androida (WebView z tą samą stroną).
+- `narzedzia/`: testy zadań (`node narzedzia/test-zadan.js web/index.html`, `node narzedzia/sprawdz-odpowiedzi.js web/index.html`).
 
 ## APK
 
-Każdy push uruchamia GitHub Actions (`.github/workflows/apk.yml`), które buduje APK. Z `main` trafia ono do wydania **latest**, z innej gałęzi do wydania **latest-<gałąź>** (zakładka Releases). Na telefonie pobierz `plan-nauki-zi.apk` i zainstaluj (trzeba zezwolić na instalację z nieznanych źródeł).
+Każdy push na `onn` buduje APK w GitHub Actions i publikuje je w wydaniu **latest-onn**:
+https://github.com/bruh954/bruh954-plan-nauki-zi/releases/download/latest-onn/plan-nauki-onn.apk
 
-Po zmianie strony skopiuj `web/index.html` do `app/src/main/assets/index.html`.
+Aplikacja ma inny identyfikator niż wersja ZI, więc obie instalują się obok siebie i mają osobne dane.
 
-Jak zbudować taką aplikację dla innego kierunku (jako osobną gałąź): `PODEJSCIE.md`.
+Po zmianie strony skopiuj `web/index.html` do `app/src/main/assets/index.html` i zwiększ `versionCode` w `app/build.gradle`.
+
+Jak powstała aplikacja i jak zrobić kolejną dla innego kierunku: `PODEJSCIE.md`.
