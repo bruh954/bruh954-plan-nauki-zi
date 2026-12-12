@@ -93,6 +93,38 @@ label.ck input{width:20px;height:20px}
 @keyframes fl{from{background:color-mix(in srgb,var(--blue) 25%,var(--card))}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
 .lnk{font:inherit;font-size:13px;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;border-radius:4px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 20em;gap:20px;align-items:start}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.qbar select{flex:1 1 16em}
+.qcard{background:var(--card);border:2px solid var(--ink);padding:clamp(16px,3vw,28px)}
+.qmeta{color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qq{font-size:clamp(18px,2vw,21px);line-height:1.55;margin:12px 0 16px}
+.qopts{display:grid;gap:8px}
+.qopts button{font:inherit;font-size:16px;line-height:1.4;text-align:left;display:flex;gap:14px;align-items:center;min-height:54px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:4px}
+.qopts button:hover:not(:disabled){border-color:var(--ink)}
+.qopts b{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;font-size:15px}
+.qopts button.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.qopts button.good b{background:var(--green);border-color:var(--green);color:#fff}
+.qopts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.qopts button:disabled{cursor:default;color:var(--ink)}
+.qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.qhint{margin:16px 0 0;padding:12px 16px;background:color-mix(in srgb,var(--blue) 8%,var(--card));border-left:3px solid var(--blue)}
+.qres{margin-top:14px;font-weight:700;font-size:17px}
+.qres.ok{color:var(--green)}.qres.no{color:var(--red)}
+.qsol{margin:10px 0 0;padding:12px 16px;border-left:3px solid var(--ink);background:var(--bg);line-height:1.55}
+.qside{background:var(--card);border:1px solid var(--line);padding:14px}
+.qside h3{font-size:16px;margin:0 0 8px}
+.zal{margin:0 0 16px;padding-left:18px;font-size:14px}.zal li{margin:4px 0}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.qrow button{text-align:left;white-space:normal}
+.qrow i{grid-column:1/-1;height:5px;background:var(--grid);display:block}
+.qrow i span{display:block;height:100%;background:var(--green)}
+.qrow i span.lo{background:var(--red)}
+.qrow em{font-style:normal;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.zr{grid-template-columns:5em minmax(0,1fr) auto;gap:2px 10px}.zr .zt{grid-column:1/-1;grid-row:2}.zr .sq{grid-column:1/-1;grid-row:3;margin-top:6px}.zr .zc{grid-column:3;grid-row:1}}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.figs{border-left:0}.fg:first-child{padding-left:0}}
 @media(max-width:600px){.t{grid-template-columns:minmax(0,1fr)}.det{grid-template-columns:minmax(0,1fr)}.det dt{margin-top:6px}.fg{padding:0 10px}.fg b{font-size:24px}.seg button{padding:6px 8px;font-size:13px}}
@@ -101,6 +133,7 @@ label.ck input{width:20px;height:20px}
 <body>
 <div id="app" data-o>
 <div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Widok"><button role="tab" id="tab-plan" aria-selected="true">Plan nauki</button><button role="tab" id="tab-quiz" aria-selected="false">Pytania ABCDE</button></nav>
   <div id="planv">
   <header class="head">
     <div>
@@ -153,8 +186,421 @@ label.ck input{width:20px;height:20px}
     </ul>
   </section>
   </div>
+  <div id="quizv" hidden>
+    <header class="head">
+      <div>
+        <h1>Pytania ABCDE i kazusy</h1>
+        <p class="sub">Najpierw odpowiedz sam, potem wybierz odpowiedź. Po odpowiedzi zobaczysz wyjaśnienie z przepisem. Część pytań ma losowane daty i kwoty, więc nie zabraknie wariantów. Klawisze: A–E odpowiedź, H podpowiedź, N następne.</p>
+      </div>
+      <div class="figs" id="qfigs" style="grid-template-columns:repeat(2,auto)"></div>
+    </header>
+    <section style="margin-top:20px">
+      <div class="qbar"><select id="qt" aria-label="Zakres pytań"></select><button class="btn" id="qnew">Następne pytanie</button></div>
+      <div class="qgrid">
+        <div class="qcard" id="qcard" aria-live="polite"></div>
+        <aside class="qside"><h3>Założenia</h3><ul class="zal">
+<li>Stan prawny: KSH według tekstu jednolitego Dz. U. z 2024 r. poz. 18 ze zmianami z 2026 r. Zmiany wchodzące w życie 18 lutego 2027 r. (m.in. koniec podziału na akcje imienne i na okaziciela) są zaznaczone w wyjaśnieniach.</li>
+<li>Jeżeli pytanie nie mówi inaczej, umowa spółki i statut nie zawierają postanowień odmiennych od ustawy.</li>
+<li>Terminy miesięczne i roczne liczymy według art. 112 KC, bez przesunięcia na dzień roboczy (art. 115 KC).</li>
+<li>„S.A. niepubliczna” to spółka akcyjna, która nie jest spółką publiczną w rozumieniu ustawy o ofercie publicznej.</li>
+<li>Pytania sprawdzają przepisy. Na egzaminie odpowiedź opisowa wymaga też uzasadnienia: przepis, subsumpcja, wynik.</li>
+</ul><h3>Wyniki w tematach</h3><div id="qstats"></div><div class="bottom"><button class="btn" id="qreset">Wyzeruj wyniki</button></div></aside>
+      </div>
+    </section>
+  </div>
 </div>
 </div>
+<script id="gen" data-o>
+var QB=(()=>{
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const zl=x=>(Math.round(x*100)/100).toLocaleString('pl-PL',{minimumFractionDigits:Number.isInteger(Math.round(x*100)/100)?0:2,maximumFractionDigits:2}).replace(/ /g,' ')+'&nbsp;zł';
+const pct=x=>(Math.round(x*100)/100).toLocaleString('pl-PL')+'%';
+// daty: termin miesięczny i roczny według art. 112 KC (koniec z upływem dnia, który datą odpowiada początkowemu, a gdy go brak – ostatniego dnia miesiąca)
+const D=(y,m,d)=>new Date(y,m-1,d);
+const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last))};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dt=d=>d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})+' r.';
+const minD=(a,b)=>a<b?a:b;
+// dobiera 4 różne złe odpowiedzi z puli, inne niż poprawna
+const W4=(a,pool)=>{const out=[];for(const x of shuf(pool)){if(x!==a&&!out.includes(x))out.push(x);if(out.length===4)break}return out};
+// pytanie stałe
+const S=(q,a,w,h,s)=>()=>({q,a,w,h,s});
+const G={};
+const add=(id,...f)=>{(G[id]=G[id]||[]).push(...f)};
+
+// ===== Zjazd I =====
+add('ZJ01-01',
+S('Która z wymienionych spółek <b>nie</b> jest spółką handlową w rozumieniu KSH?','spółka cywilna',['spółka partnerska','prosta spółka akcyjna','spółka komandytowo-akcyjna','spółka jawna'],
+'Art. 1 § 2 KSH wylicza zamknięty katalog siedmiu spółek handlowych.',
+'Art. 1 § 2 KSH: spółkami handlowymi są spółka jawna, partnerska, komandytowa, komandytowo-akcyjna, z o.o., prosta spółka akcyjna i spółka akcyjna. Spółka cywilna jest umową uregulowaną w Kodeksie cywilnym (art. 860 i n. KC), a nie spółką handlową.'),
+S('Które spółki KSH zalicza do spółek kapitałowych?','sp. z o.o., prostą spółkę akcyjną i spółkę akcyjną',['sp. z o.o. i spółkę akcyjną (bez prostej spółki akcyjnej)','spółkę akcyjną, prostą spółkę akcyjną i spółkę komandytowo-akcyjną','sp. z o.o., spółkę akcyjną i spółkę komandytową','tylko spółkę akcyjną i prostą spółkę akcyjną'],
+'Spółka komandytowo-akcyjna ma kapitał zakładowy, ale KSH zalicza ją do spółek osobowych.',
+'Art. 4 § 1 pkt 2 KSH: spółka kapitałowa to sp. z o.o., prosta spółka akcyjna i spółka akcyjna. Spółka komandytowo-akcyjna jest spółką osobową (art. 4 § 1 pkt 1), mimo że ma kapitał zakładowy i akcje.'),
+S('Czym jest „spółka jednoosobowa” w rozumieniu KSH?','spółką kapitałową, której wszystkie udziały albo akcje należą do jednego wspólnika albo akcjonariusza',['spółką osobową, w której pozostał jeden wspólnik','spółką, w której jeden wspólnik ma ponad połowę głosów','spółką kapitałową z jednoosobowym zarządem','spółką, w której jedyny członek zarządu jest też wspólnikiem'],
+'Definicja jest w art. 4 § 1 pkt 3 KSH i dotyczy tylko jednego typu spółek.',
+'Art. 4 § 1 pkt 3 KSH: spółka jednoosobowa to spółka kapitałowa, której wszystkie udziały albo akcje należą do jednego wspólnika albo akcjonariusza. Spółka osobowa nie może istnieć z jednym wspólnikiem.'));
+
+add('ZJ01-02',
+S('Jak wspólnik spółki jawnej odpowiada za jej zobowiązania?','bez ograniczenia, całym majątkiem, solidarnie ze spółką i pozostałymi wspólnikami, ale egzekucja z jego majątku jest możliwa dopiero po bezskutecznej egzekucji ze spółki',['do wysokości wniesionego wkładu','bez ograniczenia i wierzyciel może od razu prowadzić egzekucję z majątku wspólnika','tylko wtedy, gdy umowa spółki tak przewiduje','nie odpowiada, bo spółka jawna ma własny majątek'],
+'Połącz art. 22 § 2 z art. 31 § 1 KSH.',
+'Art. 22 § 2 KSH: odpowiedzialność bez ograniczenia, całym majątkiem, solidarnie z pozostałymi wspólnikami i ze spółką. Art. 31 § 1: wierzyciel może prowadzić egzekucję z majątku wspólnika, gdy egzekucja z majątku spółki okaże się bezskuteczna (odpowiedzialność subsydiarna).'),
+S('Wierzyciel spółki jawnej chce pozwać wspólnika, zanim zakończy się egzekucja z majątku spółki. Czy może?','tak, pozew można wnieść wcześniej, ale egzekucję z majątku wspólnika prowadzi się dopiero po bezskutecznej egzekucji ze spółki',['nie, pozew wolno wnieść dopiero po bezskutecznej egzekucji ze spółki','tak, i może od razu prowadzić egzekucję z majątku wspólnika','tylko za zgodą spółki','tylko co do zobowiązań powstałych przed wpisem spółki do rejestru'],
+'Art. 31 § 2 KSH.',
+'Art. 31 § 2 KSH: subsydiarność nie stoi na przeszkodzie wniesieniu powództwa przeciwko wspólnikowi, zanim egzekucja z majątku spółki okaże się bezskuteczna. Ogranicza tylko egzekucję (§ 1). Wyjątek z § 3: subsydiarność nie dotyczy zobowiązań powstałych przed wpisem do rejestru.'),
+S('Za które zobowiązania partner w spółce partnerskiej co do zasady <b>nie</b> odpowiada?','za zobowiązania spółki powstałe w związku z wykonywaniem wolnego zawodu przez pozostałych partnerów',['za żadne zobowiązania spółki','za zobowiązania wynikłe z jego własnych błędów zawodowych','za zobowiązania podatkowe spółki','za zobowiązania powstałe przed wpisem spółki do rejestru'],
+'Art. 95 § 1 KSH chroni partnera przed skutkami cudzych błędów zawodowych.',
+'Art. 95 § 1 KSH: partner nie odpowiada za zobowiązania spółki powstałe w związku z wykonywaniem wolnego zawodu przez pozostałych partnerów ani za działania osób podlegających kierownictwu innego partnera. Za pozostałe zobowiązania (np. czynsz, podatki) odpowiada jak wspólnik jawny. Umowa może rozszerzyć odpowiedzialność (§ 2).'),
+S('Jaki skład wspólników musi mieć spółka komandytowa?','co najmniej jednego komplementariusza i co najmniej jednego komandytariusza',['tylko komandytariuszy','co najmniej dwóch komplementariuszy','co najmniej trzech wspólników, w tym jednego akcjonariusza','jednego komplementariusza będącego spółką z o.o.'],
+'Art. 102 KSH.',
+'Art. 102 KSH: w spółce komandytowej co najmniej jeden wspólnik odpowiada bez ograniczenia (komplementariusz), a odpowiedzialność co najmniej jednego wspólnika jest ograniczona (komandytariusz).'));
+
+add('ZJ01-03',
+S('Jaki jest minimalny kapitał zakładowy sp. z o.o.?','5 000 zł',['50 zł','1 zł','100 000 zł','50 000 zł'],
+'50 zł to najniższa wartość nominalna jednego udziału, nie kapitału.',
+'Art. 154 § 1 KSH: kapitał zakładowy sp. z o.o. wynosi co najmniej 5 000 zł. Art. 154 § 2: wartość nominalna udziału co najmniej 50 zł. Dla porównania S.A. 100 000 zł (art. 308 § 1), kapitał akcyjny PSA 1 zł (art. 300³ § 1).'),
+S('Jaki jest minimalny kapitał zakładowy spółki akcyjnej?','100 000 zł',['50 000 zł','500 000 zł','5 000 zł','1 zł'],
+'Art. 308 § 1 KSH.',
+'Art. 308 § 1 KSH: kapitał zakładowy S.A. wynosi co najmniej 100 000 zł; wartość nominalna akcji co najmniej 1 grosz (§ 2).'),
+S('Które zdanie o prostej spółce akcyjnej (PSA) jest prawdziwe?','akcje PSA nie mają wartości nominalnej, a kapitał akcyjny wynosi co najmniej 1 zł',['akcje PSA mają wartość nominalną co najmniej 1 grosz','kapitał akcyjny PSA wynosi co najmniej 5 000 zł i jest określony w umowie spółki','kapitał akcyjny PSA wynosi co najmniej 100 000 zł','zmiana kapitału akcyjnego PSA zawsze wymaga zmiany umowy spółki'],
+'Art. 300² § 3 i art. 300³ KSH.',
+'Art. 300² § 3 KSH: akcje PSA nie mają wartości nominalnej i nie stanowią części kapitału akcyjnego. Art. 300³ § 1: kapitał akcyjny co najmniej 1 zł. § 2: wysokości kapitału akcyjnego nie określa się w umowie, a do jego zmian nie stosuje się przepisów o zmianie umowy.'),
+S('Jaka jest minimalna wartość nominalna udziału w sp. z o.o. i akcji w spółce akcyjnej?','udział 50 zł, akcja 1 grosz',['udział 50 zł, akcja 1 zł','udział 1 zł, akcja 1 grosz','udział 500 zł, akcja 1 zł','udział 100 zł, akcja 10 groszy'],
+'Art. 154 § 2 i art. 308 § 2 KSH.',
+'Art. 154 § 2 KSH: udział co najmniej 50 zł. Art. 308 § 2 KSH: akcja co najmniej 1 grosz.'));
+
+add('ZJ01-04',
+S('Przez kogo sp. z o.o. <b>nie</b> może być zawiązana jako jedynego założyciela?','przez inną jednoosobową sp. z o.o.',['przez osobę fizyczną','przez spółkę akcyjną','przez spółkę komandytową','przez wieloosobową sp. z o.o.'],
+'Art. 151 § 2 KSH.',
+'Art. 151 § 2 KSH: sp. z o.o. nie może być zawiązana wyłącznie przez inną jednoosobową sp. z o.o. Ten sam zakaz dotyczy S.A. (art. 301 § 1) i PSA (art. 300¹ § 2).'));
+
+add('ZJ01-05',
+S('Kiedy spółka handlowa jest spółką dominującą wobec sp. z o.o. w rozumieniu art. 4 § 1 pkt 4 KSH?','gdy dysponuje większością głosów na zgromadzeniu wspólników tej spółki, także pośrednio lub na podstawie porozumień',['gdy ma co najmniej 20% głosów na zgromadzeniu wspólników','gdy jest największym wierzycielem tej spółki','gdy ma w niej jakikolwiek udział','gdy obie spółki mają tę samą siedzibę'],
+'20% głosów to próg innego pojęcia z art. 4 § 1 KSH.',
+'Art. 4 § 1 pkt 4 lit. a KSH: dominacja to m.in. dysponowanie bezpośrednio lub pośrednio większością głosów na zgromadzeniu wspólników albo walnym zgromadzeniu (także jako zastawnik, użytkownik albo na podstawie porozumień). Próg 20% głosów definiuje spółkę powiązaną (art. 4 § 1 pkt 5).'));
+
+add('ZJ01-06',
+S('W jakiej formie zawiera się umowę spółki komandytowej?','w formie aktu notarialnego',['na piśmie pod rygorem nieważności','w formie pisemnej z podpisami notarialnie poświadczonymi','w formie dokumentowej','w dowolnej formie'],
+'Forma pisemna pod rygorem nieważności dotyczy spółki jawnej.',
+'Art. 106 KSH: umowa spółki komandytowej powinna być zawarta w formie aktu notarialnego. Dla porównania: spółka jawna – forma pisemna pod rygorem nieważności (art. 23), statut S.A. i SKA – akt notarialny (art. 301 § 2, art. 131).'),
+S('Z jaką chwilą powstaje spółka jawna?','z chwilą wpisu do rejestru',['z chwilą zawarcia umowy spółki','z chwilą wniesienia wkładów','z chwilą rozpoczęcia działalności','z chwilą nadania numeru NIP'],
+'Art. 25¹ § 1 KSH.',
+'Art. 25¹ § 1 KSH: spółka jawna powstaje z chwilą wpisu do rejestru. Osoby działające w jej imieniu między zawiązaniem a wpisem odpowiadają za te zobowiązania solidarnie (§ 2).'));
+
+add('ZJ01-07',
+S('Kto odpowiada za zobowiązania sp. z o.o. w organizacji?','spółka w organizacji i osoby działające w jej imieniu solidarnie; wspólnik solidarnie z nimi do wartości niewniesionego wkładu',['tylko spółka w organizacji','wspólnicy bez ograniczenia, całym majątkiem','nikt, dopóki spółka nie zostanie wpisana do rejestru','tylko członkowie zarządu, subsydiarnie'],
+'Art. 13 KSH.',
+'Art. 13 § 1 KSH: za zobowiązania spółki kapitałowej w organizacji odpowiadają solidarnie spółka i osoby, które działały w jej imieniu. § 2: wspólnik odpowiada solidarnie z nimi do wartości niewniesionego wkładu.'),
+S('W jakim terminie trzeba zgłosić sp. z o.o. (umowa w formie aktu notarialnego) do sądu rejestrowego, żeby umowa nie uległa rozwiązaniu?','sześciu miesięcy od zawarcia umowy spółki',['siedmiu dni od zawarcia umowy spółki','trzech miesięcy od zawarcia umowy spółki','roku od zawarcia umowy spółki','ustawa nie przewiduje terminu'],
+'Siedem dni to termin dla spółki zakładanej przez S24.',
+'Art. 169 § 1 KSH: jeżeli zawiązanie spółki nie zostało zgłoszone w terminie sześciu miesięcy od zawarcia umowy (albo odmowa rejestracji stała się prawomocna), umowa spółki ulega rozwiązaniu. § 2: dla umowy zawartej przy wykorzystaniu wzorca (S24) termin wynosi 7 dni.'),
+S('Akcje spółki akcyjnej są obejmowane wyłącznie za wkłady pieniężne. Jaką część ich wartości nominalnej trzeba opłacić przed rejestracją spółki?','co najmniej jedną czwartą',['całość','co najmniej połowę','co najmniej jedną dziesiątą','nic, wkłady wnosi się po rejestracji'],
+'Art. 309 § 3 KSH.',
+'Art. 309 § 3 KSH: akcje obejmowane za wkłady pieniężne opłaca się przed zarejestrowaniem co najmniej w 1/4 wartości nominalnej; akcje za wkłady niepieniężne pokrywa się w całości przed upływem roku po rejestracji. Nadwyżkę ponad wartość nominalną (agio) wpłaca się w całości przed rejestracją (§ 2).'),
+S('Z jaką chwilą sp. z o.o. uzyskuje osobowość prawną?','z chwilą wpisu do rejestru',['z chwilą zawarcia umowy spółki','z chwilą wniesienia wkładów na pokrycie kapitału','z chwilą powołania zarządu','z chwilą złożenia wniosku do KRS'],
+'Art. 12 KSH.',
+'Art. 12 KSH: spółka w organizacji z chwilą wpisu do rejestru staje się sp. z o.o. i uzyskuje osobowość prawną; staje się też podmiotem praw i obowiązków spółki w organizacji. Wcześniej jest spółką kapitałową w organizacji (art. 11).'));
+
+add('ZJ01-08',
+S('Sp. z o.o. została założona przez internet z wykorzystaniem wzorca umowy (S24). Jak pokrywa się jej kapitał zakładowy?','wyłącznie wkładami pieniężnymi, nie później niż w ciągu 7 dni od wpisu do rejestru',['dowolnymi wkładami przed wpisem do rejestru','wkładami pieniężnymi w ciągu 6 miesięcy od wpisu','aportami opisanymi w formularzu','w ciągu roku od zawarcia umowy'],
+'Art. 158 § 1¹ KSH.',
+'Art. 158 § 1¹ KSH: w spółce, której umowę zawarto przy wykorzystaniu wzorca, na pokrycie kapitału wnosi się wyłącznie wkłady pieniężne; pokrycie powinno nastąpić nie później niż w terminie 7 dni od wpisu do rejestru.'));
+
+// ===== Zjazd II =====
+add('ZJ02-01',()=>{
+  const N=pick([50,100,200,500,1000]),P=N*pick([1.2,1.5,2,3]),n=pick([10,20,40,100,250]);
+  const a=zl(n*(P-N));
+  return{q:`Wspólnik obejmuje ${n} nowych udziałów o wartości nominalnej ${zl(N)} każdy, płacąc ${zl(P)} za udział. Co się dzieje z nadwyżką ponad wartość nominalną?`,
+  a:`${a} trafia do kapitału zapasowego`,
+  w:[`${zl(n*P)} trafia do kapitału zakładowego`,`${a} zwiększa kapitał zakładowy`,`${a} można od razu wypłacić wspólnikom jako dywidendę`,`objęcie udziału powyżej wartości nominalnej jest niedopuszczalne`],
+  h:'Art. 154 § 3 KSH.',
+  s:`Kapitał zakładowy rośnie o wartość nominalną: ${n} × ${zl(N)} = ${zl(n*N)}. Nadwyżka (agio) to ${n} × (${zl(P)} − ${zl(N)}) = ${a}. Art. 154 § 3 KSH: udziały nie mogą być obejmowane poniżej wartości nominalnej, a nadwyżkę przelewa się do kapitału zapasowego.`}});
+
+add('ZJ02-02',()=>{
+  const K=ri(10,60)*30000,Z=Math.round(K/3*pick([0.5,0.8,0.9,0.95,1])/1000)*1000,P=ri(5,90)*10000;
+  const cap=Math.max(0,K/3-Z),a=Math.min(0.08*P,cap);
+  const pool=[0.08*P,cap,0.05*P,0.1*P,P/3,0.08*P+cap,K/3,0].map(zl);
+  return{q:`Spółka akcyjna ma kapitał zakładowy ${zl(K)}, a kapitał zapasowy ${zl(Z)}. Zysk za rok obrotowy wynosi ${zl(P)}. Jaką <b>najmniejszą</b> kwotę zysku trzeba przelać na kapitał zapasowy?`,
+  a:zl(a),w:W4(zl(a),pool),
+  h:'Art. 396 § 1 KSH: procent zysku i górna granica kapitału zapasowego.',
+  s:`Art. 396 § 1 KSH: co najmniej 8% zysku przelewa się do kapitału zapasowego, dopóki nie osiągnie on 1/3 kapitału zakładowego. 8% zysku = ${zl(0.08*P)}. Do 1/3 kapitału zakładowego (${zl(K/3)}) brakuje ${zl(cap)}. Obowiązkowy odpis to mniejsza z tych kwot: <b>${zl(a)}</b>.`}});
+
+add('ZJ02-03',
+S('Co z wymienionych <b>nie może</b> być wkładem niepieniężnym (aportem) do sp. z o.o.?','świadczenie usług doradczych przez wspólnika',['nieruchomość','prawo ochronne na znak towarowy','przedsiębiorstwo','wierzytelność wobec osoby trzeciej'],
+'Art. 14 § 1 KSH wyklucza dwie kategorie.',
+'Art. 14 § 1 KSH: przedmiotem wkładu niepieniężnego do sp. z o.o., S.A. ani wkładu na kapitał akcyjny PSA nie może być prawo niezbywalne ani świadczenie pracy bądź usług. W PSA świadczenie pracy lub usług może być wkładem, ale nie trafia na kapitał akcyjny (art. 300² § 2).'),
+S('Wartość aportu do sp. z o.o. została znacznie zawyżona w stosunku do wartości zbywczej w dniu zawarcia umowy. Kto musi wyrównać spółce brakującą wartość?','wspólnik, który wniósł aport, solidarnie z członkami zarządu, którzy wiedząc o tym zgłosili spółkę do rejestru',['tylko wspólnik, który wniósł aport','wszyscy wspólnicy proporcjonalnie do udziałów','tylko członkowie zarządu','nikt, jeśli zgromadzenie wspólników zatwierdziło wycenę'],
+'Art. 175 KSH.',
+'Art. 175 § 1 KSH: wspólnik, który wniósł zawyżony aport, oraz członkowie zarządu, którzy wiedząc o tym zgłosili spółkę do rejestru, solidarnie wyrównują brakującą wartość. § 2: nie można ich z tego obowiązku zwolnić.'),
+S('Wspólnik ma wierzytelność wobec spółki z tytułu pożyczki. Czy może ją jednostronnie potrącić z obowiązkiem wpłaty na objęte udziały?','nie, ustawa zakazuje takiego potrącenia, ale dopuszcza potrącenie umowne ze spółką',['tak, potrącenie jest zawsze dopuszczalne','tak, jeśli wierzytelność jest wymagalna','nie, i spółka też nie może się na to zgodzić w umowie','tak, za zgodą zarządu wyrażoną na piśmie'],
+'Art. 14 § 4 KSH.',
+'Art. 14 § 4 KSH: wspólnik i akcjonariusz nie może potrącać swoich wierzytelności wobec spółki kapitałowej z wierzytelnością spółki z tytułu należnej wpłaty na udziały albo akcje. Nie wyłącza to potrącenia umownego.'));
+
+add('ZJ02-04',
+S('Sp. z o.o. wypłaciła wspólnikowi kwotę z majątku potrzebnego do pełnego pokrycia kapitału zakładowego. Kto i jak musi ją zwrócić?','wspólnik, który ją otrzymał, solidarnie z członkami organów odpowiedzialnymi za wypłatę',['tylko członkowie zarządu','nikt, jeśli wypłatę zatwierdziło zgromadzenie wspólników','wszyscy wspólnicy proporcjonalnie, od razu','tylko wspólnik i tylko w części przekraczającej 50 zł'],
+'Art. 189 § 2 i art. 198 § 1 KSH.',
+'Art. 189 § 2 KSH zakazuje takich wypłat. Art. 198 § 1: odbiorca zwraca wypłatę, a członkowie organów odpowiedzialni za nią odpowiadają za zwrot solidarnie z nim. Pozostali wspólnicy odpowiadają w stosunku do udziałów dopiero wtedy, gdy zwrotu nie da się uzyskać od tych osób (§ 2). Nie można ich zwolnić z tej odpowiedzialności (§ 3).'),
+S('W jakim terminie przedawniają się roszczenia spółki o zwrot wypłaty dokonanej wbrew art. 189 KSH (poza roszczeniem wobec odbiorcy, który wiedział o bezprawności)?','trzech lat od dnia wypłaty',['roku od dnia wypłaty','sześciu lat od dnia wypłaty','dziesięciu lat od dnia wypłaty','sześciu miesięcy od zatwierdzenia sprawozdania finansowego'],
+'Art. 198 § 4 KSH.',
+'Art. 198 § 4 KSH: roszczenia z § 1 i § 2 przedawniają się z upływem trzech lat od dnia wypłaty, z wyjątkiem roszczeń wobec odbiorcy, który wiedział o bezprawności wypłaty.'));
+
+add('ZJ02-05',()=>{
+  let u;do u=[ri(10,60),ri(10,60),ri(10,60)];while(new Set(u).size<3);const sum=u[0]+u[1]+u[2],X=sum*ri(20,300)*10,i=ri(0,2),nm=['A','B','C'];
+  const a=zl(X*u[i]/sum);
+  const pool=[X/3,X*u[(i+1)%3]/sum,X*u[(i+2)%3]/sum,X*u[i]/100,X*(sum-u[i])/sum,X/2,X*u[i]/sum*1.5,X*u[i]/sum/2].map(zl);
+  return{q:`Wspólnicy sp. z o.o. mają udziały o równej wartości nominalnej: A – ${u[0]}, B – ${u[1]}, C – ${u[2]}. Zgromadzenie przeznaczyło do podziału ${zl(X)} zysku. Umowa spółki nie przewiduje innego sposobu podziału. Ile dostanie wspólnik ${nm[i]}?`,
+  a,w:W4(a,pool),h:'Art. 191 § 3 KSH: podział w stosunku do udziałów.',
+  s:`Art. 191 § 3 KSH: jeżeli umowa nie stanowi inaczej, zysk dzieli się w stosunku do udziałów. Wszystkich udziałów jest ${sum}. Wspólnik ${nm[i]}: ${zl(X)} × ${u[i]}/${sum} = <b>${a}</b>.`}},
+S('Kto jest uprawniony do dywidendy w sp. z o.o., jeżeli uchwała nie wyznacza dnia dywidendy?','wspólnicy, którym udziały przysługiwały w dniu powzięcia uchwały o podziale zysku',['wspólnicy na koniec roku obrotowego','wspólnicy w dniu wypłaty dywidendy','wspólnicy wpisani do KRS w dniu zatwierdzenia sprawozdania','wspólnicy na dzień 30 czerwca'],
+'Art. 193 KSH.',
+'Art. 193 § 1 KSH: uprawnieni są wspólnicy, którym udziały przysługiwały w dniu powzięcia uchwały o podziale zysku. Umowa może upoważnić zgromadzenie do wyznaczenia dnia dywidendy w ciągu dwóch miesięcy od tej uchwały (§ 2–3).'),
+S('Które zdanie o zaliczce na poczet dywidendy w sp. z o.o. jest prawdziwe?','wymaga upoważnienia zarządu w umowie spółki i zysku w zatwierdzonym sprawozdaniu za poprzedni rok obrotowy',['zarząd może ją wypłacić zawsze, gdy spółka ma środki','wystarczy uchwała zgromadzenia wspólników, bez postanowienia umowy','może wynosić cały zysk osiągnięty od końca poprzedniego roku obrotowego','nie podlega zwrotowi, nawet gdy spółka zakończy rok stratą'],
+'Art. 194 i 195 KSH.',
+'Art. 194 KSH: umowa może upoważnić zarząd do wypłaty zaliczki, jeżeli spółka ma środki. Art. 195 § 1: zatwierdzone sprawozdanie za poprzedni rok musi wykazywać zysk; zaliczka to najwyżej połowa zysku od końca poprzedniego roku (z korektami z tego przepisu). § 1¹: przy stracie wspólnicy zwracają zaliczki w całości, przy niższym zysku – w części.'),
+()=>{const d=ri(2,40)/2,a=zl(1.5*d);/* */
+  return{q:`Statut S.A. przewiduje akcje uprzywilejowane co do dywidendy (z prawem głosu). Na akcję zwykłą przypada ${zl(d)} dywidendy. Ile <b>najwyżej</b> może przypaść na akcję uprzywilejowaną?`,
+  a,w:W4(a,[2*d,3*d,d,1.25*d,d+1,1.5*d+1].map(zl)),h:'Art. 353 § 1 KSH: o ile najwyżej dywidenda uprzywilejowana przewyższa zwykłą.',
+  s:`Art. 353 § 1 KSH: akcja uprzywilejowana co do dywidendy może dawać dywidendę wyższą najwyżej o połowę od dywidendy na akcje nieuprzywilejowane: ${zl(d)} × 1,5 = <b>${a}</b>. Limit nie dotyczy akcji niemych (§ 3).`}});
+
+add('ZJ02-07',()=>{
+  const K=ri(4,80)*50000,a=zl(0.75*K);
+  return{q:`Kapitał zakładowy S.A. wynosi ${zl(K)}. Walne zgromadzenie zmienia statut i upoważnia zarząd do podwyższenia kapitału w granicach kapitału docelowego. Ile <b>najwyżej</b> może wynosić kapitał docelowy i na jak długo można udzielić upoważnienia?`,
+  a:`${a}, na nie dłużej niż 3 lata`,w:[`${zl(K)}, na nie dłużej niż 3 lata`,`${zl(K/2)}, na nie dłużej niż 5 lat`,`${a}, na nie dłużej niż 5 lat`,`${zl(K/4)}, na nie dłużej niż rok`],
+  h:'Art. 444 § 1 i § 3 KSH.',
+  s:`Art. 444 § 1 KSH: upoważnienie na okres nie dłuższy niż trzy lata (można je odnawiać, § 2). § 3: kapitał docelowy nie może przekraczać 3/4 kapitału zakładowego z dnia udzielenia upoważnienia: ${zl(K)} × 3/4 = <b>${a}</b>.`}},
+S('Jaką większością walne zgromadzenie S.A. może pozbawić akcjonariuszy prawa poboru?','czterech piątych głosów, gdy było to zapowiedziane w porządku obrad i zarząd przedstawił pisemną opinię',['bezwzględną większością głosów','dwóch trzecich głosów','trzech czwartych głosów, bez dodatkowych wymogów','jednomyślnie'],
+'Art. 433 § 2 KSH.',
+'Art. 433 § 2 KSH: pozbawienie prawa poboru w interesie spółki wymaga uchwały większością co najmniej 4/5 głosów, zapowiedzi w porządku obrad i pisemnej opinii zarządu o powodach oraz proponowanej cenie emisyjnej.'),
+S('Wspólnicy sp. z o.o. chcą podwyższyć kapitał zakładowy, a umowa spółki nie przewiduje podwyższenia. Czego to wymaga?','zmiany umowy spółki, czyli uchwały większością dwóch trzecich głosów zaprotokołowanej przez notariusza',['uchwały zarządu','zwykłej uchwały wspólników bezwzględną większością głosów','zgody sądu rejestrowego','uchwały rady nadzorczej'],
+'Art. 257 § 1 i art. 246 § 1 KSH.',
+'Art. 257 § 1 KSH: jeżeli podwyższenie nie następuje na podstawie dotychczasowych postanowień umowy (maksymalna wysokość i termin), wymaga zmiany umowy spółki. Art. 246 § 1: uchwała o zmianie umowy zapada większością 2/3 głosów; art. 255 § 3: uchwałę o zmianie umowy umieszcza się w protokole sporządzonym przez notariusza.'));
+
+add('ZJ02-08',
+S('Zgromadzenie sp. z o.o. uchwaliło obniżenie kapitału zakładowego ze zwrotem wpłat wspólnikom. W jakim terminie wierzyciele mogą wnieść sprzeciw?','trzech miesięcy od dnia ogłoszenia o obniżeniu',['dwóch tygodni od dnia ogłoszenia','miesiąca od dnia powzięcia uchwały','sześciu miesięcy od dnia wpisu obniżenia do rejestru','wierzyciele nie mogą sprzeciwić się obniżeniu'],
+'Art. 264 § 1 KSH (postępowanie konwokacyjne).',
+'Art. 264 § 1 KSH: zarząd niezwłocznie ogłasza o obniżeniu i wzywa wierzycieli do wniesienia sprzeciwu w terminie trzech miesięcy od ogłoszenia. Wierzyciele, którzy go wnieśli, muszą być zaspokojeni lub zabezpieczeni; milczenie oznacza zgodę.'));
+
+add('ZJ02-09',
+S('Które zdanie o umorzeniu udziału w sp. z o.o. jest prawdziwe?','umorzenie jest możliwe tylko po wpisie spółki do rejestru i tylko gdy umowa spółki to przewiduje',['umorzenia dokonuje zarząd swoją uchwałą','umorzenie przymusowe może nastąpić bez wynagrodzenia','umorzenie nie wymaga postanowienia w umowie, wystarczy uchwała wspólników','udział można umorzyć przed wpisem spółki do rejestru'],
+'Art. 199 § 1–3 KSH.',
+'Art. 199 § 1 KSH: udział może być umorzony jedynie po wpisie spółki do rejestru i tylko gdy umowa tak stanowi. § 2: umorzenie wymaga uchwały zgromadzenia wspólników; przy umorzeniu przymusowym wynagrodzenie nie może być niższe od wartości aktywów netto przypadających na udział (z ostatniego sprawozdania, po odjęciu kwoty do podziału), a uchwała wymaga uzasadnienia. § 3: bez wynagrodzenia tylko za zgodą wspólnika.'));
+
+// ===== Zjazd III =====
+add('ZJ03-01',
+S('Członek zarządu sp. z o.o. zawiera umowę w imieniu spółki zgodnie z zasadami reprezentacji. Jak tę czynność kwalifikuje teoria organów?','jako czynność samej spółki',['jako czynność pełnomocnika spółki','jako czynność członka zarządu, którą spółka musi potwierdzić','jako czynność wspólników','jako czynność nieważną bez zgody zgromadzenia wspólników'],
+'Art. 38 KC.',
+'Art. 38 KC: osoba prawna działa przez swoje organy. Działanie organu jest działaniem samej osoby prawnej, a nie przedstawicielstwem (pełnomocnictwem). Dlatego zarząd „reprezentuje” spółkę jako organ (art. 201 § 1 KSH).'),
+S('Który organ musi mieć każda sp. z o.o.?','zarząd i zgromadzenie wspólników',['radę nadzorczą','komisję rewizyjną','radę nadzorczą i zarząd','tylko zgromadzenie wspólników'],
+'Rada nadzorcza w sp. z o.o. jest obowiązkowa tylko w szczególnych przypadkach.',
+'Zarząd (art. 201 KSH) i zgromadzenie wspólników, czyli forma podejmowania uchwał wspólników (art. 227), są organami obligatoryjnymi. Rada nadzorcza lub komisja rewizyjna są fakultatywne, chyba że zachodzą przesłanki z art. 213 § 2.'));
+
+add('ZJ03-02',
+S('Zarząd sp. z o.o. jest trzyosobowy, a umowa spółki milczy o sposobie reprezentacji. Kto może złożyć oświadczenie woli w imieniu spółki?','dwóch członków zarządu łącznie albo jeden członek zarządu łącznie z prokurentem',['każdy członek zarządu samodzielnie','tylko wszyscy trzej członkowie zarządu łącznie','tylko prezes zarządu samodzielnie','jeden członek zarządu łącznie z wspólnikiem'],
+'Art. 205 § 1 KSH (w S.A. art. 373 § 1).',
+'Art. 205 § 1 KSH: przy wieloosobowym zarządzie i braku postanowień umowy wymagane jest współdziałanie dwóch członków zarządu albo jednego członka zarządu z prokurentem. Oświadczenia składane spółce wystarczy złożyć jednemu członkowi zarządu lub prokurentowi (§ 2).'),
+S('Na jaki najdłuższy okres można powołać członka zarządu spółki akcyjnej?','na pięć lat (kadencja), z możliwością ponownego powołania',['na trzy lata','na cztery lata','bez ograniczenia','na rok'],
+'Art. 369 § 1 KSH.',
+'Art. 369 § 1 KSH: członek zarządu S.A. jest powoływany na okres nie dłuższy niż pięć lat. Ponowne powołanie jest dopuszczalne, ale nie wcześniej niż na rok przed upływem bieżącej kadencji. Kadencję liczy się w pełnych latach obrotowych, chyba że statut stanowi inaczej.'),
+S('Kto powołuje członków zarządu spółki akcyjnej, jeżeli statut nie stanowi inaczej?','rada nadzorcza',['walne zgromadzenie','założyciele','sąd rejestrowy','prezes zarządu'],
+'Art. 368 § 4 KSH; w sp. z o.o. jest inaczej.',
+'Art. 368 § 4 KSH: członków zarządu S.A. powołuje i odwołuje rada nadzorcza, chyba że statut stanowi inaczej; walne zgromadzenie może też odwołać lub zawiesić członka zarządu. W sp. z o.o. zarząd powołuje uchwała wspólników, chyba że umowa stanowi inaczej (art. 201 § 4).'));
+
+add('ZJ03-03',()=>{
+  const ok=[pick([600000,750000,1000000,2500000]),pick([26,30,40,60])];
+  const bad=shuf([[500000,30],[pick([800000,1200000]),25],[pick([300000,400000]),pick([40,80])],[pick([1000000,5000000]),pick([10,20])],[500000,25]]).slice(0,4);
+  const f=([k,n])=>`kapitał ${zl(k)}, ${n} wspólników`;
+  return{q:'W której sp. z o.o. umowa spółki <b>musi</b> ustanowić radę nadzorczą lub komisję rewizyjną?',a:f(ok),w:bad.map(f),
+  h:'Art. 213 § 2 KSH: oba warunki muszą być spełnione łącznie, a progi są ostre („przewyższa”, „więcej niż”).',
+  s:`Art. 213 § 2 KSH: rada nadzorcza lub komisja rewizyjna jest obowiązkowa, gdy kapitał zakładowy przewyższa 500 000 zł <b>i</b> wspólników jest więcej niż 25. Spełnia to tylko spółka: ${f(ok)}. Kapitał równy 500 000 zł albo dokładnie 25 wspólników nie wystarcza.`}},
+S('Ilu co najmniej członków musi liczyć rada nadzorcza spółki akcyjnej, a ilu w spółce publicznej?','co najmniej trzech, a w spółce publicznej co najmniej pięciu',['co najmniej dwóch, a w spółce publicznej co najmniej trzech','co najmniej trzech w każdej S.A.','co najmniej pięciu, a w spółce publicznej co najmniej siedmiu','statut może przewidywać dowolną liczbę'],
+'Art. 385 § 1 KSH.',
+'Art. 385 § 1 KSH: rada nadzorcza składa się co najmniej z trzech, a w spółkach publicznych co najmniej z pięciu członków, powoływanych i odwoływanych przez walne zgromadzenie (statut może przewidywać inny sposób, § 2).'));
+
+add('ZJ03-04',()=>{
+  const y=ri(2023,2026),m=ri(2,12),d=ri(2,28),ap=D(y,m,d);
+  return{q:`Wspólnicy sp. z o.o. powołali członka zarządu ${dt(ap)}. Umowa spółki nie reguluje kadencji, a rokiem obrotowym jest rok kalendarzowy. Kiedy wygaśnie jego mandat?`,
+  a:`z dniem odbycia zgromadzenia wspólników zatwierdzającego sprawozdanie finansowe za ${y+1} r.`,
+  w:[`z dniem odbycia zgromadzenia wspólników zatwierdzającego sprawozdanie finansowe za ${y} r.`,`z dniem odbycia zgromadzenia wspólników zatwierdzającego sprawozdanie finansowe za ${y+2} r.`,`${dt(new Date(y+1,m-1,d))}, czyli rok po powołaniu`,`31 grudnia ${y+1} r.`],
+  h:'Art. 202 § 1 KSH: „pierwszy pełny rok obrotowy pełnienia funkcji”.',
+  s:`Art. 202 § 1 KSH: jeżeli umowa nie stanowi inaczej, mandat wygasa z dniem odbycia zgromadzenia wspólników zatwierdzającego sprawozdanie finansowe za pierwszy <b>pełny</b> rok obrotowy pełnienia funkcji. Rok ${y} nie jest pełny (powołanie ${dt(ap)}), więc pierwszy pełny rok to ${y+1}. Mandat wygasa na zgromadzeniu zatwierdzającym sprawozdanie za ${y+1} r. (zwyczajne zgromadzenie odbywa się do końca czerwca ${y+2} r., art. 231 § 1).`}});
+
+add('ZJ03-05',
+S('Jak zwołuje się zgromadzenie wspólników sp. z o.o.?','listami poleconymi lub przesyłkami kurierskimi wysłanymi co najmniej dwa tygodnie przed zgromadzeniem; e-mailem tylko wspólnikowi, który uprzednio na to się zgodził',['ogłoszeniem w Monitorze Sądowym i Gospodarczym co najmniej trzy tygodnie przed zgromadzeniem','e-mailem do wszystkich wspólników co najmniej tydzień przed zgromadzeniem','listami poleconymi wysłanymi co najmniej miesiąc przed zgromadzeniem','telefonicznie albo w dowolny sposób, byle skutecznie'],
+'Art. 238 § 1 KSH. Ogłoszenie na trzy tygodnie dotyczy S.A.',
+'Art. 238 § 1 KSH: listy polecone lub przesyłki kurierskie wysłane co najmniej dwa tygodnie przed terminem; zamiast tego e-mail albo adres do doręczeń elektronicznych, jeżeli wspólnik uprzednio wyraził zgodę i podał adres. Od 3 grudnia 2026 r. ta zgoda wymaga formy dokumentowej (wcześniej pisemnej), a umowa może przewidywać surowsze warunki. W S.A. walne zgromadzenie zwołuje się ogłoszeniem co najmniej trzy tygodnie przed terminem (art. 402 § 1).'),
+S('Zgromadzenie wspólników sp. z o.o. nie zostało formalnie zwołane, ale stawili się wszyscy wspólnicy. Kiedy może podjąć ważne uchwały?','gdy cały kapitał zakładowy jest reprezentowany i nikt z obecnych nie zgłosił sprzeciwu co do odbycia zgromadzenia lub wniesienia spraw do porządku obrad',['nigdy, uchwały będą nieważne','zawsze, gdy obecna jest większość wspólników','tylko za zgodą zarządu','tylko jeśli zgromadzenie odbywa się w siedzibie spółki'],
+'Art. 240 KSH (zgromadzenie „nieformalne”).',
+'Art. 240 KSH: uchwały można powziąć mimo braku formalnego zwołania, jeżeli cały kapitał zakładowy jest reprezentowany, a nikt z obecnych nie zgłosił sprzeciwu dotyczącego odbycia zgromadzenia lub wniesienia poszczególnych spraw do porządku obrad.'),
+S('Czy wspólnicy sp. z o.o. mogą podjąć uchwałę bez odbycia zgromadzenia?','tak, jeżeli wszyscy wspólnicy wyrażą na piśmie zgodę na postanowienie albo na głosowanie pisemne',['nie, uchwały zawsze zapadają na zgromadzeniu','tak, wystarczy zgoda wspólników reprezentujących większość kapitału','tak, ale tylko w sprawach zastrzeżonych dla zarządu','tak, jeśli zgodzi się rada nadzorcza'],
+'Art. 227 § 2 KSH.',
+'Art. 227 § 2 KSH: bez odbycia zgromadzenia mogą być powzięte uchwały, jeżeli wszyscy wspólnicy wyrażą na piśmie zgodę na postanowienie albo na głosowanie pisemne.'),
+S('W jakim terminie musi się odbyć zwyczajne zgromadzenie wspólników sp. z o.o.?','w ciągu sześciu miesięcy po upływie roku obrotowego',['w ciągu trzech miesięcy po upływie roku obrotowego','w ciągu roku po upływie roku obrotowego','do końca roku obrotowego','w dowolnym terminie wyznaczonym przez zarząd'],
+'Art. 231 § 1 KSH.',
+'Art. 231 § 1 KSH: zwyczajne zgromadzenie wspólników odbywa się w terminie sześciu miesięcy po upływie każdego roku obrotowego. Zatwierdza sprawozdania, decyduje o podziale zysku albo pokryciu straty i udziela absolutorium (§ 2).'));
+
+const MAJ=[['sp. z o.o.','zmiana umowy spółki','2/3 głosów','art. 246 § 1 KSH'],['sp. z o.o.','rozwiązanie spółki (bez sytuacji z art. 233)','2/3 głosów','art. 246 § 1 KSH'],['sp. z o.o.','zbycie przedsiębiorstwa spółki','2/3 głosów','art. 246 § 1 KSH'],['sp. z o.o.','istotna zmiana przedmiotu działalności','3/4 głosów','art. 246 § 1 zd. 2 KSH'],['sp. z o.o.','udzielenie absolutorium członkom zarządu','bezwzględna większość głosów','art. 245 KSH (zasada ogólna)'],['sp. z o.o.','uczestnictwo w grupie spółek (uchwała spółki zależnej)','3/4 głosów','art. 21¹ § 2 KSH'],['S.A.','zmiana statutu','3/4 głosów','art. 415 § 1 KSH'],['S.A.','obniżenie kapitału zakładowego','3/4 głosów','art. 415 § 1 KSH'],['S.A.','umorzenie akcji','3/4 głosów','art. 415 § 1 KSH'],['S.A.','rozwiązanie spółki (bez sytuacji z art. 397)','3/4 głosów','art. 415 § 1 KSH'],['S.A.','pozbawienie akcjonariuszy prawa poboru','4/5 głosów','art. 433 § 2 KSH'],['S.A.','przymusowy wykup akcji akcjonariuszy mniejszościowych','95% głosów oddanych','art. 418 § 1 KSH'],['S.A.','zatwierdzenie sprawozdania finansowego','bezwzględna większość głosów','art. 414 KSH (zasada ogólna)']];
+const MAJL=['bezwzględna większość głosów','2/3 głosów','3/4 głosów','4/5 głosów','95% głosów oddanych','jednomyślność wszystkich wspólników lub akcjonariuszy'];
+add('ZJ03-06',()=>{const [sp,m,a,p]=pick(MAJ);
+  return{q:`Jaką większością głosów zapada uchwała ${sp==='S.A.'?'walnego zgromadzenia spółki akcyjnej':'wspólników sp. z o.o.'} w sprawie: <b>${m}</b>? Umowa ani statut nie przewidują surowszych wymogów.`,
+  a,w:W4(a,MAJL),h:sp==='S.A.'?'W S.A. progi kwalifikowane są wyższe niż w sp. z o.o.':'W sp. z o.o. zasadą jest bezwzględna większość, a zmiana umowy wymaga większości kwalifikowanej.',
+  s:`Właściwa większość: <b>${a}</b> (${p}). Zestawienie: sp. z o.o. – zasada bezwzględna większość (art. 245), zmiana umowy, rozwiązanie, zbycie przedsiębiorstwa 2/3, istotna zmiana przedmiotu działalności 3/4 (art. 246 § 1). S.A. – zasada bezwzględna większość (art. 414), zmiana statutu, umorzenie akcji, obniżenie kapitału, zbycie przedsiębiorstwa, rozwiązanie 3/4 (art. 415 § 1), pozbawienie prawa poboru 4/5 (art. 433 § 2), squeeze-out 95% głosów oddanych (art. 418 § 1).`}},
+()=>{const sa=Math.random()<.5,K=ri(4,40)*60000,R=ri(1,20)*10000,t=sa?R+K/3:R+K/2,a=`stratę przewyższającą ${zl(t)}`;
+  return{q:`${sa?'Spółka akcyjna':'Sp. z o.o.'} ma kapitał zakładowy ${zl(K)} oraz kapitał zapasowy i rezerwowe łącznie ${zl(R)}. Jaka strata wykazana w bilansie zobowiązuje zarząd do niezwłocznego zwołania ${sa?'walnego zgromadzenia':'zgromadzenia wspólników'} w sprawie dalszego istnienia spółki?`,
+  a,w:W4(a,[R+K/2,R+K/3,K/2,K/3,R+K,R+K/4,K].map(x=>`stratę przewyższającą ${zl(x)}`)),h:sa?'Art. 397 KSH.':'Art. 233 § 1 KSH.',
+  s:`${sa?'Art. 397 KSH: strata przewyższająca sumę kapitałów zapasowego i rezerwowych oraz <b>jedną trzecią</b> kapitału zakładowego':'Art. 233 § 1 KSH: strata przewyższająca sumę kapitałów zapasowego i rezerwowych oraz <b>połowę</b> kapitału zakładowego'}: ${zl(R)} + ${zl(sa?K/3:K/2)} = <b>${zl(t)}</b>. ${sa?'W sp. z o.o. próg to połowa kapitału zakładowego (art. 233).':'W S.A. próg to jedna trzecia kapitału zakładowego (art. 397).'}`}});
+
+add('ZJ03-07',
+S('Kto reprezentuje sp. z o.o. przy zawieraniu umowy o pracę z członkiem zarządu?','rada nadzorcza albo pełnomocnik powołany uchwałą zgromadzenia wspólników',['pozostali członkowie zarządu','prokurent','sam członek zarządu, jeśli ma reprezentację jednoosobową','sąd rejestrowy'],
+'Art. 210 § 1 KSH (w S.A. art. 379 § 1).',
+'Art. 210 § 1 KSH: w umowie między spółką a członkiem zarządu oraz w sporze z nim spółkę reprezentuje rada nadzorcza lub pełnomocnik powołany uchwałą zgromadzenia wspólników. Wyjątek: gdy jedyny wspólnik jest zarazem jedynym członkiem zarządu, czynność z samym sobą wymaga aktu notarialnego (§ 2).'),
+S('Jedyny wspólnik sp. z o.o. jest jednocześnie jedynym członkiem jej zarządu i chce wynająć spółce swój lokal. W jakiej formie trzeba zawrzeć tę umowę?','w formie aktu notarialnego',['w formie pisemnej','w formie dokumentowej','w dowolnej formie','w formie pisemnej z podpisem notarialnie poświadczonym'],
+'Art. 210 § 2 KSH.',
+'Art. 210 § 2 KSH: gdy jedyny wspólnik jest zarazem jedynym członkiem zarządu, nie stosuje się § 1, a czynność prawna między nim a reprezentowaną przez niego spółką wymaga formy aktu notarialnego. Notariusz zawiadamia sąd rejestrowy. Wyjątek dotyczy czynności przy wykorzystaniu wzorca w systemie teleinformatycznym (§ 3).'));
+
+// ===== Zjazd IV =====
+add('ZJ04-01',
+S('Ile głosów najwyżej może przyznać uprzywilejowanie: na jeden udział w sp. z o.o. i na jedną akcję w S.A.?','udział – 3 głosy, akcja – 2 głosy',['udział – 2 głosy, akcja – 3 głosy','udział i akcja – po 2 głosy','udział i akcja – po 3 głosy','udział – 5 głosów, akcja – 2 głosy'],
+'Art. 174 § 4 i art. 352 KSH.',
+'Art. 174 § 4 KSH: uprzywilejowanie co do głosu nie może dać więcej niż trzy głosy na jeden udział (i dotyczy tylko udziałów o równej wartości nominalnej, § 3). Art. 352 KSH: jednej akcji nie można przyznać więcej niż dwa głosy.'),
+S('Czym są akcje nieme?','akcjami uprzywilejowanymi co do dywidendy, wobec których wyłączono prawo głosu',['akcjami, z których akcjonariusz nie wykonuje głosu, bo nie przyszedł na walne zgromadzenie','akcjami własnymi spółki','akcjami bez prawa do dywidendy','akcjami niezarejestrowanymi w rejestrze akcjonariuszy'],
+'Art. 353 § 3 KSH.',
+'Art. 353 § 3 KSH: wobec akcji uprzywilejowanej w zakresie dywidendy może być wyłączone prawo głosu (akcje nieme). Do akcji niemych nie stosuje się limitu „o połowę wyższa dywidenda” ani zakazu pierwszeństwa zaspokojenia.'));
+
+add('ZJ04-02',
+S('Jak od 1 marca 2021 r. dokumentuje się akcje spółki akcyjnej?','akcje nie mają formy dokumentu; spółka niepubliczna rejestruje je w rejestrze akcjonariuszy prowadzonym przez uprawniony podmiot zewnętrzny',['akcje wydaje się jako papierowe dokumenty przechowywane przez zarząd','akcje wpisuje się do księgi akcyjnej prowadzonej przez zarząd','akcje rejestruje się w KRS','akcje imienne mają formę dokumentu, a na okaziciela nie'],
+'Art. 328 § 1 i art. 328² KSH.',
+'Art. 328 § 1 KSH: akcje nie mają formy dokumentu. Spółka zawiera umowę o prowadzenie rejestru akcjonariuszy z podmiotem uprawnionym do prowadzenia rachunków papierów wartościowych (art. 328¹–328², np. dom maklerski) albo rejestruje akcje w depozycie papierów wartościowych.'));
+
+add('ZJ04-04',
+S('Zarząd sp. z o.o. odmówił wspólnikowi wglądu do ksiąg, bo obawia się, że wspólnik wykorzysta je na szkodę spółki. Co może zrobić wspólnik?','zażądać rozstrzygnięcia sprawy uchwałą wspólników, a potem złożyć wniosek do sądu rejestrowego w terminie siedmiu dni',['od razu wnieść powództwo o uchylenie decyzji zarządu','nic – decyzja zarządu jest ostateczna','zwrócić się do rady nadzorczej, która rozstrzyga ostatecznie','złożyć skargę do KRS w terminie miesiąca'],
+'Art. 212 § 2–4 KSH.',
+'Art. 212 § 3 KSH: wspólnik może żądać rozstrzygnięcia sprawy uchwałą wspólników, którą trzeba powziąć w terminie miesiąca. § 4: po odmowie wspólnik składa wniosek do sądu rejestrowego w terminie siedmiu dni od zawiadomienia o uchwale albo od upływu miesięcznego terminu. Odmowa jest dopuszczalna tylko przy uzasadnionej obawie wykorzystania informacji sprzecznie z interesem spółki i wyrządzenia jej znacznej szkody (§ 2).'),
+S('Kiedy zarząd S.A. musi udzielić akcjonariuszowi informacji na jego żądanie podczas walnego zgromadzenia?','gdy jest to uzasadnione dla oceny sprawy objętej porządkiem obrad, a udzielenie informacji nie wyrządzi spółce szkody',['zawsze, w każdej sprawie dotyczącej spółki','tylko gdy akcjonariusz ma co najmniej 5% kapitału','tylko na piśmie, w terminie 30 dni','nigdy podczas obrad, tylko po walnym zgromadzeniu'],
+'Art. 428 § 1–2 KSH.',
+'Art. 428 § 1 KSH: zarząd udziela informacji, jeżeli jest to uzasadnione dla oceny sprawy objętej porządkiem obrad. § 2: zarząd odmawia, jeśli mogłoby to wyrządzić szkodę spółce lub spółce powiązanej albo zależnej, np. przez ujawnienie tajemnic przedsiębiorstwa. W sp. z o.o. prawo kontroli jest szersze: przysługuje w każdym czasie (art. 212 § 1).'));
+
+// terminy zaskarżania uchwał
+const ZASK=[
+ {sp:'sp. z o.o.',ty:'u',rel:[1,'m'],abs:[6,'m'],p:'art. 251 KSH',wada:'jest sprzeczna z umową spółki i godzi w interes spółki'},
+ {sp:'S.A. (niepubliczna)',ty:'u',rel:[1,'m'],abs:[6,'m'],p:'art. 424 § 1 KSH',wada:'jest sprzeczna ze statutem i ma na celu pokrzywdzenie akcjonariusza'},
+ {sp:'S.A. (spółka publiczna)',ty:'u',rel:[1,'m'],abs:[3,'m'],p:'art. 424 § 2 KSH',wada:'jest sprzeczna z dobrymi obyczajami i godzi w interes spółki'},
+ {sp:'sp. z o.o.',ty:'n',rel:[6,'m'],abs:[36,'m'],p:'art. 252 § 3 KSH',wada:'jest sprzeczna z ustawą'},
+ {sp:'S.A. (niepubliczna)',ty:'n',rel:[6,'m'],abs:[24,'m'],p:'art. 425 § 2 KSH',wada:'jest sprzeczna z ustawą'}];
+const per=([n])=>n===1?'miesiąc':n<5?n+' miesiące':n%12===0?(n/12===1?'rok':n/12+' lata'):n+' miesięcy';
+add('ZJ04-05',()=>{
+  const z=pick(ZASK),A=D(ri(2025,2027),ri(1,12),ri(1,31));
+  const absD=addM(A,z.abs[0]);
+  const late=Math.random()<.4;
+  let K;
+  if(late){K=addM(absD,-ri(0,z.rel[0]-1));K=addD(K,-ri(3,20))}else{K=addD(A,ri(0,40))}
+  if(K<A)K=new Date(A);
+  const relD=addM(K,z.rel[0]),a=dt(minD(relD,absD));
+  const pool=[relD,absD,addM(K,z.ty==='u'?6:1),addM(A,z.rel[0]),addD(K,14),addM(A,z.ty==='u'?36:6),addD(K,30),addM(K,3),addM(A,12),addM(K,12)].map(dt);
+  const nazwa=z.ty==='u'?'powództwo o uchylenie uchwały':'powództwo o stwierdzenie nieważności uchwały';
+  return{q:`Uchwała ${z.sp==='sp. z o.o.'?'wspólników sp. z o.o.':'walnego zgromadzenia '+z.sp.replace('S.A. ','spółki akcyjnej ')} powzięta ${dt(A)} ${z.wada}. Uprawniony wspólnik/akcjonariusz dowiedział się o niej ${dt(K)}. Do kiedy najpóźniej może wnieść <b>${nazwa}</b>? Pomiń przesunięcie terminu na dzień roboczy (art. 115 KC).`,
+  a,w:W4(a,pool),h:`Termin liczony od wiadomości (${per(z.rel)}) i termin skrajny od powzięcia uchwały (${per(z.abs)}). Obowiązuje ten, który upływa wcześniej.`,
+  s:`${z.p}: ${nazwa} wnosi się w terminie ${per(z.rel)} od dnia otrzymania wiadomości o uchwale, nie później niż ${per(z.abs)} od jej powzięcia. Od wiadomości: ${dt(K)} + ${per(z.rel)} = ${dt(relD)}. Termin skrajny: ${dt(A)} + ${per(z.abs)} = ${dt(absD)}. Wcześniejszy z nich: <b>${a}</b>. Terminy miesięczne liczy się według art. 112 KC. Przypomnienie: w S.A. publicznej uchylenie – miesiąc, najpóźniej 3 miesiące; nieważność – 30 dni od ogłoszenia, najpóźniej rok (art. 424 § 2, art. 425 § 3).`}},
+S('Wspólnik był na zgromadzeniu sp. z o.o. i głosował przeciw uchwale, ale nie zażądał zaprotokołowania sprzeciwu. Czy może wnieść powództwo o uchylenie tej uchwały?','nie, bo nie zażądał zaprotokołowania sprzeciwu',['tak, wystarczy, że głosował przeciw','tak, jeśli uchwała jest sprzeczna z umową spółki','tak, ale tylko w ciągu tygodnia','nie, bo powództwo przysługuje wyłącznie zarządowi'],
+'Art. 250 pkt 2 KSH.',
+'Art. 250 pkt 2 KSH: legitymację ma wspólnik, który głosował przeciwko uchwale <b>i</b> po jej powzięciu zażądał zaprotokołowania sprzeciwu. Oba warunki są konieczne. Te same osoby mogą wnieść powództwo o stwierdzenie nieważności (art. 252 § 1).'),
+S('Wspólnik nie był obecny na zgromadzeniu sp. z o.o. W jakim przypadku może zaskarżyć uchwałę?','gdy zgromadzenie zostało wadliwie zwołane albo uchwałę podjęto w sprawie nieobjętej porządkiem obrad',['zawsze, gdy uchwała jest dla niego niekorzystna','gdy usprawiedliwi swoją nieobecność','gdy ma co najmniej 10% kapitału zakładowego','nigdy, nieobecny wspólnik traci prawo do zaskarżenia'],
+'Art. 250 pkt 4 KSH.',
+'Art. 250 pkt 4 KSH: wspólnik nieobecny na zgromadzeniu może zaskarżyć uchwałę jedynie w przypadku wadliwego zwołania zgromadzenia albo powzięcia uchwały w sprawie nieobjętej porządkiem obrad. W S.A. odpowiednio art. 422 § 2 pkt 4.'),
+S('Uchwała wspólników sp. z o.o. narusza przepis KSH. Jakie powództwo jest właściwe?','powództwo o stwierdzenie nieważności uchwały (art. 252 KSH)',['powództwo o uchylenie uchwały (art. 249 KSH)','powództwo o ustalenie na podstawie art. 189 KPC, wniesione przez każdego zainteresowanego','skarga do sądu rejestrowego','wniosek o zawieszenie postępowania rejestrowego'],
+'Odróżnij sprzeczność z ustawą od sprzeczności z umową i dobrymi obyczajami.',
+'Art. 252 § 1 KSH: uchwała sprzeczna z ustawą – powództwo o stwierdzenie nieważności. Art. 249 § 1: uchwała sprzeczna z umową lub dobrymi obyczajami i godząca w interes spółki lub mająca na celu pokrzywdzenie wspólnika – powództwo o uchylenie. Art. 189 KPC się nie stosuje (art. 252 § 1 zd. 2), a pozwaną jest spółka.'));
+
+const PROG=[['sp. z o.o.','żądanie zwołania nadzwyczajnego zgromadzenia wspólników','1/10 kapitału zakładowego','art. 236 § 1 KSH'],['sp. z o.o.','żądanie umieszczenia spraw w porządku obrad najbliższego zgromadzenia','1/20 kapitału zakładowego','art. 236 § 1¹ KSH'],['sp. z o.o.','wniosek do sądu o wyznaczenie firmy audytorskiej do zbadania rachunkowości i działalności spółki','1/10 kapitału zakładowego','art. 223 KSH'],['S.A.','żądanie zwołania nadzwyczajnego walnego zgromadzenia (statut nie obniża progu)','1/20 kapitału zakładowego','art. 400 § 1 KSH'],['S.A.','wniosek o wybór rady nadzorczej głosowaniem oddzielnymi grupami','1/5 kapitału zakładowego','art. 385 § 3 KSH'],['spółka zależna w grupie spółek','wniosek o zbadanie rachunkowości i działalności grupy spółek','10% kapitału zakładowego','art. 21⁹ § 1 KSH']];
+const PROGL=['1/20 kapitału zakładowego','1/10 kapitału zakładowego','1/5 kapitału zakładowego','1/4 kapitału zakładowego','1/3 kapitału zakładowego','1/2 kapitału zakładowego','10% kapitału zakładowego'];
+add('ZJ04-06',()=>{const [sp,m,a,p]=pick(PROG);
+  return{q:`Jaki <b>najmniejszy</b> udział w kapitale daje wspólnikowi lub akcjonariuszowi (${sp}) uprawnienie: ${m}?`,
+  a,w:W4(a,PROGL.filter(x=>!(a.startsWith('10%')&&x.startsWith('1/10'))&&!(a.startsWith('1/10')&&x.startsWith('10%')))),h:'Progi mniejszości różnią się między sp. z o.o. a S.A.',
+  s:`<b>${a}</b> (${p}). Zestawienie: sp. z o.o. – zwołanie NZW 1/10 (art. 236 § 1), sprawy do porządku obrad 1/20 (art. 236 § 1¹), rewident ds. szczególnych 1/10 (art. 223); S.A. – zwołanie NWZ 1/20 (art. 400 § 1), wybór RN grupami 1/5 (art. 385 § 3); grupa spółek – badanie grupy 10% (art. 21⁹ § 1).`}});
+
+add('ZJ04-07',
+S('Kto może przeprowadzić przymusowy wykup akcji (squeeze-out) w S.A. niepublicznej na podstawie art. 418 KSH?','nie więcej niż pięciu akcjonariuszy mających łącznie co najmniej 95% kapitału, z których każdy ma co najmniej 5%; uchwała zapada większością 95% głosów oddanych',['jeden akcjonariusz z co najmniej 90% kapitału, uchwałą bezwzględną większością','dowolna liczba akcjonariuszy mających łącznie ponad 75% kapitału','zarząd na wniosek akcjonariusza większościowego','akcjonariusze mający łącznie co najmniej 2/3 kapitału, uchwałą 3/4 głosów'],
+'Art. 418 § 1 KSH.',
+'Art. 418 § 1 KSH: walne zgromadzenie może podjąć uchwałę o przymusowym wykupie akcji akcjonariuszy mających nie więcej niż 5% kapitału przez nie więcej niż pięciu akcjonariuszy posiadających łącznie nie mniej niż 95% kapitału, z których każdy ma nie mniej niż 5%. Uchwała wymaga 95% głosów oddanych. Odwrotne uprawnienie mniejszości (sell-out) daje art. 418¹. W grupie spółek osobny wykup od progu 90% (art. 21¹¹).'),
+S('Na czyje żądanie sąd może wyłączyć wspólnika z sp. z o.o. (art. 266 KSH)?','wszystkich pozostałych wspólników, jeżeli ich udziały stanowią więcej niż połowę kapitału zakładowego (umowa może przyznać to prawo mniejszej ich liczbie)',['spółki reprezentowanej przez zarząd','wspólników mających co najmniej 1/10 kapitału','zgromadzenia wspólników uchwałą 2/3 głosów','każdego wspólnika'],
+'Art. 266 § 1–3 KSH.',
+'Art. 266 § 1 KSH: z ważnych przyczyn sąd może orzec wyłączenie wspólnika na żądanie wszystkich pozostałych wspólników, jeżeli ich udziały stanowią więcej niż połowę kapitału. § 2: umowa może przyznać to prawo mniejszej liczbie wspólników mających ponad połowę kapitału. § 3: udziały wyłączonego przejmują wspólnicy lub osoby trzecie po cenie ustalonej przez sąd według rzeczywistej wartości na dzień doręczenia pozwu.'));
+
+// ===== Zjazd V =====
+add('ZJ05-01',
+S('W jakiej formie trzeba dokonać zbycia udziału w sp. z o.o. (umowa spółki zawarta u notariusza)?','w formie pisemnej z podpisami notarialnie poświadczonymi',['w formie aktu notarialnego','w zwykłej formie pisemnej','w formie dokumentowej','w dowolnej formie'],
+'Art. 180 § 1 KSH.',
+'Art. 180 § 1 KSH: zbycie udziału, jego części lub ułamkowej części oraz zastawienie wymaga formy pisemnej z podpisami notarialnie poświadczonymi. W spółce z S24 zbycia można też dokonać przy wykorzystaniu wzorca w systemie teleinformatycznym (§ 2).'),
+S('A sprzedał B udział w sp. z o.o. 1 marca, a zawiadomienie wraz z dowodem zbycia spółka otrzymała 20 marca. Zgromadzenie odbyło się 10 marca. Kto mógł na nim głosować z tego udziału?','A, bo wobec spółki przejście udziału jest skuteczne dopiero od otrzymania zawiadomienia z dowodem',['B, bo udział przeszedł 1 marca','obaj, każdy połową głosów','nikt, bo udział był w trakcie zbycia','B, jeśli przedstawi umowę na zgromadzeniu'],
+'Art. 187 § 1 KSH.',
+'Art. 187 § 1 KSH: przejście udziału jest skuteczne wobec spółki od chwili, gdy spółka otrzyma od jednego z zainteresowanych zawiadomienie wraz z dowodem dokonania czynności. Do 20 marca dla spółki wspólnikiem był A.'));
+
+add('ZJ05-02',
+S('Umowa sp. z o.o. uzależnia zbycie udziału od zgody spółki i nie zawiera innych postanowień. Kto udziela zgody i co, gdy jej odmówiono?','zgody udziela zarząd na piśmie; po odmowie sąd rejestrowy może zezwolić na zbycie z ważnych powodów',['zgody udziela zgromadzenie wspólników; odmowa jest ostateczna','zgody udziela rada nadzorcza; po odmowie wspólnik może zbyć udział po roku','zgody udziela zarząd; po odmowie spółka musi sama kupić udział','zgody udziela sąd rejestrowy'],
+'Art. 182 § 2–5 KSH.',
+'Art. 182 § 3 KSH: zgody udziela zarząd w formie pisemnej; po odmowie sąd rejestrowy może pozwolić na zbycie, jeżeli istnieją ważne powody. § 4: spółka może w terminie wyznaczonym przez sąd przedstawić innego nabywcę; cenę i termin zapłaty w braku porozumienia ustala sąd. Umowa spółki może przewidywać inaczej (§ 2).'),
+S('Statut S.A. uzależnia przeniesienie akcji od zgody spółki, ale nie określa terminu, ceny ani trybu wskazania innego nabywcy. Spółka odmawia zgody. Co dalej?','akcjonariusz może zbyć akcje bez ograniczenia, bo statut nie zawiera postanowień o wskazaniu nabywcy',['akcjonariusz nie może zbyć akcji','spółka ma rok na wskazanie innego nabywcy','o zbyciu rozstrzyga sąd rejestrowy','akcje ulegają umorzeniu'],
+'Art. 337 § 4 KSH.',
+'Art. 337 § 4 KSH: jeżeli spółka odmawia zgody, powinna wskazać innego nabywcę; termin (najwyżej dwa miesiące od zgłoszenia zamiaru przeniesienia), cenę i termin zapłaty określa statut. W braku tych postanowień akcje mogą być zbyte bez ograniczenia. Zgody udziela zarząd na piśmie pod rygorem nieważności, jeżeli statut nie stanowi inaczej (§ 3). Od 18 lutego 2027 r. zmienia się § 2: statut może ograniczyć rozporządzanie każdymi akcjami poza akcjami w obrocie zorganizowanym (wcześniej tylko akcjami imiennymi).'));
+
+// ===== Zjazd VI =====
+add('ZJ06-01',
+S('Czy wspólnik sp. z o.o. odpowiada osobiście za zobowiązania spółki?','co do zasady nie; wyjątkiem jest m.in. spółka w organizacji (do wartości niewniesionego wkładu) i zwrot niedozwolonych wypłat',['tak, subsydiarnie, jak wspólnik spółki jawnej','tak, do wysokości nominalnej wartości udziałów, zawsze','tak, solidarnie z członkami zarządu','nie, w żadnym przypadku'],
+'Art. 151 § 4, art. 13 § 2 i art. 198 KSH.',
+'Art. 151 § 4 KSH: wspólnicy nie odpowiadają za zobowiązania spółki. Wyjątki: odpowiedzialność za zobowiązania spółki w organizacji do wartości niewniesionego wkładu (art. 13 § 2), obowiązek zwrotu niedozwolonych wypłat i subsydiarna odpowiedzialność za ubytek kapitału (art. 198), wyrównanie zawyżonego aportu (art. 175).'));
+
+add('ZJ06-02',
+S('Członkowie zarządu złożyli przy rejestracji sp. z o.o. fałszywe oświadczenie, że wkłady zostały wniesione w całości. Jak odpowiadają wobec wierzycieli?','solidarnie ze spółką przez trzy lata od dnia zarejestrowania spółki',['subsydiarnie przez rok od rejestracji','tylko wobec spółki, nie wobec wierzycieli','do wysokości niewniesionych wkładów, bez limitu czasu','solidarnie ze wspólnikami przez pięć lat'],
+'Art. 291 KSH.',
+'Art. 291 KSH: jeżeli członkowie zarządu umyślnie lub przez niedbalstwo podali fałszywe dane w oświadczeniu z art. 167 § 1 pkt 2 (lub art. 262 § 2 pkt 3 przy podwyższeniu), odpowiadają wobec wierzycieli spółki solidarnie ze spółką przez trzy lata od dnia zarejestrowania spółki lub podwyższenia kapitału.'));
+
+add('ZJ06-03',
+S('Zarząd S.A. po rzetelnej analizie rynku, opinii doradców i w interesie spółki zainwestował w nowy zakład. Inwestycja przyniosła stratę. Czy członkowie zarządu odpowiadają wobec spółki?','nie, bo działali lojalnie, w granicach uzasadnionego ryzyka gospodarczego, na podstawie informacji i analiz (business judgement rule)',['tak, każda strata spółki rodzi odpowiedzialność zarządu','tak, chyba że walne zgromadzenie udzieliło im absolutorium','tak, solidarnie z akcjonariuszami','nie, bo członkowie zarządu nigdy nie odpowiadają za decyzje gospodarcze'],
+'Art. 483 § 3 KSH (w sp. z o.o. art. 293 § 3).',
+'Art. 483 § 1 KSH: członek zarządu odpowiada za szkodę wyrządzoną działaniem sprzecznym z prawem lub statutem, chyba że nie ponosi winy. § 3 (BJR, od 13 października 2022 r.): nie narusza obowiązku staranności, jeżeli postępując lojalnie wobec spółki działa w granicach uzasadnionego ryzyka gospodarczego, w tym na podstawie informacji, analiz i opinii, które powinny być uwzględnione przy starannej ocenie.'),
+S('Na jakiej zasadzie członek zarządu sp. z o.o. odpowiada wobec spółki za szkodę wyrządzoną działaniem sprzecznym z prawem lub umową spółki?','na zasadzie winy, przy czym winę się domniemywa – członek zarządu musi wykazać, że jej nie ponosi',['na zasadzie ryzyka, bez względu na winę','na zasadzie winy, którą musi udowodnić spółka','tylko za winę umyślną','tylko gdy zgromadzenie odmówiło mu absolutorium'],
+'Art. 293 § 1 KSH: „chyba że nie ponosi winy”.',
+'Art. 293 § 1 KSH: członek zarządu odpowiada wobec spółki za szkodę wyrządzoną działaniem lub zaniechaniem sprzecznym z prawem lub umową spółki, chyba że nie ponosi winy. Sformułowanie oznacza domniemanie winy. Standard staranności i BJR – § 3.'));
+
+add('ZJ06-04',
+S('Członek zarządu wyrządził sp. z o.o. szkodę, a spółka nie pozywa go. Kiedy wspólnik może wnieść pozew o naprawienie szkody wyrządzonej spółce (actio pro socio)?','gdy spółka nie wytoczy powództwa w terminie roku od dnia ujawnienia czynu wyrządzającego szkodę',['od razu, w każdym czasie','po upływie sześciu miesięcy od powstania szkody','tylko za zgodą zgromadzenia wspólników','tylko gdy ma co najmniej 10% kapitału zakładowego'],
+'Art. 295 § 1 KSH (w S.A. art. 486 § 1).',
+'Art. 295 § 1 KSH: jeżeli spółka nie wytoczy powództwa w terminie roku od dnia ujawnienia czynu wyrządzającego szkodę, każdy wspólnik może wnieść pozew o naprawienie szkody wyrządzonej spółce. Pozwany może żądać kaucji (§ 2). Świadczenie zasądza się na rzecz spółki.'),
+S('Akcjonariusz pozwał członka zarządu w trybie art. 486 KSH. Pozwany broni się uchwałą walnego zgromadzenia udzielającą mu absolutorium. Czy skutecznie?','nie, w tym procesie pozwany nie może powoływać się na absolutorium ani na zrzeczenie się roszczeń przez spółkę',['tak, absolutorium wyłącza odpowiedzialność','tak, jeśli uchwałę podjęto jednomyślnie','nie, ale tylko gdy szkoda przekracza 1/3 kapitału','tak, jeżeli od absolutorium minął rok'],
+'Art. 487 KSH.',
+'Art. 487 KSH: w razie powództwa akcjonariusza (art. 486 § 1) oraz w razie upadłości spółki osoby obowiązane do naprawienia szkody nie mogą powoływać się na uchwałę walnego zgromadzenia udzielającą im absolutorium ani na zrzeczenie się roszczeń przez spółkę.'));
+
+add('ZJ06-05',
+S('Wierzyciel pozywa członka zarządu sp. z o.o. na podstawie art. 299 KSH. Co <b>nie</b> zwalnia pozwanego z odpowiedzialności?','udzielenie mu absolutorium przez zgromadzenie wspólników',['wykazanie, że we właściwym czasie zgłoszono wniosek o ogłoszenie upadłości','wykazanie, że niezgłoszenie wniosku o upadłość nastąpiło nie z jego winy','wykazanie, że mimo niezgłoszenia wniosku wierzyciel nie poniósł szkody','wykazanie, że we właściwym czasie otwarto postępowanie restrukturyzacyjne'],
+'Art. 299 § 2 KSH wylicza przesłanki egzoneracyjne.',
+'Art. 299 § 1 KSH: jeżeli egzekucja przeciwko spółce okaże się bezskuteczna, członkowie zarządu odpowiadają solidarnie za jej zobowiązania. § 2: członek zarządu uwalnia się, jeżeli wykaże, że we właściwym czasie zgłoszono wniosek o ogłoszenie upadłości lub wydano postanowienie o otwarciu postępowania restrukturyzacyjnego albo zatwierdzeniu układu, albo że niezgłoszenie wniosku nastąpiło nie z jego winy, albo że wierzyciel nie poniósł szkody. Absolutorium dotyczy relacji ze spółką i nie wiąże wierzycieli.'),
+S('Jaki warunek musi być spełniony, żeby wierzyciel sp. z o.o. mógł skutecznie żądać zapłaty od członka zarządu na podstawie art. 299 KSH?','egzekucja przeciwko spółce okazała się bezskuteczna',['spółka została wykreślona z rejestru','członek zarządu działał umyślnie','wierzyciel najpierw pozwał wspólników','zgromadzenie odmówiło członkowi zarządu absolutorium'],
+'Art. 299 § 1 KSH.',
+'Art. 299 § 1 KSH: odpowiedzialność członków zarządu powstaje, gdy egzekucja przeciwko spółce okaże się bezskuteczna. Jest solidarna (wszyscy członkowie zarządu z okresu istnienia zobowiązania) i subsydiarna względem spółki. TK w wyroku P 5/19 (2023) dopuścił obronę byłego członka zarządu zarzutem nieistnienia wierzytelności stwierdzonej orzeczeniem wydanym po utracie przez niego funkcji.'));
+
+add('ZJ06-06',
+S('Członek zarządu spółki zależnej uczestniczącej w grupie spółek wykonał wiążące polecenie spółki dominującej, co wyrządziło spółce zależnej szkodę. Czy odpowiada wobec spółki zależnej na podstawie art. 293 KSH?','nie, ustawa wyłącza jego odpowiedzialność za szkodę wyrządzoną wykonaniem wiążącego polecenia',['tak, zawsze, bo działał na szkodę spółki','tak, solidarnie ze spółką dominującą','nie, ale tylko jeśli szkoda nie przekracza 10% kapitału','tak, chyba że zgromadzenie udzieli mu absolutorium'],
+'Art. 21⁵ § 1 KSH.',
+'Art. 21⁵ § 1 KSH: członek zarządu, rady nadzorczej, komisji rewizyjnej i likwidator spółki zależnej nie ponosi odpowiedzialności za szkodę wyrządzoną wykonaniem wiążącego polecenia, w tym na podstawie art. 293, 300¹²⁵ i 483. Ryzyko przenosi się na spółkę dominującą.'));
+
+// ===== Zjazd VII: grupa spółek =====
+add('ZJ07-06',
+S('Jak sp. z o.o. staje się spółką zależną uczestniczącą w grupie spółek w rozumieniu KSH?','zgromadzenie wspólników podejmuje większością 3/4 głosów uchwałę o uczestnictwie w grupie ze wskazaniem spółki dominującej, a uczestnictwo ujawnia się w rejestrze',['wystarczy, że inna spółka ma w niej większość głosów','zarząd zawiera umowę ze spółką dominującą','spółka dominująca składa jednostronne oświadczenie','sąd rejestrowy wydaje postanowienie na wniosek spółki dominującej'],
+'Art. 4 § 1 pkt 5¹ i art. 21¹ § 2–3 KSH.',
+'Art. 21¹ § 2 KSH: zgromadzenie wspólników albo walne zgromadzenie spółki zależnej podejmuje większością 3/4 głosów uchwałę o uczestnictwie w grupie spółek ze wskazaniem spółki dominującej. § 3: obie spółki ujawniają uczestnictwo w rejestrze; przed ujawnieniem nie stosuje się m.in. przepisów o wiążących poleceniach. Sama dominacja (art. 4 § 1 pkt 4) nie tworzy grupy spółek.'));
+
+add('ZJ07-07',
+S('Kiedy spółka zależna uczestnicząca w grupie spółek <b>musi</b> odmówić wykonania wiążącego polecenia?','gdy jego wykonanie doprowadziłoby do jej niewypłacalności albo zagrożenia niewypłacalnością',['zawsze, gdy polecenie jest dla niej niekorzystne','gdy nie zgadza się na nie wspólnik mniejszościowy','gdy polecenie wydano w formie elektronicznej','nigdy, polecenia są bezwzględnie wiążące'],
+'Art. 21⁴ § 1 KSH.',
+'Art. 21⁴ § 1 KSH: spółka zależna podejmuje uchwałę o odmowie wykonania wiążącego polecenia, jeżeli jego wykonanie doprowadziłoby do niewypłacalności albo zagrożenia niewypłacalnością. § 2: spółka niejednoosobowa odmawia też, gdy polecenie jest sprzeczne z jej interesem i wyrządzi szkodę, która nie zostanie naprawiona w ciągu dwóch lat. Polecenie wydaje się na piśmie lub elektronicznie pod rygorem nieważności (art. 21² § 2).'),
+S('Spółka dominująca ma 92% kapitału spółki zależnej uczestniczącej w grupie spółek. Wspólnik mający 8% kapitału chce wyjść ze spółki. Z jakiego uprawnienia może skorzystać?','zażądać umieszczenia w porządku obrad sprawy przymusowego odkupu jego udziałów przez spółkę dominującą',['zażądać wyłączenia spółki dominującej z grupy','wypowiedzieć udział za trzymiesięcznym wypowiedzeniem','zażądać od zarządu umorzenia udziałów bez uchwały','żadnego, odkup przysługuje tylko w S.A. publicznej'],
+'Art. 21¹⁰ § 1 KSH: progi 10% i 90%.',
+'Art. 21¹⁰ § 1 KSH: wspólnicy mniejszościowi spółki zależnej uczestniczącej w grupie, mający nie więcej niż 10% kapitału, mogą żądać umieszczenia w porządku obrad sprawy przymusowego odkupu ich udziałów przez spółkę dominującą, która reprezentuje co najmniej 90% kapitału. Odwrotnie, spółka dominująca z co najmniej 90% może przeprowadzić przymusowy wykup (art. 21¹¹).'));
+
+return{G,ri,pick,shuf,addM,dt};
+})();
+
+</script>
 <script type="application/json" id="st" data-o>{"status":{},"stamp":0}</script>
 <script id="main" data-o>
 {
@@ -299,7 +745,7 @@ function renderTrack(){
 }
 function renderNext(){
   const c=T.filter(t=>S[t.id]!=='zrobione'&&ready(t)).sort((a,b)=>(S[b.id]==='w_trakcie')-(S[a.id]==='w_trakcie')||a.z.d.localeCompare(b.z.d)||PRW[a.pr]-PRW[b.pr]||a.id.localeCompare(b.id)).slice(0,4);
-  $('next').innerHTML=c.length?c.map(t=>`<div class="nc ${S[t.id]==='w_trakcie'?'w':''}"><span class="id">${t.id} · zjazd ${t.z.r}</span><p>${esc(t.temat)}</p><span class="meta"><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${esc(t.pod)}</span></span><button class="btn" data-set="${t.id}" data-v="${S[t.id]==='w_trakcie'?'zrobione':'w_trakcie'}">${S[t.id]==='w_trakcie'?'Oznacz jako zrobione':'Zacznij'}</button></div>`).join(''):`<div class="empty">Wszystkie tematy są zrobione. Zostają powtórki przed egzaminem.</div>`;
+  $('next').innerHTML=c.length?c.map(t=>`<div class="nc ${S[t.id]==='w_trakcie'?'w':''}"><span class="id">${t.id} · zjazd ${t.z.r}</span><p>${esc(t.temat)}</p><span class="meta"><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${esc(t.pod)}</span>${QB.G[t.id]?`<button class="lnk" data-quiz="${t.id}">ćwicz pytania</button>`:''}</span><button class="btn" data-set="${t.id}" data-v="${S[t.id]==='w_trakcie'?'zrobione':'w_trakcie'}">${S[t.id]==='w_trakcie'?'Oznacz jako zrobione':'Zacznij'}</button></div>`).join(''):`<div class="empty">Wszystkie tematy są zrobione. Zostają powtórki przed egzaminem.</div>`;
 }
 function renderList(){
   const q=F.q.trim().toLowerCase();
@@ -315,7 +761,7 @@ function row(t){
   const st=S[t.id],r=ready(t),o=open.has(t.id),miss=t.dep.filter(d=>S[d]!=='zrobione');
   return `<div class="t ${st==='zrobione'?'done':''}" id="t-${t.id}">
 <div><button class="tt" data-tog="${t.id}" aria-expanded="${o}"><span class="id">${t.id}</span>${esc(t.temat)}</button>
-<div class="meta"><span>${esc(t.pod)}</span><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${esc(t.poziom)}</span>${!r&&st!=='zrobione'?`<span class="lock">wymaga: ${miss.join(', ')}</span>`:''}</div></div>
+<div class="meta"><span>${esc(t.pod)}</span><span class="pr ${t.pr}">priorytet ${PRL[t.pr]}</span><span>${esc(t.poziom)}</span>${!r&&st!=='zrobione'?`<span class="lock">wymaga: ${miss.join(', ')}</span>`:''}${QB.G[t.id]?`<button class="lnk" data-quiz="${t.id}">ćwicz pytania (${QB.G[t.id].length})</button>`:''}</div></div>
 <div class="seg" role="group" aria-label="Status ${t.id}">${Object.keys(SL).map(v=>`<button class="${v}" data-set="${t.id}" data-v="${v}" aria-pressed="${st===v}">${SL[v]}</button>`).join('')}</div>
 ${o?`<dl class="det"><dt>Co trzeba umieć</dt><dd>${esc(t.umiec)}</dd><dt>Przepisy</dt><dd>${esc(t.pod)}</dd><dt>Zależy od</dt><dd>${t.dep.length?t.dep.map(d=>`<button class="dep ${S[d]==='zrobione'?'ok':''}" data-go="${d}">${d} · ${SL[S[d]].toLowerCase()}</button>`).join(''):'nic, można zacząć od razu'}</dd><dt>Odblokowuje</dt><dd>${T.filter(x=>x.dep.includes(t.id)).map(x=>`<button class="dep" data-go="${x.id}">${x.id}</button>`).join('')||'—'}</dd><dt>Źródło</dt><dd><a href="https://prawospolek.wpia.uj.edu.pl/materia-zjazdow" target="_blank" rel="noopener">opis zjazdu ${t.z.r} (materia zjazdów)</a></dd></dl>`:''}
 </div>`;
@@ -329,6 +775,7 @@ function set(id,v,rec=true){
 }
 function go(id){
   if(!byId[id])return;
+  show('plan');
   F={q:'',z:'',pr:'',s:'',r:false};syncF();open.add(id);renderList();
   const el=$('t-'+id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.querySelector('.tt')?.focus({preventScroll:true})}
 }
@@ -371,7 +818,63 @@ $('reset').addEventListener('click',()=>{
   resetArm=false;$('reset').textContent='Wyczyść wszystkie statusy';
   T.forEach(t=>{if(S[t.id]!=='todo')hist.push([t.id,S[t.id]]);S[t.id]='todo'});stamp=Date.now();renderAll();persist();
 });
+
+// --- Pytania ABCDE ---
+let QS={};try{QS=JSON.parse(localStorage.getItem(LS+'quiz')||'{}')||{}}catch(e){}
+const QT=T.filter(t=>QB.G[t.id]);
+const qPool=v=>v==='all'?QT:/^Z\d\d$/.test(v)?QT.filter(t=>t.z.k===v):v==='weak'?QT.filter(t=>{const r=QS[t.id];return !r||r.ok/r.n<.7}):QT.filter(t=>t.id===v);
+$('qt').innerHTML=`<option value="all">Wszystkie tematy z pytaniami (${QT.length})</option><option value="weak">Słabe i nieprzećwiczone tematy</option>`+Z.filter(z=>QT.some(t=>t.z===z)).map(z=>`<optgroup label="Zjazd ${z.r}: ${esc(z.n)}"><option value="${z.k}">Cały zjazd ${z.r}</option>${QT.filter(t=>t.z===z).map(t=>`<option value="${t.id}">${t.id} · ${esc(t.temat.length>70?t.temat.slice(0,68)+'…':t.temat)}</option>`).join('')}</optgroup>`).join('');
+try{const v=localStorage.getItem(LS+'qt');if(v&&[...$('qt').options].some(o=>o.value===v))$('qt').value=v}catch(e){}
+const saveQT=()=>{try{localStorage.setItem(LS+'qt',$('qt').value)}catch(e){}};
+let cur=null,picked=-1,hint=false;const qlast=[];
+function newQ(){
+  let pool=qPool($('qt').value);if(!pool.length)pool=QT;
+  const fl=pool.flatMap(t=>QB.G[t.id].map((f,i)=>[t,f,t.id+'#'+i]));
+  let c=fl.filter(x=>!qlast.includes(x[2]));if(!c.length)c=fl;
+  const [t,f,key]=QB.pick(c);qlast.push(key);if(qlast.length>Math.min(12,fl.length-1))qlast.shift();
+  const r=f();cur={t,...r,opts:QB.shuf([r.a,...r.w])};picked=-1;hint=false;renderQ();
+}
+function renderQ(){
+  if(!cur){$('qcard').innerHTML='';return}
+  const L='ABCDE',ci=cur.opts.indexOf(cur.a);
+  $('qcard').innerHTML=`<div class="qmeta"><span>${cur.t.id} · zjazd ${cur.t.z.r}</span><button class="lnk" data-go="${cur.t.id}">temat w planie</button></div>
+<div class="qq">${cur.q}</div>
+<div class="qopts">${cur.opts.map((o,i)=>`<button data-opt="${i}" ${picked>=0?'disabled':''} class="${picked>=0&&i===ci?'good':picked===i&&i!==ci?'wrong':''}"><b>${L[i]}</b><span>${o}</span></button>`).join('')}</div>
+${hint&&picked<0?`<div class="qhint">${cur.h}</div>`:''}
+${picked>=0?`<div class="qres ${picked===ci?'ok':'no'}">${picked===ci?'Dobrze.':'Źle. Poprawna odpowiedź: '+L[ci]+'.'}</div><div class="qsol">${cur.s}</div>`:''}
+<div class="qact">${picked<0?`<button class="btn" id="qhint" ${hint?'disabled':''}>Podpowiedź</button>`:''}<button class="btn" id="qnext">Następne pytanie</button></div>`;
+}
+function answer(i){
+  if(!cur||picked>=0)return;picked=i;const ok=cur.opts[i]===cur.a;
+  const r=QS[cur.t.id]||{n:0,ok:0};r.n++;if(ok)r.ok++;QS[cur.t.id]=r;
+  try{localStorage.setItem(LS+'quiz',JSON.stringify(QS))}catch(e){}
+  renderQ();renderQS();
+}
+function renderQS(){
+  const n=Object.values(QS).reduce((a,r)=>a+r.n,0),ok=Object.values(QS).reduce((a,r)=>a+r.ok,0);
+  $('qfigs').innerHTML=`<div class="fg"><b>${n}</b><span>odpowiedzi</span></div><div class="fg"><b>${n?Math.round(ok/n*100)+'%':'—'}</b><span>poprawnych</span></div>`;
+  const rows=QT.filter(t=>QS[t.id]).sort((a,b)=>QS[a.id].ok/QS[a.id].n-QS[b.id].ok/QS[b.id].n);
+  $('qstats').innerHTML=rows.length?rows.map(t=>{const r=QS[t.id],p=r.ok/r.n;return`<div class="qrow"><button class="lnk" data-quiz="${t.id}">${t.id} · ${esc(t.temat.split(/[,:(]/)[0])}</button><em>${r.ok}/${r.n}</em><i><span class="${p<.7?'lo':''}" style="width:${p*100}%"></span></i></div>`}).join(''):'<p class="qtip" style="color:var(--mut);font-size:14px;margin:0">Jeszcze nie ma odpowiedzi.</p>';
+}
+$('qt').addEventListener('change',()=>{saveQT();qlast.length=0;newQ()});
+$('qnew').addEventListener('click',newQ);
+let qrArm=false;
+$('qreset').addEventListener('click',()=>{if(!qrArm){qrArm=true;$('qreset').textContent='Na pewno? Kliknij ponownie';setTimeout(()=>{qrArm=false;$('qreset').textContent='Wyzeruj wyniki'},4000);return}qrArm=false;$('qreset').textContent='Wyzeruj wyniki';QS={};try{localStorage.removeItem(LS+'quiz')}catch(e){}renderQS()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='qhint'){hint=true;renderQ()}else if(b.id==='qnext')newQ();
+  else if(b.dataset.opt!=null)answer(+b.dataset.opt);
+  else if(b.dataset.quiz){$('qt').value=b.dataset.quiz;saveQT();qlast.length=0;show('quiz');newQ();window.scrollTo(0,0)}});
+document.addEventListener('keydown',e=>{if($('quizv').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase(),i='abcde'.indexOf(k);
+  if(i>=0&&cur&&picked<0){answer(i);return}if(k==='h'&&cur&&picked<0){hint=true;renderQ()}else if(k==='n')newQ()});
+// --- Zakładki ---
+const VIEWS=['plan','quiz'];
+function show(v){if(!VIEWS.includes(v))v='plan';for(const x of VIEWS){$(x+'v').hidden=x!==v;$('tab-'+x).setAttribute('aria-selected',String(x===v))}if(v==='quiz'&&!cur)newQ();if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
+const fromHash=()=>location.hash.slice(1)||'plan';
+VIEWS.forEach(x=>$('tab-'+x).addEventListener('click',()=>show(x)));
+window.addEventListener('hashchange',()=>show(fromHash()));
+renderQS();
 renderAll();
+show(fromHash());
 (async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}})();
 }
 </script>

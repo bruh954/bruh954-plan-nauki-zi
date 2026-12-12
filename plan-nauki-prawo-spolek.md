@@ -33,6 +33,17 @@ Ten plik to specyfikacja danych dla aplikacji do nauki (etap 0 z `PODEJSCIE.md`)
 - `poziom` dla prawa: `podstawy` (pojęcia i konstrukcje), `kodeks` (szczegóły przepisów: terminy, progi, formy), `praktyka` (transakcje, spory, kazusy). Szacunek godzin w harmonogramie: podstawy 6 h, kodeks 9 h, praktyka 8 h, razy priorytet (wysoki 1,3, średni 1, niski 0,7).
 - `priorytet`: wysoki dla materii KSH, która najczęściej wraca w kazusach (sp. z o.o. i S.A.: kapitał, organy, uchwały, odpowiedzialność); średni dla rynku kapitałowego, łączeń i sukcesji; niski dla tematów z pogranicza (podatki, własność przemysłowa), z których egzamin zwykle pyta ogólniej. To moja ocena, nie informacja od organizatorów.
 
+## Zmiany KSH w 2026 r. (sprawdzone w ISAP / API Sejmu)
+
+- Ustawa z 4.09.2026 r. (Dz. U. poz. 1440), w mocy od 3.12.2026 r.: zgoda wspólnika sp. z o.o. na zawiadomienia e-mailem wymaga formy dokumentowej (art. 238 § 1); pełnomocnictwo na zgromadzenie wspólników i w PSA – forma dokumentowa (art. 243 § 2, art. 300⁹⁵ § 2). Wcześniej forma pisemna.
+- Ustawa z 23.01.2026 r. (Dz. U. poz. 176), w mocy od 18.02.2027 r.: uchylony art. 334 (koniec podziału na akcje imienne i na okaziciela), zmiany w rejestrze akcjonariuszy (art. 328¹–328¹³, 300³¹–300³⁷), ograniczenia zbywalności akcji (art. 337 § 2), akcje uprzywilejowane (art. 351, 352), przepisy karne (art. 592, 594).
+- Pytania w aplikacji opisują stan prawny na dzień egzaminu (czerwiec 2027) i zaznaczają te zmiany w wyjaśnieniach.
+
+## Poprawki po weryfikacji
+
+- Terminy na powództwo o stwierdzenie nieważności uchwały: sp. z o.o. 6 miesięcy od wiadomości, najpóźniej 3 lata (art. 252 § 3); S.A. 6 miesięcy, najpóźniej 2 lata (art. 425 § 2); spółka publiczna 30 dni od ogłoszenia, najpóźniej rok (art. 425 § 3). Sprawdzone z tekstem ustawy przed wpisaniem pytań.
+- Uchwała o zmianie umowy sp. z o.o. wymaga protokołu notarialnego (art. 255 § 3), a nie „formy aktu notarialnego” uchwały w ogólnym sensie.
+
 ## Model danych
 
 | Pole | Opis |
