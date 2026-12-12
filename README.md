@@ -1,17 +1,15 @@
-# Plan nauki ZI
+# Plan nauki: Współczesne prawo spadkowe (UJ)
 
-Aplikacja do śledzenia nauki przedmiotów ścisłych i technicznych (Zarządzanie inżynierskie PG, niestacjonarne).
+Aplikacja do nauki na studiach podyplomowych „Współczesne prawo spadkowe” (Wydział Prawa i Administracji UJ). Gałąź tego repozytorium; nie scalać z `main`.
 
-- `plan-nauki-zi.md`: specyfikacja danych (tematy, priorytety, zależności).
-- `chinski-techniczny-wycenowy.md`: słówka, zwroty i zadania do chińskiego wycenowego (z poprawkami po weryfikacji na końcu).
-- `zrodla-chinski-wycenowy.md`: około 30 źródeł do chińskiego wycenowego.
-- `web/index.html`: aplikacja jako jedna strona, działa w każdej przeglądarce.
-- `app/`: aplikacja na Androida (WebView z tą samą stroną). Statusy zapisują się w pamięci telefonu.
+- `plan-nauki-ps.md`: specyfikacja (przedmioty, 66 tematów, zależności, założenia).
+- `fiszki-ps.md`: 141 fiszek z przepisów.
+- `zrodla-ps.md`: źródła, poprawki po weryfikacji, opis testów.
+- `narzedzia/buduj.py`: wstawia dane z plików `.md` do `web/index.html` i kopiuje stronę do APK (`python3 narzedzia/buduj.py`).
+- `narzedzia/test-generatorow.js`: test generatorów zadań (`node narzedzia/test-generatorow.js 500`).
+- `web/index.html`: aplikacja (plan, zadania ABCDE, fiszki, harmonogram).
+- `app/`: aplikacja na Androida (WebView z tą samą stroną).
 
-## APK
+APK buduje GitHub Actions przy każdym pushu; z tej gałęzi trafia do wydania `latest-<gałąź>` w zakładce Releases.
 
-Każdy push uruchamia GitHub Actions (`.github/workflows/apk.yml`), które buduje APK. Z `main` trafia ono do wydania **latest**, z innej gałęzi do wydania **latest-<gałąź>** (zakładka Releases). Na telefonie pobierz `plan-nauki-zi.apk` i zainstaluj (trzeba zezwolić na instalację z nieznanych źródeł).
-
-Po zmianie strony skopiuj `web/index.html` do `app/src/main/assets/index.html`.
-
-Jak zbudować taką aplikację dla innego kierunku (jako osobną gałąź): `PODEJSCIE.md`.
+Jak zbudować taką aplikację dla innego kierunku: `PODEJSCIE.md`.
