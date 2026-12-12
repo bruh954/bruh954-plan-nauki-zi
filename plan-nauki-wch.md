@@ -5,11 +5,11 @@ https://podyplomowe.uj.edu.pl/documents/16059160/16124308/wspolczesne_Chiny/719f
 
 ## Założenia
 
-- Dokument zawiera tylko ogólny opis i efekty uczenia się (W1–W7, U1–U8, K1–K7). Nie ma w nim listy przedmiotów, godzin, ECTS ani podziału na semestry.
-- Strona programu w ofercie 2025/26 (`podyplomowe.uj.edu.pl/oferta/2025-2026/...`) zwracała błąd 504 przy każdej próbie (11 grudnia 2026). Sylabusów tych studiów nie ma w katalogu sylabus.uj.edu.pl.
-- **Podział na przedmioty jest moją rekonstrukcją z efektów uczenia się, nie zapisem z planu studiów.** Każdy przedmiot ma w polu `efekty` numery efektów, z których wynika. W polu `karta` jest `brak`, bo kart przedmiotów nie udało się znaleźć. Po otrzymaniu planu studiów trzeba przypisać tematy do prawdziwych przedmiotów.
-- Terminy S1 i S2 (dwa semestry) to założenie: tak trwa większość studiów podyplomowych UJ. Daty zaliczeń do uzupełnienia.
-- Język chiński: program przewiduje albo poziom podstawowy, albo język biznesu dla osób, które już znają chiński. Plan zakłada poziom podstawowy od zera.
+- Dane ze strony programu w ofercie 2025/26 (Instytut Bliskiego i Dalekiego Wschodu, kierownik studiów dr Joanna Wardęga): 2 semestry, 50 ECTS, 10 zjazdów (sobota 10:00–19:00, niedziela 9:00–18:00), zajęcia stacjonarne, początek 11 października 2025 r. Język wykładowy polski, część lektoratów i spotkań z praktykami po angielsku.
+- Dokument z programem zawiera tylko ogólny opis i efekty uczenia się (W1–W7, U1–U8, K1–K7). Plan studiów (przedmioty, godziny) jest na stronie Instytutu: https://orient.uj.edu.pl/dla-kandydatow/-studia-podyplomowe. Jeszcze go nie pobrałem.
+- **Dopóki nie ma planu studiów, podział na przedmioty jest moją rekonstrukcją z efektów uczenia się.** Każdy przedmiot ma w polu `efekty` numery efektów, z których wynika. W polu `karta` jest `brak`. Po pobraniu planu tematy trzeba przypisać do prawdziwych przedmiotów.
+- Terminy: S1 (semestr zimowy, od października) i S2 (semestr letni). Daty zaliczeń do uzupełnienia.
+- Język chiński: przy rekrutacji podaje się poziom HSK 1–6 albo 0 (brak znajomości) i według niego trafia się do grupy językowej. Program przewiduje poziom podstawowy albo język biznesu. Plan zakłada poziom 0, czyli naukę od zera.
 - Pola `poziom` i `priorytet` to ocena autora planu. `liceum` znaczy wiedzę ogólną, `liceum rozszerzone` wiedzę do doczytania w podręczniku, `studia` wiedzę specjalistyczną. Liczby i daty w polu `umiec` zostaną sprawdzone ze źródłami na etapie weryfikacji.
 - Etapy nauki: E1 przed startem, E2 w trakcie S1, E3 przed S2, E4 w trakcie S2.
 
@@ -681,7 +681,7 @@ tematy:
 
 ## Do uzupełnienia
 
-- Plan studiów: lista przedmiotów, godziny, ECTS, forma zaliczenia, semestry i daty zjazdów. Wtedy tematy trzeba przypisać do prawdziwych przedmiotów i ustawić terminy.
-- Poziom języka chińskiego (podstawowy czy biznesowy).
+- Plan studiów ze strony orient.uj.edu.pl: lista przedmiotów, godziny, ECTS, forma zaliczenia i daty zjazdów. Wtedy tematy trzeba przypisać do prawdziwych przedmiotów i ustawić terminy.
+- Grupa językowa (HSK 0 czy wyższy poziom).
 - Forma zakończenia studiów (praca końcowa, egzamin), jeśli jest.
 - Daty i liczby w polu `umiec` do sprawdzenia ze źródłami (etap 3).
